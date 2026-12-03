@@ -1,0 +1,4680 @@
+# Copyright (C) 2026 PublishPress
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress Taxonomies Free 3.53.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-04T13:08:23+00:00\n"
+"PO-Revision-Date: 2026-11-27 13:04+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: simple-tags\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: nb-NO\n"
+
+#: simple-tags.php:4, fuzzy
+#. Plugin Name of the plugin
+msgid "PublishPress Taxonomies Free"
+msgstr "PublishPress Taxonomies Free"
+
+#: simple-tags.php:5
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/simple-tags/"
+msgstr "https://wordpress.org/plugins/simple-tags/"
+
+#: simple-tags.php:6
+#. Description of the plugin
+msgid ""
+"PublishPress Taxonomies allows you to create and manage Tags, Categories, "
+"and all your WordPress taxonomy terms."
+msgstr ""
+"PublishPress Taxonomies lar deg opprette og administrere Tags, Kategorier, "
+"og alle dine WordPress taksonomibegreper."
+
+#: simple-tags.php:8
+#. Author of the plugin
+msgid "PublishPress"
+msgstr "PublishPress"
+
+#: simple-tags.php:9
+#. Author URI of the plugin
+msgid "https://publishpress.com"
+msgstr "https://publishpress.com"
+
+#: blocks/post-tags.php:57
+msgid " Select current post"
+msgstr " Velg nåværende innlegg"
+
+#: blocks/post-tags.php:58
+msgid "Current Posts (PublishPress Taxonomies)"
+msgstr "Nåværende innlegg (PublishPress Taxonomies)"
+
+#: blocks/related-posts.php:74
+msgid "Select related post"
+msgstr "Velg relatert innlegg"
+
+#: blocks/related-posts.php:75
+#: inc/related-posts-widget.php:21
+msgid "Related Posts (PublishPress Taxonomies)"
+msgstr "Relaterte innlegg (PublishPress Taxonomies)"
+
+#: blocks/tag-clouds.php:57
+msgid "Select Terms Display"
+msgstr "Velg begrepsvisning"
+
+#: blocks/tag-clouds.php:58
+msgid "Terms Display (PublishPress Taxonomies)"
+msgstr "Begrepsvisning (PublishPress Taxonomies)"
+
+#: inc/post-tags-functions.php:167
+#: inc/related-posts-functions.php:237
+#: inc/schedule.php:166
+#: inc/tag-clouds-functions.php:227
+#: modules/taxopress-ai/taxopress-ai.php:189
+#: modules/taxopress-ai/taxopress-ai.php:330
+msgid "Settings updated successfully."
+msgstr "Innstillinger oppdatert med suksess."
+
+#: inc/post-tags-functions.php:176
+msgid "Shortcode entry successfully deleted."
+msgstr "Shortcode-inngang slettet."
+
+#: inc/post-tags-functions.php:332
+msgid "Invalid post terms ID."
+msgstr "Ugyldig posttermin-ID."
+
+#: inc/post-tags-functions.php:398
+msgid "Tags: "
+msgstr "Tagger: "
+
+#: inc/post-tags-functions.php:401
+msgid ""
+"<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" class=\"st-post-tags "
+"t%tag_scale%\" style=\"%tag_size% %tag_color%\" %tag_rel%>%tag_name%</a>"
+msgstr ""
+"<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" class=\"st-post-tags "
+"t%tag_scale%\" style=\"%tag_size% %tag_color%\" %tag_rel%>%tag_name%</a>"
+
+#: inc/post-tags-functions.php:402
+msgid "No tag for this post."
+msgstr "Ingen tagg for dette innlegget."
+
+#: inc/post-tags-functions.php:431
+#: inc/post-tags-table.php:18
+#: inc/post-tags-table.php:19
+#: inc/post-tags.php:76
+#: inc/post-tags.php:130
+#: inc/post-tags.php:890
+msgid "Terms for Current Post"
+msgstr "Begrep for gjeldende innlegg"
+
+#: inc/post-tags-table.php:69
+#: inc/post-tags.php:416
+#: inc/posts-table.php:40
+#: inc/related-posts-table.php:67
+#: inc/related-posts.php:384
+#: inc/tag-clouds-table.php:67
+#: inc/tag-clouds.php:375
+#: inc/terms-table.php:764
+#: inc/terms-table.php:771
+msgid "Title"
+msgstr "Tittel"
+
+#: inc/post-tags-table.php:70
+#: inc/post-tags.php:465
+#: inc/related-posts-table.php:68
+#: inc/related-posts.php:504
+#: inc/schedule-logs-table.php:55
+#: inc/tag-clouds-table.php:68
+#: inc/tag-clouds.php:487
+#: inc/terms-table.php:774
+#: inc/terms-table.php:960
+#: modules/taxopress-ai/taxopress-ai.php:1518
+msgid "Taxonomy"
+msgstr "Taxonomi"
+
+#: inc/post-tags-table.php:71
+#: inc/related-posts-table.php:70
+msgid "Automatic display"
+msgstr "Automatisk visning"
+
+#: inc/post-tags-table.php:72
+#: inc/related-posts-table.php:71
+#: inc/tag-clouds-table.php:71
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: inc/post-tags-table.php:94
+#: inc/related-posts-table.php:93
+#: inc/tag-clouds-table.php:93
+msgid "No item avaliable."
+msgstr "Ingen element tilgjengelig."
+
+#: inc/post-tags-table.php:269
+#: inc/related-posts-table.php:278
+#: inc/tag-clouds-table.php:278
+#: inc/terms-table.php:1345
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:625
+#: modules/taxopress-ai/taxopress-ai.php:1426
+msgid "Edit"
+msgstr "Rediger"
+
+#: inc/post-tags-table.php:282
+#: inc/related-posts-table.php:291
+#: inc/schedule-logs-table.php:91
+#: inc/tag-clouds-table.php:291
+#: inc/terms-table.php:846
+#: inc/terms-table.php:1396
+msgid "Delete"
+msgstr "Slett"
+
+#: inc/post-tags-table.php:350
+#: inc/post-tags.php:656
+#: inc/related-posts-table.php:419
+#: inc/related-posts.php:640
+msgid "Homepage"
+msgstr "Hjemmeside"
+
+#: inc/post-tags-table.php:351
+#: inc/post-tags.php:657
+#: inc/related-posts-table.php:420
+#: inc/related-posts.php:641
+msgid "Blog display"
+msgstr "Bloggvisning"
+
+#: inc/post-tags-table.php:352
+#: inc/related-posts-table.php:421
+msgid "Single post display"
+msgstr "Visning av enkeltinnlegg"
+
+#: inc/post-tags-table.php:353
+#: inc/related-posts-table.php:422
+msgid "RSS feed"
+msgstr "RSS-feed"
+
+#: inc/post-tags-table.php:363
+#: inc/post-tags.php:1069
+#: inc/related-posts-table.php:432
+#: inc/related-posts.php:1329
+#: inc/tag-clouds.php:1113
+#: inc/taxonomies.php:1995
+msgid "No"
+msgstr "Nei"
+
+#: inc/post-tags-table.php:378
+#: inc/related-posts-table.php:448
+#: inc/tag-clouds-table.php:400
+#, fuzzy, php-format
+msgid "Shortcode for %s"
+msgstr "Shortcode for %s"
+
+#: inc/post-tags.php:77
+msgid "Current Post"
+msgstr "Nåværende Innlegg"
+
+#: inc/post-tags.php:99
+#: inc/posts.php:188
+#: inc/related-posts.php:98
+#: inc/schedule.php:60
+#: inc/tag-clouds.php:98
+#: inc/taxonomies.php:139
+#: inc/terms.php:201
+msgid "Number of items per page"
+msgstr "Antall elementer per side"
+
+#: inc/post-tags.php:136
+msgid "Add New Terms for Current Post"
+msgstr "Legg til Nye Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:139
+msgid ""
+"This feature allows you create a customizable display of all the terms "
+"assigned to the current post."
+msgstr ""
+"Denne funksjonen lar deg lage en tilpassbar visning av alle begrepene som "
+"er tildelt det gjeldende innlegget."
+
+#: inc/post-tags.php:145
+#: inc/related-posts.php:149
+#: inc/tag-clouds.php:147
+#: inc/taxonomies.php:192
+#: inc/terms.php:295
+#. translators: %s: search keywords
+#, php-format
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Søkeresultater for &#8220;%s&#8221;"
+
+#: inc/post-tags.php:158
+msgid "Search Terms for Current Post"
+msgstr "Søk Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:170
+#: inc/posts.php:256
+#: inc/related-posts.php:172
+#: inc/schedule.php:494
+#: inc/tag-clouds.php:174
+#: inc/taxonomies.php:268
+#: inc/terms.php:329
+msgid "Description here."
+msgstr "Beskrivelse her."
+
+#: inc/post-tags.php:241
+msgid "Manage Terms for Current Post"
+msgstr "Administrer Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:256
+msgid "Preview Terms for Current Post"
+msgstr "Forhåndsvis Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:261
+#: inc/related-posts.php:258
+#: inc/tag-clouds.php:272
+msgid "Toggle panel"
+msgstr "Veksle panel"
+
+#: inc/post-tags.php:283
+#: inc/related-posts.php:279
+#: modules/taxopress-ai/taxopress-ai.php:497
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+#: inc/post-tags.php:311
+msgid "Edit Terms for Current Post"
+msgstr "Rediger Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:318
+msgid "Add new Terms for Current Post"
+msgstr "Legg til nye Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:329
+msgid ""
+"To create more Terms for Current Post, please upgrade to PublishPress "
+"Taxonomies Pro."
+msgstr ""
+"For å opprette flere Termer for Nåværende Innlegg, vennligst oppgrader til "
+"PublishPress Taxonomies Pro."
+
+#: inc/post-tags.php:335
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Terms for "
+"Current Post. You can create Terms for Current Post for any taxonomy and "
+"then display those Terms for Current Post anywhere on your site."
+msgstr ""
+"Med PublishPress Taxonomies Pro kan du opprette ubegrensede Termer for "
+"Nåværende Innlegg. Du kan opprette Termer for Nåværende Innlegg for hvilken "
+"som helst taksonomi og deretter vise disse Termene for Nåværende Innlegg "
+"hvor som helst på nettstedet ditt."
+
+#: inc/post-tags.php:348
+#: inc/related-posts.php:339
+#: inc/tag-clouds.php:336
+#: inc/taxonomies.php:476
+msgid "General"
+msgstr "Generelt"
+
+#: inc/post-tags.php:355
+#: inc/tag-clouds.php:340
+msgid "Choose Terms"
+msgstr "Velg termer"
+
+#: inc/post-tags.php:360
+#: inc/related-posts.php:347
+msgid "Display"
+msgstr "Visning"
+
+#: inc/post-tags.php:367
+#: inc/related-posts.php:355
+#: inc/tag-clouds.php:344
+msgid "Layout"
+msgstr "Oppsett"
+
+#: inc/post-tags.php:374
+#: inc/related-posts.php:351
+#: inc/tag-clouds.php:352, fuzzy
+msgid "Design"
+msgstr "Design"
+
+#: inc/post-tags.php:381
+#: inc/related-posts.php:363
+msgid "Options"
+msgstr "Alternativer"
+
+#: inc/post-tags.php:388
+#: inc/tag-clouds.php:356
+#: includes-core/TaxopressCoreAdmin.php:778
+msgid "Display Format"
+msgstr "Visningsformat"
+
+#: inc/post-tags.php:398
+#: inc/tag-clouds.php:348
+msgid "Exceptions"
+msgstr "Unntak"
+
+#: inc/post-tags.php:482
+#: inc/related-posts.php:909
+#: inc/tag-clouds.php:640
+msgid "24 hours"
+msgstr "24 timer"
+
+#: inc/post-tags.php:483
+#: inc/related-posts.php:913
+#: inc/tag-clouds.php:641
+msgid "7 days"
+msgstr "7 dager"
+
+#: inc/post-tags.php:484
+#: inc/related-posts.php:917
+#: inc/tag-clouds.php:642
+msgid "2 weeks"
+msgstr "2 uker"
+
+#: inc/post-tags.php:485
+#: inc/related-posts.php:921
+#: inc/tag-clouds.php:643
+#: review-request/review.php:296
+msgid "1 month"
+msgstr "1 måned"
+
+#: inc/post-tags.php:486
+#: inc/related-posts.php:925
+#: inc/tag-clouds.php:644
+msgid "6 months"
+msgstr "6 måneder"
+
+#: inc/post-tags.php:487
+#: inc/related-posts.php:929
+#: inc/tag-clouds.php:645
+msgid "1 year"
+msgstr "1 år"
+
+#: inc/post-tags.php:488
+#: inc/related-posts.php:933
+#: inc/schedule.php:405
+#: inc/schedule.php:439
+#: inc/tag-clouds.php:646
+msgid "No limit"
+msgstr "Ingen grense"
+
+#: inc/post-tags.php:497
+#: inc/tag-clouds.php:655
+msgid "Limit terms based on timeframe"
+msgstr "Begrens begreper basert på tidsramme"
+
+#: inc/post-tags.php:505
+#: inc/tag-clouds.php:664
+#: includes-core/TaxopressCoreAdmin.php:901
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:232
+msgid "Ascending"
+msgstr "Stigende"
+
+#: inc/post-tags.php:506
+#: inc/tag-clouds.php:665
+#: includes-core/TaxopressCoreAdmin.php:902
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:233
+msgid "Descending"
+msgstr "Synkende"
+
+#: inc/post-tags.php:515
+#: inc/tag-clouds.php:674
+#: includes-core/TaxopressCoreAdmin.php:907
+msgid "Order direction"
+msgstr "Rekkefølge retning"
+
+#: inc/post-tags.php:540
+#: inc/related-posts.php:523
+#: inc/tag-clouds.php:840
+msgid "Font size minimum"
+msgstr "Minste skrifttype"
+
+#: inc/post-tags.php:549
+#: inc/related-posts.php:533
+#: inc/tag-clouds.php:850
+msgid "Font size maximum"
+msgstr "Største skrifttype"
+
+#: inc/post-tags.php:556
+#: inc/related-posts.php:540
+#: inc/tag-clouds.php:857
+msgid "Point"
+msgstr "Punkt"
+
+#: inc/post-tags.php:557
+#: inc/related-posts.php:541
+#: inc/tag-clouds.php:858
+msgid "Pixel"
+msgstr "Piksler"
+
+#: inc/post-tags.php:558
+#: inc/related-posts.php:542
+#: inc/tag-clouds.php:859, fuzzy
+msgid "Em"
+msgstr "Em"
+
+#: inc/post-tags.php:559
+#: inc/related-posts.php:543
+#: inc/tag-clouds.php:860
+msgid "Percent"
+msgstr "Prosent"
+
+#: inc/post-tags.php:567
+#: inc/related-posts.php:552
+#: inc/tag-clouds.php:869
+msgid "Unit font size"
+msgstr "Enhet skrifttype"
+
+#: inc/post-tags.php:575
+#: inc/post-tags.php:816
+#: inc/post-tags.php:926
+#: inc/related-posts.php:403
+#: inc/related-posts.php:560
+#: inc/related-posts.php:1025
+#: inc/schedule.php:331
+#: inc/tag-clouds.php:395
+#: inc/tag-clouds.php:768
+#: inc/tag-clouds.php:806
+#: inc/tag-clouds.php:879
+#: inc/taxonomies.php:633
+#: inc/taxonomies.php:756
+#: inc/taxonomies.php:770
+#: inc/taxonomies.php:884
+#: inc/taxonomies.php:924
+#: inc/taxonomies.php:951
+#: inc/taxonomies.php:988
+#: inc/taxonomies.php:1012
+#: inc/taxonomies.php:1036
+#: inc/taxonomies.php:1061
+#: inc/taxonomies.php:1085
+#: inc/taxonomies.php:1112
+#: inc/taxonomies.php:1594
+#: inc/taxonomies.php:1665
+#: inc/taxonomies.php:1692
+#: inc/taxonomies.php:1719
+msgid "False"
+msgstr "Falsk"
+
+#: inc/post-tags.php:580
+#: inc/post-tags.php:821
+#: inc/post-tags.php:931
+#: inc/related-posts.php:408
+#: inc/related-posts.php:565
+#: inc/related-posts.php:1030
+#: inc/schedule.php:336
+#: inc/tag-clouds.php:400
+#: inc/tag-clouds.php:773
+#: inc/tag-clouds.php:811
+#: inc/tag-clouds.php:883
+#: inc/taxonomies.php:638
+#: inc/taxonomies.php:761
+#: inc/taxonomies.php:774
+#: inc/taxonomies.php:888
+#: inc/taxonomies.php:928
+#: inc/taxonomies.php:956
+#: inc/taxonomies.php:992
+#: inc/taxonomies.php:1016
+#: inc/taxonomies.php:1040
+#: inc/taxonomies.php:1066
+#: inc/taxonomies.php:1090
+#: inc/taxonomies.php:1117
+#: inc/taxonomies.php:1598
+#: inc/taxonomies.php:1669
+#: inc/taxonomies.php:1696
+#: inc/taxonomies.php:1723
+msgid "True"
+msgstr "Sant"
+
+#: inc/post-tags.php:590
+#: inc/related-posts.php:576
+#: inc/tag-clouds.php:900
+msgid "Enable colors for terms"
+msgstr "Aktiver farger for termer"
+
+#: inc/post-tags.php:600
+#: inc/related-posts.php:586
+#: inc/tag-clouds.php:910
+msgid "Font color minimum"
+msgstr "Minste skrifttypefarge"
+
+#: inc/post-tags.php:601
+#: inc/related-posts.php:587
+msgid "This is the color of the least popular term."
+msgstr "Dette er fargen på det minst populære termen."
+
+#: inc/post-tags.php:610
+#: inc/related-posts.php:597
+#: inc/tag-clouds.php:921
+msgid "Font color maximum"
+msgstr "Maksimal fontfarge"
+
+#: inc/post-tags.php:611
+#: inc/related-posts.php:598
+msgid "This is the color of the most popular term."
+msgstr "Dette er fargen på det mest populære termen."
+
+#: inc/post-tags.php:665
+msgid "Attempt to automatically display terms"
+msgstr "Forsøk å automatisk vise termer"
+
+#: inc/post-tags.php:668
+msgid ""
+"PublishPress Taxonomies will attempt to automatically display terms in this "
+"content. It may not be successful for all post types and layouts."
+msgstr ""
+"PublishPress Taxonomies vil forsøke å automatisk vise termer i dette "
+"innholdet. Det kan hende det ikke er vellykket for alle innleggstyper og "
+"oppsett."
+
+#: inc/post-tags.php:705
+msgid "Above post content"
+msgstr "Over innlegginnhold"
+
+#: inc/post-tags.php:709
+msgid "Below post content"
+msgstr "Under innlegginnhold"
+
+#: inc/post-tags.php:724
+msgid "Automatic display position"
+msgstr "Automatisk visningsposisjon"
+
+#: inc/post-tags.php:725
+msgid ""
+"Choose whether automatically displayed terms appear above or below the post "
+"content."
+msgstr ""
+"Velg om automatisk viste termer skal vises over eller under "
+"innlegginnholdet."
+
+#: inc/post-tags.php:735
+#: inc/tag-clouds.php:830
+msgid "Maximum terms to display"
+msgstr "Maksimalt antall termer som skal vises"
+
+#: inc/post-tags.php:739
+#: inc/related-posts.php:1133
+msgid "You must set zero (0) to display all post tags."
+msgstr "Du må sette null (0) for å vise alle posttagger."
+
+#: inc/post-tags.php:759, fuzzy
+msgid "Post term separator string:\t"
+msgstr "Post term separator string:\t"
+
+#: inc/post-tags.php:772
+#: inc/tag-clouds.php:714
+msgid "Text to display before terms list"
+msgstr "Tekst å vise før listen over begreper"
+
+#: inc/post-tags.php:776
+#: inc/tag-clouds.php:718
+msgid ""
+"Enter the text that should be display before terms list. This field accepts "
+"basic HTML."
+msgstr ""
+"Skriv inn teksten som skal vises før listen over begreper. Dette feltet "
+"godtar grunnleggende HTML."
+
+#: inc/post-tags.php:788
+#: inc/tag-clouds.php:730
+msgid "Text to display after terms list"
+msgstr "Tekst å vise etter listen over begreper"
+
+#: inc/post-tags.php:792
+#: inc/tag-clouds.php:734
+msgid ""
+"Enter the text that should be display after terms list. This field accepts "
+"basic HTML."
+msgstr ""
+"Skriv inn teksten som skal vises etter listen over begreper. Dette feltet "
+"godtar grunnleggende HTML."
+
+#: inc/post-tags.php:804
+msgid "Text to display if no terms found"
+msgstr "Tekst som skal vises hvis ingen termer ble funnet"
+
+#: inc/post-tags.php:831
+msgid "Hide display output if no terms ?"
+msgstr "Skjul visningsutdata hvis ingen termer?"
+
+#: inc/post-tags.php:852
+msgid "Terms for Current Post div class"
+msgstr "Termer for Nåværende Innlegg div klasse"
+
+#: inc/post-tags.php:863
+#: inc/related-posts.php:1073
+#: inc/tag-clouds.php:953
+msgid "Term link class"
+msgstr "Klasse for termlink"
+
+#: inc/post-tags.php:876
+#: inc/related-posts.php:746
+#: inc/tag-clouds.php:966
+msgid "Term link format"
+msgstr "Format for termlink"
+
+#: inc/post-tags.php:877
+#, php-format
+msgid ""
+"You can use any of the tokens shown below or find more details %1sin the "
+"documentation%2s."
+msgstr ""
+"Du kan bruke noen av tokenene vist nedenfor eller finne mer informasjon "
+"%1si dokumentasjonen%2s."
+
+#: inc/post-tags.php:895
+msgid "Here are the tokens you can use for Terms for Current Post format"
+msgstr "Her er tokenene du kan bruke for formatet Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:897
+msgid "The URL of the tag"
+msgstr "URL-en til etiketten"
+
+#: inc/post-tags.php:898
+msgid "The name of the tag"
+msgstr "Navnet på etiketten"
+
+#: inc/post-tags.php:899
+#: inc/tag-clouds.php:987
+msgid "This provides rel tag markup"
+msgstr "Dette gir rel-tag markup"
+
+#: inc/post-tags.php:899
+#: inc/tag-clouds.php:987
+msgid "it creates"
+msgstr "det oppretter"
+
+#: inc/post-tags.php:900
+msgid "Replaced by the RSS tag link"
+msgstr "Erstattet av RSS-etikettlenken"
+
+#: inc/post-tags.php:901
+msgid "Replaced by the tag ID"
+msgstr "Erstattet av etikett-ID-en"
+
+#: inc/post-tags.php:902
+msgid "Replaced by the tag’s name, formatted for attribute HTML"
+msgstr "Erstattet av etikettens navn, formatert for HTML-attributt"
+
+#: inc/post-tags.php:903
+msgid "The description of the tag"
+msgstr "Beskrivelsen av etiketten"
+
+#: inc/post-tags.php:904
+msgid "The font size of the tag"
+msgstr "Fontstørrelsen til etiketten"
+
+#: inc/post-tags.php:905
+msgid "The font color of the tag"
+msgstr "Fontfargen til etiketten"
+
+#: inc/post-tags.php:907
+msgid "You can also add HTML elements to the formatting."
+msgstr "Du kan også legge til HTML-elementer til formateringen."
+
+#: inc/post-tags.php:943
+msgid "Exclude hidden terms from Current Post?"
+msgstr "Ekskluder skjulte termer fra Nåværende Innlegg?"
+
+#: inc/post-tags.php:974
+#: inc/related-posts.php:1227
+msgid ""
+"You're using PublishPress Taxonomies Free.\n"
+"                                            The Pro version has more "
+"features and support."
+msgstr ""
+"Du bruker PublishPress Taxonomies Free. Den pro versionen har flere "
+"funksjoner og støtte."
+
+#: inc/post-tags.php:977
+#: inc/related-posts.php:1231
+#: inc/tag-clouds.php:1022
+#: includes-core/TaxopressCoreAdmin.php:21
+#: includes-core/TaxopressCoreAdmin.php:81
+#: includes-core/TaxopressCoreAdmin.php:131
+#: includes-core/TaxopressCoreAdmin.php:184
+#: includes-core/TaxopressCoreAdmin.php:208
+#: includes-core/TaxopressCoreAdmin.php:232
+#: includes-core/TaxopressCoreAdmin.php:256
+#: includes-core/TaxopressCoreAdmin.php:283
+#: includes-core/TaxopressCoreAdmin.php:301
+#: includes-core/TaxopressCoreAdmin.php:401
+#: includes-core/TaxopressCoreAdmin.php:420
+#: includes-core/TaxopressCoreAdmin.php:438
+#: includes-core/TaxopressCoreAdmin.php:456
+#: includes-core/TaxopressCoreAdmin.php:474
+#: includes-core/TaxopressCoreAdmin.php:550
+#: includes-core/TaxopressCoreAdmin.php:574
+#: includes-core/TaxopressCoreAdmin.php:598
+#: includes-core/TaxopressCoreAdmin.php:644
+#: includes-core/TaxopressCoreAdmin.php:682
+#: includes-core/TaxopressCoreAdmin.php:756
+msgid "Upgrade to Pro"
+msgstr "Oppgrader til Pro"
+
+#: inc/post-tags.php:1011
+msgid "Save Terms for Current Post"
+msgstr "Lagre Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:1017
+msgid "Add Terms for Current Post"
+msgstr "Legg til Termer for Nåværende Innlegg"
+
+#: inc/post-tags.php:1029
+#: inc/related-posts.php:1289
+#: inc/tag-clouds.php:1073, fuzzy
+msgid "Shortcode: "
+msgstr "Shortcode: "
+
+#: inc/post-tags.php:1060
+#: inc/related-posts.php:1319
+#: inc/tag-clouds.php:1103
+#: inc/taxonomies.php:1985
+msgid "Please complete the following required fields to save your changes:"
+msgstr ""
+"Vennligst fullfør de følgende obligatoriske feltene for å lagre endringene "
+"dine:"
+
+#: inc/post-tags.php:1063
+#: inc/related-posts.php:1322
+#: inc/tag-clouds.php:1106
+#: inc/taxonomies.php:1988
+msgid "Okay"
+msgstr "OK"
+
+#: inc/post-tags.php:1070
+#: inc/related-posts.php:1331
+#: inc/tag-clouds.php:1115
+#: inc/taxonomies.php:1997
+msgid "Yes"
+msgstr "Ja"
+
+#: inc/post-tags.php:1079
+#: inc/related-posts.php:1343
+#: modules/taxopress-ai/taxopress-ai.php:1040
+msgid "Security check failed."
+msgstr "Sikkerhetssjekk feilet."
+
+#: inc/post-tags.php:1083
+#: inc/related-posts.php:1347
+#: inc/tag-clouds.php:1134
+#: inc/terms-functions.php:299
+#: inc/terms-functions.php:316
+#: inc/terms-functions.php:360
+#: modules/taxopress-ai/taxopress-ai.php:1063
+#: modules/taxopress-ai/taxopress-ai.php:1673
+#: modules/taxopress-ai/taxopress-ai.php:1688
+msgid "Permission denied."
+msgstr "Tillatelse nektet."
+
+#: inc/post-tags.php:1090
+#: inc/related-posts.php:1354
+msgid "Select a post to see a preview."
+msgstr "Velg en post for å se en forhåndsvisning."
+
+#: inc/post-tags.php:1133
+msgid "No terms found for this post."
+msgstr "Ingen termer funnet for dette innlegget."
+
+#: inc/posts-table.php:26
+#: inc/schedule-logs-table.php:53
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1011, fuzzy
+msgid "Post"
+msgstr "Post"
+
+#: inc/posts-table.php:27
+#: inc/posts.php:165
+#: inc/posts.php:166
+#: inc/posts.php:217
+#: inc/related-posts.php:642
+msgid "Posts"
+msgstr "Innlegg"
+
+#: inc/posts-table.php:41
+#: inc/terms.php:176
+#: inc/terms.php:177
+#: inc/terms.php:243
+#: inc/terms.php:277
+msgid "Terms"
+msgstr "Termer"
+
+#: inc/posts-table.php:42
+#: inc/tag-clouds-table.php:69
+#: inc/tag-clouds.php:459
+msgid "Post Type"
+msgstr "post type"
+
+#: inc/posts-table.php:43
+msgid "Post Status"
+msgstr "Innleggsstatus"
+
+#: inc/posts-table.php:44
+#: inc/term-authors.php:282
+#: inc/term-authors.php:326
+#: inc/term-authors.php:337
+#: inc/term-authors.php:353
+msgid "Author"
+msgstr "Forfatter"
+
+#: inc/posts-table.php:45
+#: inc/schedule-logs-table.php:58
+msgid "Date"
+msgstr "Dato"
+
+#: inc/posts-table.php:123
+msgid "Filter by term"
+msgstr "Filtrer etter term"
+
+#: inc/posts-table.php:126
+msgid "Terms Filter"
+msgstr "Terminfilter"
+
+#: inc/posts-table.php:141
+#: inc/terms-table.php:948
+msgid "Filter by post type"
+msgstr "Filtrer etter post type"
+
+#: inc/posts-table.php:145
+msgid "Post Types Filter"
+msgstr "Innleggstypefilter"
+
+#: inc/posts-table.php:146
+#: inc/taxonomies.php:248
+msgid "All Post Types"
+msgstr "Alle posttyper"
+
+#: inc/posts-table.php:154
+#: inc/term-authors.php:204
+#: inc/terms-table.php:982
+msgid "Filter"
+msgstr "Filtrer"
+
+#: inc/posts-table.php:177
+msgid "No posts found."
+msgstr "Ingen innlegg funnet."
+
+#: inc/posts-tags-widget.php:21
+msgid "Terms for Current Post (PublishPress Taxonomies)"
+msgstr "Begreper for gjeldende innlegg (PublishPress Taxonomies)"
+
+#: inc/posts-tags-widget.php:24
+msgid "PublishPress Taxonomies Terms for Current Post Shortcode"
+msgstr "PublishPress Taxonomies begreper for gjeldende innlegg shortcode"
+
+#: inc/posts-tags-widget.php:106
+#: inc/related-posts-widget.php:106
+msgid "this page."
+msgstr "denne siden."
+
+#: inc/posts-tags-widget.php:109
+msgid "Terms for Current Post are added on "
+msgstr "Begreper for gjeldende innlegg legges til den "
+
+#: inc/posts-tags-widget.php:117
+msgid "Select widget terms for current post."
+msgstr "Velg widget-begreper for gjeldende innlegg."
+
+#: inc/posts-tags-widget.php:138
+#: inc/related-posts-widget.php:138
+msgid "Here"
+msgstr "Her"
+
+#: inc/posts-tags-widget.php:141
+msgid "No terms for current post shortcode available. Add new shortcode "
+msgstr ""
+"Ingen begreper for gjeldende innlegg shortcode tilgjengelig. Legg til ny "
+"shortcode "
+
+#: inc/posts.php:219
+msgid ""
+"This feature allows you to search for terms and see all the posts attached "
+"to that term."
+msgstr ""
+"Denne funksjonen lar deg søke etter begreper og se alle innlegg knyttet til "
+"det begrepet."
+
+#: inc/posts.php:244
+msgid "Search Posts"
+msgstr "Søk innlegg"
+
+#: inc/related-posts-functions.php:246
+msgid "Related Posts successfully deleted."
+msgstr "Relaterte innlegg slettet med suksess."
+
+#: inc/related-posts-functions.php:342
+msgid "Related Posts not found."
+msgstr "Relaterte innlegg ikke funnet."
+
+#: inc/related-posts-functions.php:408
+#: inc/related-posts-table.php:17
+#: inc/related-posts.php:75
+#: inc/related-posts.php:76
+#: inc/related-posts.php:133
+msgid "Related Posts"
+msgstr "Relaterte innlegg"
+
+#: inc/related-posts-functions.php:417
+msgid "No related posts."
+msgstr "Ingen relaterte innlegg."
+
+#: inc/related-posts-table.php:16
+msgid "Related Post"
+msgstr "Relatert innlegg"
+
+#: inc/related-posts-table.php:69
+#: inc/related-posts.php:343
+#: inc/related-posts.php:821
+#: inc/taxonomies.php:482
+#: inc/terms-table.php:775
+msgid "Post Types"
+msgstr "Posttyper"
+
+#: inc/related-posts-table.php:351
+msgid "Current post type"
+msgstr "Nåværende posttype"
+
+#: inc/related-posts-table.php:353
+#: inc/tag-clouds-table.php:361
+msgid "All"
+msgstr "Alle"
+
+#: inc/related-posts-table.php:388
+#: includes-core/TaxopressCoreAdmin.php:694
+msgid "Default"
+msgstr "Standard"
+
+#: inc/related-posts-widget.php:24
+msgid "PublishPress Taxonomies Related Posts Shortcode"
+msgstr "PublishPress Taxonomies Relaterte innlegg Shortcode"
+
+#: inc/related-posts-widget.php:109
+msgid "Related Posts are added on "
+msgstr "Relaterte innlegg legges til den "
+
+#: inc/related-posts-widget.php:117
+msgid "Select widget Related Posts."
+msgstr "Velg widget Relaterte innlegg."
+
+#: inc/related-posts-widget.php:141
+msgid "No Related Posts shortcode available. Add new shortcode "
+msgstr "Ingen Relaterte innlegg shortcode tilgjengelig. Legg til ny shortcode "
+
+#: inc/related-posts.php:139
+msgid "Add New Related Post"
+msgstr "Legg til nytt relatert innlegg"
+
+#: inc/related-posts.php:142
+msgid ""
+"The Related Posts feature works by checking for shared taxonomy terms. If "
+"your post has the terms “WordPress” and “Website”, then Related Posts will "
+"display other posts that also have the terms “WordPress” and “Website”."
+msgstr ""
+"Funksjonen Relaterte innlegg fungerer ved å sjekke for delte "
+"taksonomibegrep. Hvis innlegget ditt har begrepene “WordPress” og "
+"“Nettside”, vil Relaterte innlegg vise andre innlegg som også har begrepene "
+"“WordPress” og “Nettside”."
+
+#: inc/related-posts.php:161
+msgid "Search Related Posts"
+msgstr "Søk etter relaterte innlegg"
+
+#: inc/related-posts.php:236
+msgid "Manage Related Posts"
+msgstr "Administrer relaterte innlegg"
+
+#: inc/related-posts.php:252
+msgid "Preview Related Posts"
+msgstr "Forhåndsvis relaterte innlegg"
+
+#: inc/related-posts.php:302
+msgid "Edit Related Posts"
+msgstr "Rediger relaterte innlegg"
+
+#: inc/related-posts.php:309
+msgid "Add new Related Posts"
+msgstr "Legg til nye relaterte innlegg"
+
+#: inc/related-posts.php:320
+msgid "To create more Related Posts, please upgrade to PublishPress Taxonomies Pro."
+msgstr ""
+"For å opprette flere relaterte innlegg, vennligst oppgrader til "
+"PublishPress Taxonomies Pro."
+
+#: inc/related-posts.php:326
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Related Posts. "
+"You can create Related Posts for any taxonomy and then display those "
+"Related Posts anywhere on your site."
+msgstr ""
+"Med PublishPress Taxonomies Pro kan du opprette ubegrensede relaterte "
+"innlegg. Du kan opprette relaterte innlegg for hvilken som helst taksonomi "
+"og deretter vise disse relaterte innleggene hvor som helst på nettstedet "
+"ditt."
+
+#: inc/related-posts.php:359
+#: inc/related-posts.php:726
+#: inc/tag-clouds-table.php:70
+#: inc/tag-clouds.php:705
+msgid "Display format"
+msgstr "Visningsformat"
+
+#: inc/related-posts.php:367
+#: inc/taxonomies.php:505
+msgid "Advanced"
+msgstr "Avansert"
+
+#: inc/related-posts.php:418
+msgid "Hide title in output ?"
+msgstr "Skjul tittel i utdata?"
+
+#: inc/related-posts.php:430
+#: inc/schedule-logs-table.php:203
+#: inc/tag-clouds.php:417
+msgid "None"
+msgstr "Ingen"
+
+#: inc/related-posts.php:434, fuzzy
+msgid "H1"
+msgstr "H1"
+
+#: inc/related-posts.php:438
+#: inc/tag-clouds.php:418, fuzzy
+msgid "H2"
+msgstr "H2"
+
+#: inc/related-posts.php:442
+#: inc/tag-clouds.php:419, fuzzy
+msgid "H3"
+msgstr "H3"
+
+#: inc/related-posts.php:446
+#: inc/tag-clouds.php:420, fuzzy
+msgid "H4"
+msgstr "H4"
+
+#: inc/related-posts.php:451
+#: inc/tag-clouds.php:421, fuzzy
+msgid "H5"
+msgstr "H5"
+
+#: inc/related-posts.php:455
+#: inc/tag-clouds.php:422, fuzzy
+msgid "H6"
+msgstr "H6"
+
+#: inc/related-posts.php:469
+#: inc/tag-clouds.php:436
+msgid "Title header"
+msgstr "Titteloverskrift"
+
+#: inc/related-posts.php:655
+msgid "Maximum related posts to display"
+msgstr "Maksimalt antall relaterte innlegg som skal vises"
+
+#: inc/related-posts.php:659
+msgid "Specify the number of related posts to display."
+msgstr "Spesifiser antallet relaterte innlegg som skal vises."
+
+#: inc/related-posts.php:663
+msgid "Attempt to automatically display related posts"
+msgstr "Forsøk å automatisk vise relaterte innlegg"
+
+#: inc/related-posts.php:666
+msgid ""
+"PublishPress Taxonomies will attempt to automatically display related posts "
+"in this content. It may not be successful for all post types and layouts."
+msgstr ""
+"PublishPress Taxonomies vil forsøke å automatisk vise relaterte innlegg i "
+"dette innholdet. Det kan hende det ikke lykkes for alle innleggstyper og "
+"oppsett."
+
+#: inc/related-posts.php:715
+msgid "Box List"
+msgstr "Boks liste"
+
+#: inc/related-posts.php:716
+#: inc/tag-clouds-table.php:379
+#: inc/tag-clouds.php:691
+msgid "Unordered List (UL/LI)"
+msgstr "Uordnet liste (UL/LI)"
+
+#: inc/related-posts.php:717
+#: inc/tag-clouds-table.php:380
+#: inc/tag-clouds.php:692
+msgid "Ordered List (OL/LI)"
+msgstr "Ordnet liste (OL/LI)"
+
+#: inc/related-posts.php:747
+#, php-format
+msgid ""
+"This setting allows you to customize the appearance of Related Post links. "
+"You can use any of the tokens shown below or find more details %1sin the "
+"documentation%2s."
+msgstr ""
+"Denne innstillingen lar deg tilpasse utseendet på relaterte innlegg-lenker. "
+"Du kan bruke noen av tokenene vist nedenfor eller finne mer informasjon "
+"%1si dokumentasjonen%2s."
+
+#: inc/related-posts.php:757
+msgid "Related Posts format"
+msgstr "Format for relaterte innlegg"
+
+#: inc/related-posts.php:762
+msgid "Here are the tokens you can use for related posts format"
+msgstr "Her er tokenene du kan bruke for formatet for relaterte innlegg"
+
+#: inc/related-posts.php:764
+msgid "The URL of the post"
+msgstr "URL-en til innlegget"
+
+#: inc/related-posts.php:765
+msgid "The title of the post"
+msgstr "Tittelen på innlegget"
+
+#: inc/related-posts.php:766
+msgid "The date of the post (this shows inside a tooltip)"
+msgstr "Datoen for innlegget (denne vises inne i et verktøytips)"
+
+#: inc/related-posts.php:767
+msgid "The number of tags used by both posts"
+msgstr "Antall tagger brukt av begge innlegg"
+
+#: inc/related-posts.php:768
+msgid "The number of comments on the post"
+msgstr "Antall kommentarer på innlegget"
+
+#: inc/related-posts.php:769
+msgid "The ID of the post"
+msgstr "ID-en til innlegget"
+
+#: inc/related-posts.php:770
+msgid "A list of tags used by both the current post and the related post"
+msgstr ""
+"En liste over tagger brukt av både det nåværende innlegget og det relaterte "
+"innlegget"
+
+#: inc/related-posts.php:771
+msgid "The post excerpt"
+msgstr "Utdraget av innlegget"
+
+#: inc/related-posts.php:772
+msgid "The post featured image URL"
+msgstr "URL for det utvalgte bildet av innlegget"
+
+#: inc/related-posts.php:773
+msgid "The post content"
+msgstr "Innholdet i innlegget"
+
+#: inc/related-posts.php:774
+msgid "The post category"
+msgstr "Kategorien til innlegget"
+
+#: inc/related-posts.php:775
+msgid "The font size of the post"
+msgstr "Skriftstørrelsen til innlegget"
+
+#: inc/related-posts.php:776
+msgid "The color of the post title"
+msgstr "Fargen på posttittelen"
+
+#: inc/related-posts.php:824
+msgid "PublishPress Taxonomies will display related posts from selected post types."
+msgstr "PublishPress Taxonomies vil vise relaterte innlegg fra valgte innleggstyper."
+
+#: inc/related-posts.php:878
+msgid "Text to display before posts list"
+msgstr "Tekst som skal vises før innlegglisten"
+
+#: inc/related-posts.php:882
+msgid "Enter the text that should be displayed before the posts list."
+msgstr "Skriv inn teksten som skal vises før innlegglisten."
+
+#: inc/related-posts.php:894
+msgid "Text to display after posts list"
+msgstr "Tekst som skal vises etter innlegglisten"
+
+#: inc/related-posts.php:898
+msgid "Enter the text that should be display after the posts list."
+msgstr "Skriv inn teksten som skal vises etter innlegglisten."
+
+#: inc/related-posts.php:944
+msgid "Limit related posts based on timeframe"
+msgstr "Begrens relaterte innlegg basert på tidsramme"
+
+#: inc/related-posts.php:956
+msgid "Least common tags between posts"
+msgstr "Minst vanlige merker mellom innlegg"
+
+#: inc/related-posts.php:963
+msgid "Most common tags between posts"
+msgstr "Mest vanlige merker mellom innlegg"
+
+#: inc/related-posts.php:971
+msgid "Older Entries"
+msgstr "Eldre innlegg"
+
+#: inc/related-posts.php:975
+msgid "Newer Entries"
+msgstr "Nyere innlegg"
+
+#: inc/related-posts.php:979
+msgid "Alphabetical"
+msgstr "Alfabetisk"
+
+#: inc/related-posts.php:983
+msgid "Inverse Alphabetical"
+msgstr "Omvendt alfabetisk"
+
+#: inc/related-posts.php:990
+#: includes-core/TaxopressCoreAdmin.php:944
+#: includes-core/TaxopressCoreAdmin.php:1004
+#: includes-core/TaxopressCoreAdmin.php:1048
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:200
+msgid "Random"
+msgstr "Tilfeldig"
+
+#: inc/related-posts.php:1000
+msgid "Related Posts Order"
+msgstr "Rekkefølge for relaterte innlegg"
+
+#: inc/related-posts.php:1012
+msgid "Text to show when there is no related post"
+msgstr "Tekst som vises når det ikke finnes noe relatert innlegg"
+
+#: inc/related-posts.php:1040
+msgid "Hide output if no related post is found ?"
+msgstr "Skjule utdata hvis ingen relaterte innlegg finnes?"
+
+#: inc/related-posts.php:1062
+msgid "Related Posts div class"
+msgstr "Klasse for relaterte innlegg div"
+
+#: inc/related-posts.php:1080
+msgid "d.m.Y (e.g., 09.10.2024)"
+msgstr "d.m.Y (f.eks. 09.10.2024)"
+
+#: inc/related-posts.php:1081
+msgid "F j, Y (e.g., October 9, 2024)"
+msgstr "F j, Y (f.eks. 9. oktober 2024)"
+
+#: inc/related-posts.php:1082
+msgid "Y-m-d (e.g., 2024-10-09)"
+msgstr "Y-m-d (f.eks. 2024-10-09)"
+
+#: inc/related-posts.php:1083
+msgid "m/d/Y (e.g., 10/09/2024)"
+msgstr "m/d/Y (f.eks. 10/09/2024)"
+
+#: inc/related-posts.php:1084
+msgid "d M, Y (e.g., 09 Oct, 2024)"
+msgstr "d M, Y (f.eks. 09 Okt, 2024)"
+
+#: inc/related-posts.php:1093
+msgid "Post date format"
+msgstr "Postdatoformat"
+
+#: inc/related-posts.php:1102
+msgid "Maximum characters of post content to display"
+msgstr "Maksimalt antall tegn i postinnhold som skal vises"
+
+#: inc/related-posts.php:1115
+msgid "Maximum number of categories"
+msgstr "Maksimalt antall kategorier"
+
+#: inc/related-posts.php:1119
+msgid "You must set zero (0) to display all post categories."
+msgstr "Du må sette null (0) for å vise alle postkategorier."
+
+#: inc/related-posts.php:1129
+msgid "Maximum number of tags"
+msgstr "Maksimalt antall tagger"
+
+#: inc/related-posts.php:1140
+msgid "Thumbnail (150x150)"
+msgstr "Miniatyrbilde (150x150)"
+
+#: inc/related-posts.php:1141, fuzzy
+msgid "Medium (300x300)"
+msgstr "Medium (300x300)"
+
+#: inc/related-posts.php:1142
+msgid "Large (1024x1024)"
+msgstr "Stor (1024x1024)"
+
+#: inc/related-posts.php:1143
+msgid "1536x1536 (High Res)"
+msgstr "1536x1536 (Høy oppløsning)"
+
+#: inc/related-posts.php:1144
+msgid "2048x2048 (Ultra High Res)"
+msgstr "2048x2048 (Ultra høy oppløsning)"
+
+#: inc/related-posts.php:1155
+msgid "Thumbnail image resolution"
+msgstr "Oppløsning for miniatyrbilde"
+
+#: inc/related-posts.php:1166
+msgid "Default post thumbnail"
+msgstr "Standard postminiatyrbilde"
+
+#: inc/related-posts.php:1177
+msgid "Using default PublishPress Taxonomies image"
+msgstr "Bruker standard PublishPress Taxonomies-bilde"
+
+#: inc/related-posts.php:1186
+msgid "Select Media"
+msgstr "Velg media"
+
+#: inc/related-posts.php:1189
+msgid "Use Default Image"
+msgstr "Bruk standardbilde"
+
+#: inc/related-posts.php:1192
+msgid "Remove Image"
+msgstr "Fjern bilde"
+
+#: inc/related-posts.php:1199
+msgid ""
+"Select the default %post_thumb_url% to be used when a post doesn't have a "
+"featured image."
+msgstr ""
+"Velg den standard %post_thumb_url% som skal brukes når et innlegg ikke har "
+"et utvalgt bilde."
+
+#: inc/related-posts.php:1268
+msgid "Save Related Posts"
+msgstr "Lagre relaterte innlegg"
+
+#: inc/related-posts.php:1276
+msgid "Add Related Posts"
+msgstr "Legg til relaterte innlegg"
+
+#: inc/related-posts.php:1422
+msgid "No related posts found."
+msgstr "Ingen relaterte innlegg funnet."
+
+#: inc/schedule-logs-table.php:15, fuzzy
+msgid "autotermsschedulelog"
+msgstr "autotermsschedulelog"
+
+#: inc/schedule-logs-table.php:16, fuzzy
+msgid "autotermsschedulelogs"
+msgstr "autotermsschedulelogs"
+
+#: inc/schedule-logs-table.php:52
+msgid "Select all scheduled auto terms logs"
+msgstr "Velg alle planlagte autoskjema-logg"
+
+#: inc/schedule-logs-table.php:54
+#: inc/terms-table.php:950
+msgid "Post type"
+msgstr "post type"
+
+#: inc/schedule-logs-table.php:56
+msgid "Terms added"
+msgstr "Betingelser lagt til"
+
+#: inc/schedule-logs-table.php:57
+msgid "Term sources"
+msgstr "Termkilder"
+
+#: inc/schedule-logs-table.php:71
+msgid "Schedule log is empty."
+msgstr "Planlogg er tom."
+
+#: inc/schedule-logs-table.php:82
+#. translators: %s: log ID.
+#, php-format
+msgid "Select scheduled auto terms log %s"
+msgstr "Velg planlagt autoskjema-logg %s"
+
+#: inc/schedule-logs-table.php:141
+msgid "Edit Main Post"
+msgstr "Rediger hovedinnlegg"
+
+#: inc/schedule-logs-table.php:154
+msgid "Delete Log"
+msgstr "Slett logg"
+
+#: inc/schedule.php:42
+#: inc/schedule.php:43
+#: inc/schedule.php:210
+msgid "Auto Terms Schedule"
+msgstr "Automatiske vilkår planlegging"
+
+#: inc/schedule.php:85
+msgid "Schedule is disabled. Please enable a schedule frequency to run a test."
+msgstr ""
+"Planlegging er deaktivert. Vennligst aktiver en planleggingsfrekvens for å "
+"kjøre en test."
+
+#: inc/schedule.php:101
+#, php-format
+msgid ""
+"Scheduled the cron event %s to run now. The original event will not be "
+"affected."
+msgstr ""
+"Planla cron-hendelsen %s til å kjøre nå. Den opprinnelige hendelsen vil "
+"ikke bli påvirket."
+
+#: inc/schedule.php:125
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1153
+msgid "An error occured."
+msgstr "En feil oppstod."
+
+#: inc/schedule.php:128
+msgid "Limit per batches is required."
+msgstr "Grense per batch er påkrevd."
+
+#: inc/schedule.php:130
+msgid "Batches wait time is required."
+msgstr "Ventetid per batch er påkrevd."
+
+#: inc/schedule.php:163
+msgid "Schedule is not enabled for selected Auto Terms."
+msgstr "Planlegging er ikke aktivert for valgte Auto Terms."
+
+#: inc/schedule.php:212
+msgid ""
+"This feature allows you to run the Auto Terms feature on a schedule. This "
+"is helpful if you regularly import content into WordPress. PublishPress "
+"Taxonomies can run on a schedule and add terms to your imported content."
+msgstr ""
+"Denne funksjonen lar deg kjøre Auto Terms-funksjonen etter en tidsplan. "
+"Dette er nyttig hvis du regelmessig importerer innhold til WordPress. "
+"PublishPress Taxonomies kan kjøre etter en tidsplan og legge til termer i "
+"ditt importerte innhold."
+
+#: inc/schedule.php:222
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: inc/schedule.php:234
+msgid "Select an option..."
+msgstr "Velg et alternativ..."
+
+#: inc/schedule.php:258
+#: modules/taxopress-ai/taxopress-ai.php:1480
+msgid "Auto Terms setting"
+msgstr "Innstilling for Auto Terms"
+
+#: inc/schedule.php:262
+msgid "Select Auto Terms settings to use when running the \"Schedule\" feature."
+msgstr ""
+"Velg innstillinger for Auto Terms som skal brukes når du kjører "
+"\"Planlegging\"-funksjonen."
+
+#: inc/schedule.php:268
+msgid "Do not run on a schedule"
+msgstr "Kjør ikke etter en tidsplan"
+
+#: inc/schedule.php:269
+msgid "Weekly"
+msgstr "Ukentlig"
+
+#: inc/schedule.php:273
+msgid "Schedule Frequency"
+msgstr "Planleggingsfrekvens"
+
+#: inc/schedule.php:299
+msgid "Disable 'Do not run on a schedule' to select schedule frequency."
+msgstr "Deaktiver 'Kjør ikke etter en tidsplan' for å velge planleggingsfrekvens."
+
+#: inc/schedule.php:347
+msgid "Exclude previously analyzed content"
+msgstr "Ekskluder tidligere analyserte innlegg"
+
+#: inc/schedule.php:348
+msgid ""
+"This enables you to skip posts that have already been analyzed by the "
+"Schedule feature."
+msgstr ""
+"Dette gjør at du kan hoppe over innlegg som allerede er analysert av "
+"Planlegging-funksjonen."
+
+#: inc/schedule.php:356
+msgid "Limit per batches"
+msgstr "Grense per batch"
+
+#: inc/schedule.php:360
+msgid ""
+"This enables your scheduled Auto Terms to run in batches. If you have a lot "
+"of content, set this to a lower number to avoid timeouts."
+msgstr ""
+"Dette gjør at dine planlagte Auto Terms kan kjøres i batcher. Hvis du har "
+"mye innhold, sett dette til et lavere tall for å unngå tidsavbrudd."
+
+#: inc/schedule.php:370
+msgid "Batches wait time"
+msgstr "Ventetid per batch"
+
+#: inc/schedule.php:371
+msgid ""
+"This is the wait time (in seconds) between processing batches of Auto "
+"Terms. If you have a lot of existing content, set this to a higher number "
+"to avoid timeouts."
+msgstr ""
+"Dette er ventetiden (i sekunder) mellom behandling av batcher med Auto "
+"Terms. Hvis du har mye eksisterende innhold, sett dette til et høyere tall "
+"for å unngå tidsavbrudd."
+
+#: inc/schedule.php:380
+#: inc/schedule.php:415
+msgid "24 hours ago"
+msgstr "24 timer siden"
+
+#: inc/schedule.php:384
+#: inc/schedule.php:419
+msgid "7 days ago"
+msgstr "7 dager siden"
+
+#: inc/schedule.php:388
+#: inc/schedule.php:423
+msgid "2 weeks ago"
+msgstr "2 uker siden"
+
+#: inc/schedule.php:392
+#: inc/schedule.php:427
+msgid "1 month ago"
+msgstr "1 måned siden"
+
+#: inc/schedule.php:397
+#: inc/schedule.php:431
+msgid "6 months ago"
+msgstr "6 måneder siden"
+
+#: inc/schedule.php:401
+#: inc/schedule.php:435
+msgid "1 year ago"
+msgstr "1 år siden"
+
+#: inc/schedule.php:452
+msgid "Limit Auto Terms, based on published date"
+msgstr "Begrens Auto Vilkår, basert på publiseringsdato"
+
+#: inc/schedule.php:456
+msgid ""
+"This setting can limit your scheduled Auto Terms query to only recent "
+"content. We recommend using this feature to avoid timeouts on large sites."
+msgstr ""
+"Denne innstillingen kan begrense forespørselen din for planlagte Auto "
+"Vilkår til kun nylig innhold. Vi anbefaler å bruke denne funksjonen for å "
+"unngå tidsavbrudd på store nettsteder."
+
+#: inc/schedule.php:466
+msgid "Save Settings"
+msgstr "Lagre innstillinger"
+
+#: inc/schedule.php:467
+msgid "Test Run"
+msgstr "Testkjøring"
+
+#: inc/schedule.php:476
+msgid "Recent Schedule Runs"
+msgstr "Nylige planlagte kjøringer"
+
+#: inc/schedule.php:482
+#, php-format
+msgid "You can see full log details on the %1s screen"
+msgstr "Du kan se full loggdetaljer på %1s-skjermen"
+
+#: inc/schedule.php:482
+msgid "Auto Terms Logs"
+msgstr "Auto Vilkår-loggene"
+
+#: inc/tag-clouds-functions.php:236
+msgid "Terms Display successfully deleted."
+msgstr "Vilkårsvisning ble slettet."
+
+#: inc/tag-clouds-functions.php:343
+#: inc/tag-clouds-table.php:16
+#: inc/tag-clouds-table.php:17
+#: inc/tag-clouds.php:75
+#: inc/tag-clouds.php:76
+#: inc/tag-clouds.php:131
+msgid "Terms Display"
+msgstr "Vilkårsvisning"
+
+#: inc/tag-clouds-table.php:378
+#: inc/tag-clouds.php:690
+#: includes-core/TaxopressCoreAdmin.php:772, fuzzy
+msgid "Cloud"
+msgstr "Cloud"
+
+#: inc/tag-clouds-table.php:381
+#: inc/tag-clouds.php:693, fuzzy
+msgid "WordPress Default"
+msgstr "WordPress Default"
+
+#: inc/tag-clouds-table.php:382
+#: inc/tag-clouds.php:694
+msgid "Table List"
+msgstr "Tabelliste"
+
+#: inc/tag-clouds-table.php:383
+#: inc/tag-clouds.php:695, fuzzy
+msgid "Border Cloud"
+msgstr "Border Cloud"
+
+#: inc/tag-clouds-table.php:384
+#: inc/tag-clouds.php:696
+msgid "Parent / Child"
+msgstr "Forelder / Barn"
+
+#: inc/tag-clouds.php:137
+msgid "Add New Terms Display"
+msgstr "Legg til ny visning av termer"
+
+#: inc/tag-clouds.php:140
+msgid ""
+"This feature allows you to create a customizable display of all the terms "
+"in one taxonomy."
+msgstr ""
+"Denne funksjonen lar deg lage en tilpassbar visning av alle termene i én "
+"taxonomy."
+
+#: inc/tag-clouds.php:163
+msgid "Search Terms Display"
+msgstr "Søk etter termer visning"
+
+#: inc/tag-clouds.php:244
+msgid "Manage Terms Display"
+msgstr "Administrer termer visning"
+
+#: inc/tag-clouds.php:260
+msgid "Preview Terms Display"
+msgstr "Forhåndsvisning av termer visning"
+
+#: inc/tag-clouds.php:265
+#: inc/terms-table.php:1434
+msgid "Move up"
+msgstr "Flytt opp"
+
+#: inc/tag-clouds.php:268
+#: inc/terms-table.php:1443
+msgid "Move down"
+msgstr "Flytt ned"
+
+#: inc/tag-clouds.php:305
+msgid "Edit Terms Display"
+msgstr "Rediger termer visning"
+
+#: inc/tag-clouds.php:312
+msgid "Add new Terms Display"
+msgstr "Legg til ny visning av termer"
+
+#: inc/tag-clouds.php:323
+msgid "To create more Terms Display, please upgrade to PublishPress Taxonomies Pro."
+msgstr ""
+"For å lage flere visninger av termer, vennligst oppgrader til PublishPress "
+"Taxonomies Pro."
+
+#: inc/tag-clouds.php:326
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Terms Display. "
+"You can create Terms Display for any taxonomy and then display those Terms "
+"Display anywhere on your site."
+msgstr ""
+"Med PublishPress Taxonomies Pro kan du lage ubegrensede visninger av "
+"termer. Du kan lage visninger av termer for hvilken som helst taxonomy og "
+"deretter vise disse visningene av termer hvor som helst på nettstedet ditt."
+
+#: inc/tag-clouds.php:410
+msgid "Hide title in output?"
+msgstr "Skjul tittel i utdata?"
+
+#: inc/tag-clouds.php:423
+msgid "Paragraph"
+msgstr "Avsnitt"
+
+#: inc/tag-clouds.php:424, fuzzy
+msgid "Div"
+msgstr "Div"
+
+#: inc/tag-clouds.php:442
+msgid "All post types"
+msgstr "Alle innleggstyper"
+
+#: inc/tag-clouds.php:493
+msgid "All Parent Terms"
+msgstr "Alle overordnede termer"
+
+#: inc/tag-clouds.php:543
+msgid "Parent Term"
+msgstr "Overordnet term"
+
+#: inc/tag-clouds.php:549
+msgid "Display only Parent Terms"
+msgstr "Vis kun overordnede termer"
+
+#: inc/tag-clouds.php:550
+msgid "Display only Sub-Terms"
+msgstr "Vis kun undertermer"
+
+#: inc/tag-clouds.php:551
+msgid "Display Parents and Sub-Terms"
+msgstr "Vis foreldre og underbegreper"
+
+#: inc/tag-clouds.php:561
+msgid "Display Mode"
+msgstr "Visningsmodus"
+
+#: inc/tag-clouds.php:578
+msgid "Term selection mode"
+msgstr "Modus for valg av begreper"
+
+#: inc/tag-clouds.php:586
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: inc/tag-clouds.php:589
+msgid "Display terms based on settings in the \"General\" tab."
+msgstr "Vis begreper basert på innstillinger i \"Generelt\" fanen."
+
+#: inc/tag-clouds.php:595
+msgid "Custom"
+msgstr "Egendefinert"
+
+#: inc/tag-clouds.php:598
+msgid ""
+"Display only the specific terms entered in the \"Custom terms to display\" "
+"field below."
+msgstr ""
+"Vis kun de spesifikke begrepene som er angitt i feltet \"Egendefinerte "
+"begreper å vise\" nedenfor."
+
+#: inc/tag-clouds.php:604
+msgid "Combined"
+msgstr "Kombinert"
+
+#: inc/tag-clouds.php:607
+msgid "Display automatic terms plus any additional custom terms specified below."
+msgstr ""
+"Vis automatiske begreper pluss eventuelle ekstra egendefinerte begreper "
+"spesifisert nedenfor."
+
+#: inc/tag-clouds.php:622
+msgid "Custom terms to display"
+msgstr "Egendefinerte begreper å vise"
+
+#: inc/tag-clouds.php:623
+msgid "Enter terms (comma-separated) to display. Used in Custom and Combined modes."
+msgstr ""
+"Skriv inn begreper (kommaseparert) som skal vises. Brukes i egendefinerte "
+"og kombinerte moduser."
+
+#: inc/tag-clouds.php:632
+msgid "Minimum term usage"
+msgstr "Minimum bruk av begrep"
+
+#: inc/tag-clouds.php:633
+msgid ""
+"Only display terms used by at least this many content items. Set to 0 for "
+"no minimum."
+msgstr ""
+"Bare vis begreper som brukes av minst så mange innholdselementer. Sett til "
+"0 for ingen minimum."
+
+#: inc/tag-clouds.php:756
+msgid "Exclude terms from terms display"
+msgstr "Ekskluder begreper fra visning av begreper"
+
+#: inc/tag-clouds.php:757
+msgid "Enter terms (comma-separated) to exclude from the terms display."
+msgstr ""
+"Skriv inn termer (kommaseparert) som skal ekskluderes fra visningen av "
+"termer."
+
+#: inc/tag-clouds.php:785
+msgid "Exclude hidden terms from Terms Display?"
+msgstr "Ekskluder skjulte termer fra visningen av termer?"
+
+#: inc/tag-clouds.php:821
+msgid "Hide display output if no terms?"
+msgstr "Skjul visningsutdata hvis ingen termer?"
+
+#: inc/tag-clouds.php:911
+msgid "This is the color of the least popular term"
+msgstr "Dette er fargen på den minst populære termen"
+
+#: inc/tag-clouds.php:922
+msgid "This is the color of the most popular term"
+msgstr "Dette er fargen på den mest populære termen"
+
+#: inc/tag-clouds.php:942
+msgid "Term display div class"
+msgstr "Div-klasse for visning av termer"
+
+#: inc/tag-clouds.php:967
+#, php-format
+msgid ""
+"This option allows you to change the format of your terms. You can use any "
+"of the tokens shown below. Find more details %1sin the documentation%2s."
+msgstr ""
+"Dette alternativet lar deg endre formatet på begrepene dine. Du kan bruke "
+"noen av tokenene vist nedenfor. Finn mer informasjon %1si "
+"dokumentasjonen%2s."
+
+#: inc/tag-clouds.php:977
+msgid "Terms Display format"
+msgstr "Visningsformat for termer"
+
+#: inc/tag-clouds.php:981
+msgid "Here are the tokens you can use for Term link format"
+msgstr "Her er tokenene du kan bruke for formatet til termlinker"
+
+#: inc/tag-clouds.php:983
+msgid "The URL of the term"
+msgstr "URL-en til termen"
+
+#: inc/tag-clouds.php:984
+msgid "The ID of the term"
+msgstr "ID-en til termen"
+
+#: inc/tag-clouds.php:985
+msgid "The weighted size of the term in the display"
+msgstr "Den vektede størrelsen på termen i visningen"
+
+#: inc/tag-clouds.php:986
+msgid "The number of times the term is used"
+msgstr "Antall ganger termen er brukt"
+
+#: inc/tag-clouds.php:988
+msgid "The font size for the term"
+msgstr "Skriftstørrelsen for termen"
+
+#: inc/tag-clouds.php:989
+msgid "The font color for the term"
+msgstr "Skriftfargen for termen"
+
+#: inc/tag-clouds.php:990
+msgid "The name of the term"
+msgstr "Navnet på termen"
+
+#: inc/tag-clouds.php:991
+msgid "The name of the term with any HTML stripped out"
+msgstr "Navnet på termen med all HTML fjernet"
+
+#: inc/tag-clouds.php:992
+msgid "The description of the term"
+msgstr "Beskrivelsen av termen"
+
+#: inc/tag-clouds.php:1018
+msgid ""
+"You're using PublishPress Taxonomies Free.\n"
+"                                        The Pro version has more features "
+"and support."
+msgstr ""
+"Du bruker PublishPress Taxonomies Free.\n"
+"                                        Pro-versjonen har flere funksjoner "
+"og støtte."
+
+#: inc/tag-clouds.php:1027
+msgid "Font size minimum must not be greater than Font size maximum value."
+msgstr "Minimum fontstørrelse må ikke være større enn maksimum fontstørrelse."
+
+#: inc/tag-clouds.php:1059
+msgid "Save Terms Display"
+msgstr "Lagre visning av termer"
+
+#: inc/tag-clouds.php:1063
+msgid "Add Terms Display"
+msgstr "Legg til visning av termer"
+
+#: inc/tag-clouds.php:1130
+msgid "Invalid nonce"
+msgstr "Ugyldig nonce"
+
+#: inc/tag-clouds.php:1138
+msgid "Missing display ID."
+msgstr "Mangler visnings-ID."
+
+#: inc/tag-clouds.php:1146
+msgid "Invalid terms display configuration."
+msgstr "Ugyldig konfigurasjon av termvisning."
+
+#: inc/tag-clouds.php:1198
+msgid "There are no terms in this taxonomy."
+msgstr "Det finnes ingen termer i denne taxonomien."
+
+#: inc/taxonomies-functions.php:126
+#: inc/taxonomies-functions.php:2063
+msgid "Please provide a taxonomy to delete"
+msgstr "Vennligst oppgi en taksonomi for å slette"
+
+#: inc/taxonomies-functions.php:279
+msgid "Please provide a taxonomy name"
+msgstr "Vennligst oppgi et taksonominavn"
+
+#: inc/taxonomies-functions.php:644
+msgid "Native taxonomy settings could not be verified after saving."
+msgstr "Innstillingene for native taxonomy kunne ikke bekreftes etter lagring."
+
+#: inc/taxonomies-functions.php:676
+msgid "A native preset could not be verified after saving."
+msgstr "En native forhåndsinnstilling kunne ikke bekreftes etter lagring."
+
+#: inc/taxonomies-functions.php:703
+msgid "The taxonomy term scope changed before conversion."
+msgstr "Omfanget for taxonomy-termen ble endret før konverteringen."
+
+#: inc/taxonomies-functions.php:717
+msgid "The taxonomy conversion could not be saved."
+msgstr "Konverteringen av taxonomy kunne ikke lagres."
+
+#: inc/taxonomies-functions.php:1209
+msgid "Object"
+msgstr "Objekt"
+
+#: inc/taxonomies-functions.php:1243
+#: inc/taxonomies-functions.php:1654
+#, php-format
+msgid "%s has been successfully added"
+msgstr "%s har blitt lagt til"
+
+#: inc/taxonomies-functions.php:1258
+#: inc/taxonomies-functions.php:1656
+#, php-format
+msgid "%s has failed to be added"
+msgstr "%s har ikke blitt lagt til"
+
+#: inc/taxonomies-functions.php:1273
+#: inc/taxonomies-functions.php:1660
+#, php-format
+msgid "%s has been successfully updated"
+msgstr "%s har blitt oppdatert"
+
+#: inc/taxonomies-functions.php:1287
+#: inc/taxonomies-functions.php:1662
+#, php-format
+msgid "%s has failed to be updated"
+msgstr "%s har ikke blitt oppdatert"
+
+#: inc/taxonomies-functions.php:1302
+#: inc/taxonomies-functions.php:1666
+#, php-format
+msgid "%s has been successfully deleted"
+msgstr "%s har blitt slettet"
+
+#: inc/taxonomies-functions.php:1316
+#: inc/taxonomies-functions.php:1668
+#, php-format
+msgid "%s has failed to be deleted"
+msgstr "%s har ikke blitt slettet"
+
+#: inc/taxonomies-functions.php:1328
+msgid "Nonce failed verification"
+msgstr "Nonce feilet verifikasjon"
+
+#: inc/taxonomies-functions.php:1342
+#, php-format
+msgid "Please choose a different taxonomy name. %s is already registered."
+msgstr "Vennligst velg et annet taksonominavn. %s er allerede registrert."
+
+#: inc/taxonomies-functions.php:1355
+msgid "Please provide a post type to attach to."
+msgstr "Vennligst oppgi en post type å knytte til."
+
+#: inc/taxonomies-functions.php:1378
+#, php-format
+msgid ""
+"Please choose a different post type name. %s matches an existing page slug, "
+"which can cause conflicts."
+msgstr ""
+"Vennligst velg et annet navn for post type. %s samsvarer med en "
+"eksisterende side-slug, noe som kan forårsake konflikter."
+
+#: inc/taxonomies-functions.php:1394
+msgid "Please do not use quotes in post type/taxonomy names or rewrite slugs"
+msgstr ""
+"Vennligst ikke bruk anførselstegn i post type/taxonomy navn eller skriv om "
+"slugs"
+
+#: inc/taxonomies-functions.php:1672
+#, php-format
+msgid "%s has been successfully imported"
+msgstr "%s har blitt importert med suksess"
+
+#: inc/taxonomies-functions.php:1674
+#, php-format
+msgid "%s has failed to be imported"
+msgstr "%s har ikke blitt importert"
+
+#: inc/taxonomies-functions.php:1760
+#: inc/taxonomies-functions.php:1778
+#: inc/taxonomies-functions.php:1801
+#: inc/taxonomies-functions.php:1820
+#: inc/taxonomies.php:1280
+#, php-format
+msgid "Add new %s"
+msgstr "Legg til ny %s"
+
+#: inc/taxonomies-functions.php:1761
+#: inc/taxonomies-functions.php:1776
+#: inc/taxonomies-functions.php:1802
+#: inc/taxonomies-functions.php:1818
+#: inc/taxonomies.php:1214
+#, php-format
+msgid "Edit %s"
+msgstr "Rediger %s"
+
+#: inc/taxonomies-functions.php:1762
+#: inc/taxonomies-functions.php:1803
+#, php-format
+msgid "New %s"
+msgstr "Ny %s"
+
+#: inc/taxonomies-functions.php:1763
+#: inc/taxonomies-functions.php:1764
+#: inc/taxonomies-functions.php:1804
+#: inc/taxonomies-functions.php:1807
+#: inc/taxonomies.php:1235
+#, php-format
+msgid "View %s"
+msgstr "Vis %s"
+
+#: inc/taxonomies-functions.php:1765
+#: inc/taxonomies-functions.php:1773
+#: inc/taxonomies-functions.php:1808
+#: inc/taxonomies-functions.php:1826
+#: inc/taxonomies-functions.php:2523
+#: inc/taxonomies.php:1193
+#: inc/terms-table.php:943
+#, php-format
+msgid "All %s"
+msgstr "Alle %s"
+
+#: inc/taxonomies-functions.php:1766
+#: inc/taxonomies-functions.php:1771
+#: inc/taxonomies-functions.php:1809
+#: inc/taxonomies-functions.php:1824
+#: inc/taxonomies.php:1364
+#, php-format
+msgid "Search %s"
+msgstr "Søk %s"
+
+#: inc/taxonomies-functions.php:1767
+#: inc/taxonomies-functions.php:1810
+#, php-format
+msgid "No %s found."
+msgstr "Ingen %s funnet."
+
+#: inc/taxonomies-functions.php:1768
+#: inc/taxonomies-functions.php:1811
+#, php-format
+msgid "No %s found in trash."
+msgstr "Ingen %s funnet i søppel."
+
+#: inc/taxonomies-functions.php:1772
+#: inc/taxonomies-functions.php:1825
+#: inc/taxonomies.php:1385
+#, php-format
+msgid "Popular %s"
+msgstr "Populære %s"
+
+#: inc/taxonomies-functions.php:1774
+#: inc/taxonomies-functions.php:1816
+#: inc/taxonomies.php:1322
+#, php-format
+msgid "Parent %s"
+msgstr "Forelder %s"
+
+#: inc/taxonomies-functions.php:1775
+#: inc/taxonomies-functions.php:1817
+#: inc/taxonomies.php:1343
+#, php-format
+msgid "Parent %s:"
+msgstr "Forelder %s:"
+
+#: inc/taxonomies-functions.php:1777
+#: inc/taxonomies-functions.php:1819
+#, php-format
+msgid "Update %s"
+msgstr "Oppdater %s"
+
+#: inc/taxonomies-functions.php:1779
+#: inc/taxonomies-functions.php:1821
+#: inc/taxonomies.php:1301
+#, php-format
+msgid "New %s name"
+msgstr "Nytt %s navn"
+
+#: inc/taxonomies-functions.php:1780
+#: inc/taxonomies-functions.php:1827
+#: inc/taxonomies.php:1411
+#. translators: Used for autofill
+#, php-format
+msgid "Separate %s with commas"
+msgstr "Skill %s med komma"
+
+#: inc/taxonomies-functions.php:1781
+#: inc/taxonomies-functions.php:1828
+#: inc/taxonomies.php:1436
+#, php-format
+msgid "Add or remove %s"
+msgstr "Legg til eller fjern %s"
+
+#: inc/taxonomies-functions.php:1782
+#: inc/taxonomies-functions.php:1829
+#: inc/taxonomies.php:1462
+#. translators: Used for autofill
+#, php-format
+msgid "Choose from the most used %s"
+msgstr "Velg fra de mest brukte %s"
+
+#: inc/taxonomies-functions.php:1908
+msgid "Kindly select an action in bulk action dropdown!"
+msgstr "Vennligst velg en handling i nedtrekksmenyen for massehandling!"
+
+#: inc/taxonomies-functions.php:1920
+msgid "Kindly select atleast one taxonomy to proceed"
+msgstr "Vennligst velg minst én taxonomy for å fortsette"
+
+#: inc/taxonomies-functions.php:1931
+msgid "Taxonomy has been successfully deactivated"
+msgstr "Taxonomy har blitt deaktivert"
+
+#: inc/taxonomies-functions.php:1940
+msgid "Taxonomy has been successfully activated"
+msgstr "Taxonomy har blitt aktivert"
+
+#: inc/taxonomies-functions.php:1949
+msgid "Taxonomy has been successfully deleted"
+msgstr "Taxonomy har blitt slettet"
+
+#: inc/taxonomies.php:79
+msgid ""
+"Are you sure you want to delete this? Deleting will NOT remove created "
+"content."
+msgstr ""
+"Er du sikker på at du vil slette dette? Sletting vil IKKE fjerne opprettet "
+"innhold."
+
+#: inc/taxonomies.php:83
+msgid "Please select at least one post type."
+msgstr "Vennligst velg minst én post type."
+
+#: inc/taxonomies.php:85
+msgid "Taxonomy slug cannot be numbers only."
+msgstr "Taxonomy slug kan ikke være kun tall."
+
+#: inc/taxonomies.php:116
+#: inc/taxonomies.php:117
+#: inc/taxonomies.php:179
+msgid "Taxonomies"
+msgstr "Taxonomies"
+
+#: inc/taxonomies.php:181
+msgid "Add New"
+msgstr "Legg til ny"
+
+#: inc/taxonomies.php:183
+msgid "Add from Templates"
+msgstr "Legg til fra maler"
+
+#: inc/taxonomies.php:185
+msgid ""
+"This feature allows you to create new taxonomies and edit all the settings "
+"for each taxonomy."
+msgstr ""
+"Denne funksjonen lar deg opprette nye taxonomies og redigere alle "
+"innstillingene for hver taxonomy."
+
+#: inc/taxonomies.php:208
+msgid "Search Taxonomies"
+msgstr "Søk taxonomies"
+
+#: inc/taxonomies.php:226
+#: inc/terms-table.php:970
+msgid "All Taxonomies"
+msgstr "Alle taxonomies"
+
+#: inc/taxonomies.php:227
+#: inc/terms-table.php:971
+msgid "Public Taxonomies"
+msgstr "Offentlige taxonomies"
+
+#: inc/taxonomies.php:228
+#: inc/terms-table.php:972
+msgid "Private Taxonomies"
+msgstr "Private taxonomies"
+
+#: inc/taxonomies.php:308
+msgid "Invalid nonce. Request is not authorized."
+msgstr "Ugyldig nonce. Forespørselen er ikke autorisert."
+
+#: inc/taxonomies.php:318
+msgid "You do not have permission to view terms in this taxonomy."
+msgstr "Du har ikke tillatelse til å se vilkår i denne taxonomy."
+
+#: inc/taxonomies.php:333
+msgid "Unable to retrieve terms for this taxonomy."
+msgstr "Kan ikke hente vilkår for denne taxonomy."
+
+#: inc/taxonomies.php:441
+msgid "Manage Taxonomy"
+msgstr "Administrer Taxonomy"
+
+#: inc/taxonomies.php:463
+msgid "Edit Taxonomy"
+msgstr "Rediger Taxonomy"
+
+#: inc/taxonomies.php:465
+msgid "Add new Taxonomy"
+msgstr "Legg til ny Taxonomy"
+
+#: inc/taxonomies.php:488, fuzzy
+msgid "Permalinks"
+msgstr "Permalinks"
+
+#: inc/taxonomies.php:493
+msgid "Admin Area"
+msgstr "Admin område"
+
+#: inc/taxonomies.php:497
+msgid "Other Labels"
+msgstr "Andre etiketter"
+
+#: inc/taxonomies.php:501, fuzzy
+msgid "REST API"
+msgstr "REST API"
+
+#: inc/taxonomies.php:509
+msgid "Order"
+msgstr "Bestilling"
+
+#: inc/taxonomies.php:514
+#: inc/terms-table.php:772
+#: inc/terms-table.php:1667, fuzzy
+msgid "Slug"
+msgstr "Slug"
+
+#: inc/taxonomies.php:523
+msgid "Deactivate or Delete"
+msgstr "Deaktiver eller Slett"
+
+#: inc/taxonomies.php:541
+#: inc/taxonomies.php:812, fuzzy
+msgid "Taxonomy Slug"
+msgstr "Taxonomy Slug"
+
+#: inc/taxonomies.php:544
+#: inc/taxonomies.php:815
+msgid "Slug has changed"
+msgstr "Slug har endret seg"
+
+#: inc/taxonomies.php:549
+#: inc/taxonomies.php:820
+msgid "Slug already exists"
+msgstr "Slug eksisterer allerede"
+
+#: inc/taxonomies.php:553
+#: inc/taxonomies.php:825
+msgid "Special character not allowed in slug."
+msgstr "Spesialtegn er ikke tillatt i slug."
+
+#: inc/taxonomies.php:564
+msgid ""
+"The “slug” is the URL-friendly version of the name. It is usually all "
+"lowercase and contains only letters, numbers, and underscores."
+msgstr ""
+"“Slug” er den URL-vennlige versjonen av navnet. Den er vanligvis helt med "
+"små bokstaver og inneholder kun bokstaver, tall og understreker."
+
+#: inc/taxonomies.php:576
+#: inc/taxonomies.php:845
+msgid ""
+"DO NOT EDIT the taxonomy slug unless also planning to migrate terms. "
+"Changing the slug registers a new taxonomy entry."
+msgstr ""
+"IKKE REDIGER slug-en for taxonomy med mindre du også planlegger å migrere "
+"termer. Å endre slug-en registrerer et nytt taxonomy-oppføring."
+
+#: inc/taxonomies.php:589
+#: inc/taxonomies.php:858
+msgid "Migrate terms to newly renamed taxonomy?"
+msgstr "Migrere termer til nylig omdøpt taxonomy?"
+
+#: inc/taxonomies.php:608
+#: inc/taxonomies.php:1166
+msgid "(e.g. Jobs)"
+msgstr "(f.eks. Jobber)"
+
+#: inc/taxonomies.php:609
+msgid "Plural Label"
+msgstr "Flertalls etikett"
+
+#: inc/taxonomies.php:620
+msgid "(e.g. Job)"
+msgstr "(f.eks. Jobb)"
+
+#: inc/taxonomies.php:621
+msgid "Singular Label"
+msgstr "Enkel etikett"
+
+#: inc/taxonomies.php:648
+msgid "Parent-Child Relationships"
+msgstr "Foreldre-barn relasjoner"
+
+#: inc/taxonomies.php:649
+msgid "Can terms in this taxonomy be organized into hierarchical relationships?"
+msgstr "Kan termer i denne taksonomien organiseres i hierarkiske relasjoner?"
+
+#: inc/taxonomies.php:668
+#: inc/terms-table.php:765
+#: inc/terms-table.php:773
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: inc/taxonomies.php:669
+msgid "Describe what your taxonomy is used for."
+msgstr "Beskriv hva taksonomien din brukes til."
+
+#: inc/taxonomies.php:680
+msgid "Default Terms"
+msgstr "Standard termer"
+
+#: inc/taxonomies.php:681
+msgid ""
+"Set the default terms for this taxonomy. These will be automatically added "
+"to all new posts. Enter the term names or slugs. Separate multiple terms "
+"with by comma."
+msgstr ""
+"Sett standardtermene for denne taksonomien. Disse vil bli automatisk lagt "
+"til alle nye innlegg. Skriv inn termenavnene eller sluggene. Skill flere "
+"termer med komma."
+
+#: inc/taxonomies.php:789
+msgid "Archive page result"
+msgstr "Arkivside resultat"
+
+#: inc/taxonomies.php:790
+msgid ""
+"Normally, WordPress will only show one post type on taxonomy archive pages. "
+"Enable this feature to show content from all selected posts types."
+msgstr ""
+"Normalt vil WordPress kun vise én posttype på taksonomiarkivsider. Aktiver "
+"denne funksjonen for å vise innhold fra alle valgte posttyper."
+
+#: inc/taxonomies.php:899
+msgid "Rewrite"
+msgstr "Skriv om"
+
+#: inc/taxonomies.php:900
+msgid ""
+"WordPress can use a custom permalink for this taxonomy. It does not have to "
+"match the slug."
+msgstr ""
+"WordPress kan bruke en tilpasset permalink for denne taksonomien. Den "
+"trenger ikke å matche slugen."
+
+#: inc/taxonomies.php:912
+msgid "(default: taxonomy name)"
+msgstr "(standard: taksonomi navn)"
+
+#: inc/taxonomies.php:913
+msgid "Custom Rewrite Slug"
+msgstr "Tilpasset skriv om slug"
+
+#: inc/taxonomies.php:914
+msgid "Custom taxonomy rewrite slug."
+msgstr "Tilpasset taksonomi skriv om slug."
+
+#: inc/taxonomies.php:939
+msgid "Rewrite With Front"
+msgstr "Skriv om med front"
+
+#: inc/taxonomies.php:940
+msgid "Should the permastruct be prepended with the front base."
+msgstr "Skal permastructen forhåndsinnstilles med frontbase?"
+
+#: inc/taxonomies.php:966
+msgid "Rewrite Hierarchical"
+msgstr "Skriv om hierarkisk"
+
+#: inc/taxonomies.php:967
+msgid "Should the permastruct allow hierarchical urls."
+msgstr "Skal permastructen tillate hierarkiske URL-er?"
+
+#: inc/taxonomies.php:1003
+msgid "Show user interface"
+msgstr "Vis brukergrensesnitt"
+
+#: inc/taxonomies.php:1004
+msgid ""
+"Should there be a visible interface in the WordPress admin area to manage "
+"these terms?"
+msgstr ""
+"Skal det være et synlig grensesnitt i WordPress-adminområdet for å "
+"administrere disse termene?"
+
+#: inc/taxonomies.php:1027
+msgid "Show in admin menus"
+msgstr "Vis i admin-menyene"
+
+#: inc/taxonomies.php:1028
+msgid "Should there be links to this taxonomy in the WordPress admin menus?"
+msgstr "Skal det være lenker til denne taxonomy i WordPress admin-menyene?"
+
+#: inc/taxonomies.php:1051
+msgid "Show in frontend menus"
+msgstr "Vis i frontend-menyene"
+
+#: inc/taxonomies.php:1052
+msgid ""
+"Should this taxonomy be available for the frontend “Menus” and “Navigation” "
+"options?"
+msgstr ""
+"Skal denne taxonomy være tilgjengelig for frontend “Meny” og “Navigasjon” "
+"alternativer?"
+
+#: inc/taxonomies.php:1076
+msgid "Show admin column"
+msgstr "Vis admin-kolonne"
+
+#: inc/taxonomies.php:1077
+msgid ""
+"Should a column for this taxonomy appear on screens such as “Posts” and "
+"“Pages”?"
+msgstr ""
+"Skal en kolonne for denne taxonomy vises på skjermene som “Innlegg” og "
+"“Sider”?"
+
+#: inc/taxonomies.php:1100
+msgid "Show in \"Quick Edit\" and \"Bulk Edit\""
+msgstr "Vis i \"Rask redigering\" og \"Masseredigering\""
+
+#: inc/taxonomies.php:1104
+msgid ""
+"Should this taxonomy be available in editing tools on screens such as "
+"“Posts” and “Pages”?"
+msgstr ""
+"Skal denne taxonomy være tilgjengelig i redigeringsverktøy på skjermene som "
+"“Innlegg” og “Sider”?"
+
+#: inc/taxonomies.php:1128
+msgid "Show in Filter"
+msgstr "Vis i filter"
+
+#: inc/taxonomies.php:1132
+msgid ""
+"Should this taxonomy be available in filters on screens such as “Posts” and "
+"“Pages”?"
+msgstr ""
+"Skal denne taxonomy være tilgjengelig i filtre på skjermene som “Innlegg” "
+"og “Sider”?"
+
+#: inc/taxonomies.php:1140
+msgid "Term Authors"
+msgstr "Termforfattere"
+
+#: inc/taxonomies.php:1143
+msgid "Use global setting"
+msgstr "Bruk global innstilling"
+
+#: inc/taxonomies.php:1144
+msgid "Enabled"
+msgstr "Aktivert"
+
+#: inc/taxonomies.php:1145
+#: includes-core/TaxopressCoreAdmin.php:962
+msgid "Disabled"
+msgstr "Deaktivert"
+
+#: inc/taxonomies.php:1147
+msgid ""
+"Choose whether terms in this taxonomy can have authors. The global setting "
+"is in Settings → Term Authors. New terms default to the logged-in user."
+msgstr ""
+"Velg om termer i denne taxonomyen kan ha forfattere. Den globale "
+"innstillingen finnes under Innstillinger → Termforfattere. Nye termer "
+"tilordnes som standard den innloggede brukeren."
+
+#: inc/taxonomies.php:1167
+msgid "Menu Name"
+msgstr "Meny navn"
+
+#: inc/taxonomies.php:1168
+msgid "Custom admin menu name for your taxonomy."
+msgstr "Egendefinert admin-meny navn for din taxonomy."
+
+#: inc/taxonomies.php:1184
+msgid "(e.g. All Jobs)"
+msgstr "(f.eks. Alle Jobber)"
+
+#: inc/taxonomies.php:1185
+msgid "All Items"
+msgstr "Alle Elementer"
+
+#: inc/taxonomies.php:1186
+msgid ""
+"Used as tab text when showing all terms for hierarchical taxonomy while "
+"editing post."
+msgstr ""
+"Brukes som fane tekst når alle termer for hierarkisk taxonomy vises under "
+"redigering av innlegg."
+
+#: inc/taxonomies.php:1205
+msgid "(e.g. Edit Job)"
+msgstr "(f.eks. Rediger Jobb)"
+
+#: inc/taxonomies.php:1206
+msgid "Edit Item"
+msgstr "Rediger Element"
+
+#: inc/taxonomies.php:1207
+msgid "Used at the top of the term editor screen for an existing taxonomy term."
+msgstr ""
+"Brukes øverst på termen redigeringsskjermen for et eksisterende "
+"taxonomy-term."
+
+#: inc/taxonomies.php:1226
+msgid "(e.g. View Job)"
+msgstr "(f.eks. Vis Jobb)"
+
+#: inc/taxonomies.php:1227
+msgid "View Item"
+msgstr "Vis Element"
+
+#: inc/taxonomies.php:1228
+msgid ""
+"Used in the admin bar when viewing editor screen for an existing taxonomy "
+"term."
+msgstr ""
+"Brukt i admin-baren når du ser på redigeringsskjermen for et eksisterende "
+"taxonomy-term."
+
+#: inc/taxonomies.php:1247
+msgid "(e.g. Update Job Name)"
+msgstr "(f.eks. Oppdater Jobbnavn)"
+
+#: inc/taxonomies.php:1248
+msgid "Update Item Name"
+msgstr "Oppdater Elementnavn"
+
+#: inc/taxonomies.php:1249
+#: inc/taxonomies.php:1294
+#: inc/taxonomies.php:1315
+#: inc/taxonomies.php:1336
+#: inc/taxonomies.php:1357
+#: inc/taxonomies.php:1378
+#: inc/taxonomies.php:1405
+#: inc/taxonomies.php:1429
+#: inc/taxonomies.php:1456
+msgid "Custom taxonomy label. Used in the admin menu for displaying taxonomies."
+msgstr "Egendefinert taxonomy-etikett. Brukt i admin-menyen for å vise taxonomies."
+
+#: inc/taxonomies.php:1256
+#, php-format
+msgid "Update %s name"
+msgstr "Oppdater %s-navn"
+
+#: inc/taxonomies.php:1271
+msgid "(e.g. Add New Job)"
+msgstr "(f.eks. Legg til Ny Jobb)"
+
+#: inc/taxonomies.php:1272
+msgid "Add New Item"
+msgstr "Legg til Nytt Element"
+
+#: inc/taxonomies.php:1273
+msgid ""
+"Used at the top of the term editor screen and button text for a new "
+"taxonomy term."
+msgstr ""
+"Brukt øverst på termen redigeringsskjermen og knappetekst for et nytt "
+"taxonomy-term."
+
+#: inc/taxonomies.php:1292
+msgid "(e.g. New Job Name)"
+msgstr "(f.eks. Nytt Jobbnavn)"
+
+#: inc/taxonomies.php:1293
+msgid "New Item Name"
+msgstr "Nytt Elementnavn"
+
+#: inc/taxonomies.php:1313
+msgid "(e.g. Parent Job)"
+msgstr "(f.eks. Overordnet Jobb)"
+
+#: inc/taxonomies.php:1314
+msgid "Parent Item"
+msgstr "Overordnet Element"
+
+#: inc/taxonomies.php:1334
+msgid "(e.g. Parent Job:)"
+msgstr "(f.eks. Overordnet Jobb:)"
+
+#: inc/taxonomies.php:1335
+msgid "Parent Item Colon"
+msgstr "Overordnet Element Kolon"
+
+#: inc/taxonomies.php:1355
+msgid "(e.g. Search Jobs)"
+msgstr "(f.eks. Søk Jobber)"
+
+#: inc/taxonomies.php:1356
+msgid "Search Items"
+msgstr "Søk Elementer"
+
+#: inc/taxonomies.php:1376
+msgid "(e.g. Popular Jobs)"
+msgstr "(f.eks. Populære Jobber)"
+
+#: inc/taxonomies.php:1377
+msgid "Popular Items"
+msgstr "Populære Elementer"
+
+#: inc/taxonomies.php:1397
+msgid "(e.g. Separate Jobs with commas)"
+msgstr "(f.eks. Skill Jobber med komma)"
+
+#: inc/taxonomies.php:1401
+msgid "Separate Items with Commas"
+msgstr "Skill Elementer med Komma"
+
+#: inc/taxonomies.php:1424
+msgid "(e.g. Add or remove Jobs)"
+msgstr "(f.eks. Legg til eller fjern jobber)"
+
+#: inc/taxonomies.php:1428
+msgid "Add or Remove Items"
+msgstr "Legg til eller fjern elementer"
+
+#: inc/taxonomies.php:1451
+msgid "(e.g. Choose from the most used Jobs)"
+msgstr "(f.eks. Velg fra de mest brukte jobbene)"
+
+#: inc/taxonomies.php:1455
+msgid "Choose From Most Used"
+msgstr "Velg fra mest brukte"
+
+#: inc/taxonomies.php:1475
+msgid "(e.g. No jobs)"
+msgstr "(f.eks. Ingen jobber)"
+
+#: inc/taxonomies.php:1476
+msgid "No terms"
+msgstr "Ingen termer"
+
+#: inc/taxonomies.php:1477
+msgid ""
+"Used when indicating that there are no terms in the given taxonomy "
+"associated with an object."
+msgstr ""
+"Brukes når man indikerer at det ikke er noen termer i den gitte taksonomien "
+"knyttet til et objekt."
+
+#: inc/taxonomies.php:1484
+#, php-format
+msgid "No %s"
+msgstr "Ingen %s"
+
+#: inc/taxonomies.php:1496
+msgid "(e.g. Jobs list navigation)"
+msgstr "(f.eks. Navigering i jobblisten)"
+
+#: inc/taxonomies.php:1500
+msgid "Items List Navigation"
+msgstr "Navigering i elementlisten"
+
+#: inc/taxonomies.php:1501
+msgid "Screen reader text for the pagination heading on the term listing screen."
+msgstr "Skjermleser tekst for paginering overskriften på termlisten skjermen."
+
+#: inc/taxonomies.php:1508
+#, php-format
+msgid "%s list navigation"
+msgstr "%s liste navigering"
+
+#: inc/taxonomies.php:1523
+msgid "(e.g. Jobs list)"
+msgstr "(f.eks. Jobbliste)"
+
+#: inc/taxonomies.php:1524
+msgid "Items List"
+msgstr "Elementliste"
+
+#: inc/taxonomies.php:1525
+msgid "Screen reader text for the items list heading on the term listing screen."
+msgstr "Skjermleser tekst for elementlisten overskriften på termlisten skjermen."
+
+#: inc/taxonomies.php:1532
+#, php-format
+msgid "%s list"
+msgstr "%s liste"
+
+#: inc/taxonomies.php:1544
+msgid "(e.g. No jobs found)"
+msgstr "(f.eks. Ingen jobber funnet)"
+
+#: inc/taxonomies.php:1545
+msgid "Not Found"
+msgstr "Ikke funnet"
+
+#: inc/taxonomies.php:1546
+msgid ""
+"The text displayed via clicking ‘Choose from the most used items’ in the "
+"taxonomy meta box when no items are available."
+msgstr ""
+"Teksten som vises ved å klikke på ‘Velg fra de mest brukte elementene’ i "
+"taksonomi metaboksen når ingen elementer er tilgjengelige."
+
+#: inc/taxonomies.php:1553
+#, php-format
+msgid "No %s found"
+msgstr "Ingen %s funnet"
+
+#: inc/taxonomies.php:1565
+msgid "(e.g. &larr; Back to jobs"
+msgstr "(f.eks. &larr; Tilbake til jobber"
+
+#: inc/taxonomies.php:1569
+msgid "Back to Items"
+msgstr "Tilbake til elementer"
+
+#: inc/taxonomies.php:1570
+msgid ""
+"The text displayed after a term has been updated for a link back to main "
+"index."
+msgstr ""
+"Teksten som vises etter et begrep har blitt oppdatert for en lenke tilbake "
+"til hovedindeksen."
+
+#: inc/taxonomies.php:1577
+#, php-format
+msgid "Back to %s"
+msgstr "Tilbake til %s"
+
+#: inc/taxonomies.php:1609
+msgid "Show in REST API"
+msgstr "Vis i REST API"
+
+#: inc/taxonomies.php:1610
+msgid "Add the taxonomy to the WordPress wp-json API."
+msgstr "Legg til taksonomien i WordPress wp-json API."
+
+#: inc/taxonomies.php:1630, fuzzy
+msgid "REST API base slug"
+msgstr "REST API base slug"
+
+#: inc/taxonomies.php:1631
+msgid "The base slug that this taxonomy will use in the REST API."
+msgstr "Base slug som denne taksonomien vil bruke i REST API."
+
+#: inc/taxonomies.php:1639
+msgid "REST API controller class"
+msgstr "REST API controller klasse"
+
+#: inc/taxonomies.php:1643
+msgid ""
+"The name of a custom Rest Controller class instead of "
+"WP_REST_Terms_Controller."
+msgstr ""
+"Navnet på en tilpasset REST Controller klasse i stedet for "
+"WP_REST_Terms_Controller."
+
+#: inc/taxonomies.php:1644
+msgid "Custom controller to use instead of WP_REST_Terms_Controller."
+msgstr ""
+"Egendefinert kontroller som skal brukes i stedet for "
+"WP_REST_Terms_Controller."
+
+#: inc/taxonomies.php:1680
+msgid "Public"
+msgstr "Offentlig"
+
+#: inc/taxonomies.php:1681
+msgid "The taxonomy is for public use. It can be seen by frontend users."
+msgstr "Taksonomien er for offentlig bruk. Den kan sees av frontend-brukere."
+
+#: inc/taxonomies.php:1707
+msgid "Public Queryable"
+msgstr "Offentlig spørrbar"
+
+#: inc/taxonomies.php:1708
+msgid "The taxonomy is publicly queryable."
+msgstr "Taksonomien er offentlig spørrbar."
+
+#: inc/taxonomies.php:1734
+msgid "Query Var"
+msgstr "Spørringsvariabel"
+
+#: inc/taxonomies.php:1735
+msgid "Enable a custom query_var key for this taxonomy."
+msgstr "Aktiverer en egendefinert query_var-nøkkel for denne taksonomien."
+
+#: inc/taxonomies.php:1748
+msgid "Custom Query Var String"
+msgstr "Egendefinert spørringsvariabel streng"
+
+#: inc/taxonomies.php:1749
+msgid "Sets a custom query_var slug for this taxonomy."
+msgstr "Setter en egendefinert query_var slug for denne taksonomien."
+
+#: inc/taxonomies.php:1760
+msgid "Metabox callback"
+msgstr "Metabox tilbakekallingsfunksjon"
+
+#: inc/taxonomies.php:1761
+msgid ""
+"Sets a callback function name for the meta box display. Hierarchical "
+"default: post_categories_meta_box, non-hierarchical default: "
+"post_tags_meta_box. To remove the metabox completely, use \"false\"."
+msgstr ""
+"Setter et tilbakekallingsfunksjonsnavn for visning av metabox. Hierarkisk "
+"standard: post_categories_meta_box, ikke-hierarkisk standard: "
+"post_tags_meta_box. For å fjerne metabox helt, bruk \"false\"."
+
+#: inc/taxonomies.php:1772
+msgid "Categories"
+msgstr "Kategorier"
+
+#: inc/taxonomies.php:1780
+#, php-format
+msgid ""
+"This feature controls the order of %s when you're editing posts, and in "
+"frontend displays."
+msgstr ""
+"Denne funksjonen kontrollerer rekkefølgen av %s når du redigerer innlegg, "
+"og i frontendvisninger."
+
+#: inc/taxonomies.php:1790
+msgid "Enable PublishPress Taxonomies ordering"
+msgstr "Aktiver PublishPress Taxonomies rekkefølge"
+
+#: inc/taxonomies.php:1795
+msgid ""
+"Enable PublishPress Taxonomies ordering for this taxonomy in the frontend "
+"and admin area."
+msgstr ""
+"Aktiver PublishPress Taxonomies rekkefølge for denne taxonomy i frontend og "
+"adminområde."
+
+#: inc/taxonomies.php:1845
+msgid "Re-activate Taxonomy"
+msgstr "Re-aktiver Taxonomy"
+
+#: inc/taxonomies.php:1848
+msgid "Deactivate Taxonomy"
+msgstr "Deaktiver Taxonomy"
+
+#: inc/taxonomies.php:1862
+msgid "Delete Taxonomy"
+msgstr "Slett Taxonomy"
+
+#: inc/taxonomies.php:1870
+msgid "Delete PublishPress Taxonomies Edit Data"
+msgstr "Slett PublishPress Taxonomies Rediger Data"
+
+#: inc/taxonomies.php:1873
+msgid ""
+"You can only delete taxonomies created with PublishPress Taxonomies. "
+"However, you can delete any changes or edit made from PublishPress "
+"Taxonomies which will remove PublishPress Taxonomies version edit restoring "
+"original taxonomies data or removing it if already deleted"
+msgstr ""
+"Du kan bare slette taxonomier opprettet med PublishPress Taxonomies. Du kan "
+"imidlertid slette eventuelle endringer eller redigeringer gjort fra "
+"PublishPress Taxonomies, som vil fjerne PublishPress Taxonomies "
+"versjonsredigering og gjenopprette originale taxonomidata eller fjerne dem "
+"hvis de allerede er slettet"
+
+#: inc/taxonomies.php:1940
+msgid "Save Taxonomy"
+msgstr "Lagre Taxonomy"
+
+#: inc/taxonomies.php:1955
+msgid "Add Taxonomy"
+msgstr "Legg til Taxonomy"
+
+#: inc/term-authors.php:145
+#: inc/term-authors.php:149
+msgid "Please select a valid author."
+msgstr "Velg en gyldig forfatter."
+
+#: inc/term-authors.php:182
+msgid "Filter by term author"
+msgstr "Filtrer etter termforfatter"
+
+#: inc/term-authors.php:188
+msgid "All authors"
+msgstr "Alle forfattere"
+
+#: inc/term-authors.php:189
+msgid "No author"
+msgstr "Ingen forfatter"
+
+#: inc/term-authors.php:312
+msgid "— No author —"
+msgstr "— Ingen forfatter —"
+
+#: inc/term-authors.php:328
+#: inc/term-authors.php:339
+msgid "The user credited with creating this term."
+msgstr "Brukeren som krediteres for å ha opprettet denne termen."
+
+#: inc/terms-functions.php:17
+msgid "Select a hierarchical taxonomy before setting a parent."
+msgstr "Velg en hierarkisk taxonomy før du angir en overordnet term."
+
+#: inc/terms-functions.php:20
+msgid "You do not have permission to edit terms in this taxonomy."
+msgstr "Du har ikke tillatelse til å redigere termer i denne taxonomyen."
+
+#: inc/terms-functions.php:23
+msgid "Select a parent term, or choose No parent."
+msgstr "Velg en overordnet term, eller velg Ingen overordnet term."
+
+#: inc/terms-functions.php:30
+msgid "The parent term must belong to the selected taxonomy."
+msgstr "Den overordnede termen må tilhøre den valgte taxonomyen."
+
+#: inc/terms-functions.php:36
+msgid "Select at least one term to update."
+msgstr "Velg minst én term som skal oppdateres."
+
+#: inc/terms-functions.php:42
+msgid "The selection contains an invalid term."
+msgstr "Utvalget inneholder en ugyldig term."
+
+#: inc/terms-functions.php:47
+msgid "All selected terms must belong to the selected taxonomy."
+msgstr "Alle valgte termer må tilhøre den valgte taxonomyen."
+
+#: inc/terms-functions.php:50
+msgid "You do not have permission to edit all selected terms."
+msgstr "Du har ikke tillatelse til å redigere alle de valgte termene."
+
+#: inc/terms-functions.php:412
+msgid "Term copied successfully."
+msgstr "Termin kopiert med suksess."
+
+#: inc/terms-functions.php:421
+#: inc/terms-table.php:1039
+msgid "Term deleted successfully."
+msgstr "Termin slettet med suksess."
+
+#: inc/terms-functions.php:430
+msgid "Term removed from all posts successfully."
+msgstr "Termin fjernet fra alle innlegg med suksess."
+
+#: inc/terms-table.php:766
+#: inc/terms-table.php:780
+#: modules/taxopress-ai/taxopress-ai.php:1560
+msgid "Count"
+msgstr "Antall"
+
+#: inc/terms-table.php:770
+msgid "Select all terms"
+msgstr "Velg alle termer"
+
+#: inc/terms-table.php:776
+msgid "Custom URL"
+msgstr "Egendefinert URL"
+
+#: inc/terms-table.php:777
+#: includes-core/TaxopressCoreAdmin.php:659
+msgid "Synonyms"
+msgstr "Synonymer"
+
+#: inc/terms-table.php:778
+#: includes-core/TaxopressCoreAdmin.php:617
+msgid "Linked Terms"
+msgstr "Koblede Termer"
+
+#: inc/terms-table.php:779, fuzzy
+msgid "Status"
+msgstr "Status"
+
+#: inc/terms-table.php:832
+#. translators: %s: term ID.
+#, php-format
+msgid "Select term %s"
+msgstr "Velg term %s"
+
+#: inc/terms-table.php:847
+#: inc/terms-table.php:1418
+#: includes-core/TaxopressCoreAdmin.php:324
+msgid "Copy"
+msgstr "Kopier"
+
+#: inc/terms-table.php:851
+msgid "Set parent"
+msgstr "Angi overordnet term"
+
+#: inc/terms-table.php:881
+msgid "Parent term"
+msgstr "Overordnet term"
+
+#: inc/terms-table.php:891
+msgid "Select parent term"
+msgstr "Velg overordnet term"
+
+#: inc/terms-table.php:893
+msgid "No parent (top level)"
+msgstr "Ingen overordnet term (øverste nivå)"
+
+#: inc/terms-table.php:929
+msgid "Destination taxonomy"
+msgstr "Mål-taxonomy"
+
+#: inc/terms-table.php:931
+msgid "Select Destination Taxonomy"
+msgstr "Velg destinasjonstaxonomi"
+
+#: inc/terms-table.php:937
+msgid "Destination post"
+msgstr "Målinnlegg"
+
+#: inc/terms-table.php:938
+msgid "Search posts"
+msgstr "Søk etter innlegg"
+
+#: inc/terms-table.php:940
+msgid "post type"
+msgstr "post type"
+
+#: inc/terms-table.php:942
+#, php-format
+msgid "Select Destination %s"
+msgstr "Velg destinasjon %s"
+
+#: inc/terms-table.php:958
+msgid "Filter by taxonomy"
+msgstr "Filtrer etter taxonomy"
+
+#: inc/terms-table.php:968
+msgid "Filter by taxonomy type"
+msgstr "Filtrer etter taxonomy-type"
+
+#: inc/terms-table.php:1036
+msgid "Terms deleted successfully."
+msgstr "Termer slettet med suksess."
+
+#: inc/terms-table.php:1100
+msgid "Term(s) copied successfully."
+msgstr "Termin(er) kopiert med suksess."
+
+#: inc/terms-table.php:1120
+#. translators: %s: Number of terms updated.
+#, php-format
+msgid "%s term updated."
+msgid_plural "%s terms updated."
+msgstr[0] "%s term oppdatert."
+msgstr[1] "%s termer oppdatert."
+
+#: inc/terms-table.php:1123
+#. translators: %s: Number of terms with the requested parent already.
+#, php-format
+msgid "%s term unchanged."
+msgid_plural "%s terms unchanged."
+msgstr[0] "%s term uendret."
+msgstr[1] "%s termer uendret."
+
+#: inc/terms-table.php:1127
+#. translators: %s: Number of terms skipped to avoid a hierarchy loop.
+#, php-format
+msgid "%s term skipped."
+msgid_plural "%s terms skipped."
+msgstr[0] "%s term hoppet over."
+msgstr[1] "%s termer hoppet over."
+
+#: inc/terms-table.php:1131
+#. translators: %s: Number of failed updates.
+#, php-format
+msgid "%s term could not be updated."
+msgid_plural "%s terms could not be updated."
+msgstr[0] "%s term kunne ikke oppdateres."
+msgstr[1] "%s termer kunne ikke oppdateres."
+
+#: inc/terms-table.php:1137
+#. translators: 1: Parent term name, 2: Comma-separated updated term names.
+#, php-format
+msgid "Assigned to \"%1$s\": %2$s."
+msgstr "Tildelt «%1$s»: %2$s."
+
+#: inc/terms-table.php:1139
+#. translators: %s: Comma-separated updated term names.
+#, php-format
+msgid "Moved to the top level: %s."
+msgstr "Flyttet til øverste nivå: %s."
+
+#: inc/terms-table.php:1143
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid "Unchanged: %s. These terms already have the requested parent."
+msgstr "Uendret: %s. Disse termene har allerede den ønskede overordnede termen."
+
+#: inc/terms-table.php:1145
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid "Skipped: %s. A term cannot be its own parent."
+msgstr "Hoppet over: %s. En term kan ikke være sin egen overordnede term."
+
+#: inc/terms-table.php:1147
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid ""
+"Skipped: %s. The chosen parent is a descendant of these terms, which would "
+"create a circular hierarchy."
+msgstr ""
+"Hoppet over: %s. Den valgte overordnede termen er en underordnet term av "
+"disse termene, noe som ville opprettet et sirkulært hierarki."
+
+#: inc/terms-table.php:1149
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid ""
+"Could not update: %s. Permission was denied or WordPress could not save the "
+"requested parent."
+msgstr ""
+"Kunne ikke oppdatere: %s. Tilgang ble nektet, eller WordPress kunne ikke "
+"lagre den ønskede overordnede termen."
+
+#: inc/terms-table.php:1162
+msgid "View term details"
+msgstr "Vis termdetaljer"
+
+#: inc/terms-table.php:1190
+msgid "Hidden"
+msgstr "Skjult"
+
+#: inc/terms-table.php:1193, fuzzy
+msgid "Live"
+msgstr "Live"
+
+#: inc/terms-table.php:1215
+msgid "No terms found."
+msgstr "Ingen termer funnet."
+
+#: inc/terms-table.php:1354
+msgid "Suggest Description"
+msgstr "Foreslå beskrivelse"
+
+#: inc/terms-table.php:1365
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Quick edit &#8220;%s&#8221; inline"
+msgstr "Rask redigering &#8220;%s&#8221; inline"
+
+#: inc/terms-table.php:1366
+msgid "Quick&nbsp;Edit"
+msgstr "Rask&nbsp;redigering"
+
+#: inc/terms-table.php:1381
+msgid "Remove From All Posts"
+msgstr "Fjern fra alle innlegg"
+
+#: inc/terms-table.php:1404
+msgid "View"
+msgstr "Vis"
+
+#: inc/terms-table.php:1433
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Move %s up"
+msgstr "Flytt %s opp"
+
+#: inc/terms-table.php:1442
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Move %s down"
+msgstr "Flytt %s ned"
+
+#: inc/terms-table.php:1659
+msgid "Quick Edit"
+msgstr "Rask redigering"
+
+#: inc/terms-table.php:1692
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: inc/terms-table.php:1693
+msgid "Update"
+msgstr "Oppdater"
+
+#: inc/terms.php:245
+#: inc/terms.php:286
+msgid "This screen allows you to search and edit all the terms on your site."
+msgstr "Denne skjermen lar deg søke og redigere alle termene på nettstedet ditt."
+
+#: inc/terms.php:284
+msgid "This screen allows you to order terms via drag and drop."
+msgstr "Denne skjermen lar deg bestille begreper via dra og slipp."
+
+#: inc/terms.php:314
+msgid "Search Terms"
+msgstr "Søkebegreper"
+
+#: inc/utilities.php:12
+#: inc/utilities.php:14
+#: inc/utilities.php:36
+msgid "Media Tags"
+msgstr "Medietagger"
+
+#: inc/utilities.php:13
+msgid "Media Tag"
+msgstr "Medietagg"
+
+#: inc/utilities.php:15
+msgid "All Media Tags"
+msgstr "Alle Medietagger"
+
+#: inc/utilities.php:16
+msgid "Edit Media Tag"
+msgstr "Rediger Medietagg"
+
+#: inc/utilities.php:17
+msgid "View Media Tag"
+msgstr "Vis Medietagg"
+
+#: inc/utilities.php:18
+msgid "Update Media Tag name"
+msgstr "Oppdater navnet på Medietagg"
+
+#: inc/utilities.php:19
+msgid "Add new Media Tag"
+msgstr "Legg til ny Medietagg"
+
+#: inc/utilities.php:20
+msgid "New Media Tag name"
+msgstr "Nytt Medietagg navn"
+
+#: inc/utilities.php:21
+msgid "Parent Media Tag"
+msgstr "Overordnet Medietagg"
+
+#: inc/utilities.php:22
+msgid "Parent Media Tag:"
+msgstr "Overordnet Medietagg:"
+
+#: inc/utilities.php:23
+msgid "Search Media Tags"
+msgstr "Søk etter Medietagger"
+
+#: inc/utilities.php:24
+msgid "Popular Media Tags"
+msgstr "Populære Medietagger"
+
+#: inc/utilities.php:25
+msgid "Separate Media Tags with commas"
+msgstr "Skille Medietagger med komma"
+
+#: inc/utilities.php:26
+msgid "Add or remove Media Tags"
+msgstr "Legg til eller fjern Medietagger"
+
+#: inc/utilities.php:27
+msgid "Choose from the most used Media Tags"
+msgstr "Velg blant de mest brukte Medietaggene"
+
+#: inc/utilities.php:28
+msgid "No Media Tags found"
+msgstr "Ingen Medietagger funnet"
+
+#: inc/utilities.php:29
+msgid "No Media Tags"
+msgstr "Ingen Medietagger"
+
+#: inc/utilities.php:30
+msgid "Media Tags list navigation"
+msgstr "Navigering av Medietagg-liste"
+
+#: inc/utilities.php:31
+msgid "Media Tags list"
+msgstr "Medietags liste"
+
+#: inc/utilities.php:32
+msgid "Back to Media Tags"
+msgstr "Tilbake til Medietags"
+
+#: inc/utilities.php:64
+#: inc/utilities.php:65
+#: inc/utilities.php:67
+#: inc/utilities.php:72
+msgid "PublishPress Taxonomies Logs"
+msgstr "PublishPress Taxonomies Logger"
+
+#: inc/utilities.php:66
+msgid "Search PublishPress Taxonomies Logs"
+msgstr "Søk i PublishPress Taxonomies Logger"
+
+#: inc/utilities.php:68
+msgid "Edit PublishPress Taxonomies Logs"
+msgstr "Rediger PublishPress Taxonomies Logger"
+
+#: inc/utilities.php:69
+msgid "Update PublishPress Taxonomies Logs"
+msgstr "Oppdater PublishPress Taxonomies Logger"
+
+#: inc/utilities.php:70
+msgid "Add New PublishPress Taxonomies Logs"
+msgstr "Legg til nye PublishPress Taxonomies Logger"
+
+#: inc/utilities.php:71
+msgid "New PublishPress Taxonomies Logs"
+msgstr "Nye PublishPress Taxonomies Logger"
+
+#: includes-core/TaxopressCoreAdmin.php:78
+msgid ""
+"You're using PublishPress Taxonomies Free. The Pro version has more "
+"features and support."
+msgstr ""
+"Du bruker PublishPress Taxonomies Gratis. Pro-versjonen har flere "
+"funksjoner og støtte."
+
+#: includes-core/TaxopressCoreAdmin.php:109
+msgid "Upgrade to PublishPress Taxonomies Pro"
+msgstr "Oppgrader til PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:114
+msgid "Enhance the power of PublishPress Taxonomies with the Pro version:"
+msgstr "Forbedre kraften til PublishPress Taxonomies med Pro-versjonen:"
+
+#: includes-core/TaxopressCoreAdmin.php:117
+msgid "Unlimited “Term Display”"
+msgstr "Ubegrenset “Termvisning”"
+
+#: includes-core/TaxopressCoreAdmin.php:118
+msgid "Unlimited “Terms for Current Posts”"
+msgstr "Ubegrenset “Termer for nåværende innlegg”"
+
+#: includes-core/TaxopressCoreAdmin.php:119
+msgid "Unlimited “Related Posts”"
+msgstr "Ubegrenset “Relaterte innlegg”"
+
+#: includes-core/TaxopressCoreAdmin.php:120
+msgid "Unlimited “Auto Links”"
+msgstr "Ubegrenset “Auto-lenker”"
+
+#: includes-core/TaxopressCoreAdmin.php:121
+msgid "Unlimited “Auto Terms”"
+msgstr "Ubegrenset “Auto-termer”"
+
+#: includes-core/TaxopressCoreAdmin.php:122
+msgid "Create new terms using OpenAI and other sources"
+msgstr "Opprett nye termer ved hjelp av OpenAI og andre kilder"
+
+#: includes-core/TaxopressCoreAdmin.php:123
+msgid "Use Linked Terms"
+msgstr "Bruk lenkede termer"
+
+#: includes-core/TaxopressCoreAdmin.php:124
+msgid "Use Synonyms"
+msgstr "Bruk synonymer"
+
+#: includes-core/TaxopressCoreAdmin.php:125
+msgid "Schedule Auto Terms to run automatically"
+msgstr "Planlegg Auto-termer til å kjøre automatisk"
+
+#: includes-core/TaxopressCoreAdmin.php:126
+msgid "Control the display of term metaboxes"
+msgstr "Kontroller visningen av term metaboxer"
+
+#: includes-core/TaxopressCoreAdmin.php:127
+msgid "Fast, professional support"
+msgstr "Rask, profesjonell støtte"
+
+#: includes-core/TaxopressCoreAdmin.php:128
+msgid "No ads inside the plugin"
+msgstr "Ingen annonser inne i pluginen"
+
+#: includes-core/TaxopressCoreAdmin.php:138
+msgid "Need PublishPress Taxonomies Support?"
+msgstr "Trenger du PublishPress Taxonomies støtte?"
+
+#: includes-core/TaxopressCoreAdmin.php:143
+msgid "If you need help or have a new feature request, let us know."
+msgstr "Hvis du trenger hjelp eller har et nytt funksjonsønske, gi oss beskjed."
+
+#: includes-core/TaxopressCoreAdmin.php:145
+msgid "Request Support"
+msgstr "Be om støtte"
+
+#: includes-core/TaxopressCoreAdmin.php:152
+msgid "Detailed documentation is also available on the plugin website."
+msgstr "Detaljert dokumentasjon er også tilgjengelig på pluginens nettsted."
+
+#: includes-core/TaxopressCoreAdmin.php:154
+msgid "View Knowledge Base"
+msgstr "Se kunnskapsbase"
+
+#: includes-core/TaxopressCoreAdmin.php:177
+msgid "OpenAI Integration"
+msgstr "OpenAI-integrasjon"
+
+#: includes-core/TaxopressCoreAdmin.php:182
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate OpenAI to analyze your "
+"content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg integrere OpenAI for å analysere "
+"innholdet ditt og foreslå termer."
+
+#: includes-core/TaxopressCoreAdmin.php:201
+msgid "IBM Watson Integration"
+msgstr "IBM Watson-integrasjon"
+
+#: includes-core/TaxopressCoreAdmin.php:206
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate Watson to analyze your "
+"content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg integrere Watson for å analysere "
+"innholdet ditt og foreslå termer."
+
+#: includes-core/TaxopressCoreAdmin.php:225
+msgid "Dandelion Integration"
+msgstr "Dandelion-integrasjon"
+
+#: includes-core/TaxopressCoreAdmin.php:230
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate Dandelion to analyze "
+"your content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg integrere Dandelion for å analysere "
+"innholdet ditt og foreslå termer."
+
+#: includes-core/TaxopressCoreAdmin.php:249
+msgid "LSEG / Refinitiv Integration"
+msgstr "LSEG / Refinitiv-integrasjon"
+
+#: includes-core/TaxopressCoreAdmin.php:254
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate LSEG / Refinitiv to "
+"analyze your content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg integrere LSEG / Refinitiv for å "
+"analysere innholdet ditt og foreslå termer."
+
+#: includes-core/TaxopressCoreAdmin.php:277
+#: includes-core/TaxopressCoreAdmin.php:294
+#: includes-core/TaxopressCoreAdmin.php:543
+msgid "Suggest terms using AI"
+msgstr "Foreslå termer ved hjelp av AI"
+
+#: includes-core/TaxopressCoreAdmin.php:281
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the OpenAI. This service can analyze your content and suggest "
+"new terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg foreslå nye termer for innholdet ditt "
+"ved hjelp av OpenAI. Denne tjenesten kan analysere innholdet ditt og "
+"foreslå nye termer."
+
+#: includes-core/TaxopressCoreAdmin.php:299
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the IBM Watson. This service can analyze your content and "
+"suggest new terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg foreslå nye termer for innholdet ditt "
+"ved hjelp av IBM Watson. Denne tjenesten kan analysere innholdet ditt og "
+"foreslå nye termer."
+
+#: includes-core/TaxopressCoreAdmin.php:363
+msgid "Copy with Metadata"
+msgstr "Kopier med metadata"
+
+#: includes-core/TaxopressCoreAdmin.php:394
+msgid "Auto Terms using AI Connectors"
+msgstr "Auto begreper ved hjelp av AI-koblinger"
+
+#: includes-core/TaxopressCoreAdmin.php:399
+msgid ""
+"PublishPress Taxonomies Pro can generate terms using any compatible AI "
+"provider configured in Settings > Connectors."
+msgstr ""
+"PublishPress Taxonomies Pro kan generere begreper ved hjelp av enhver "
+"kompatibel AI-leverandør konfigurert i Innstillinger > Koblinger."
+
+#: includes-core/TaxopressCoreAdmin.php:413
+#: includes-core/TaxopressCoreAdmin.php:431
+#: includes-core/TaxopressCoreAdmin.php:449
+#: includes-core/TaxopressCoreAdmin.php:467
+msgid "Auto terms using AI"
+msgstr "Automatiske termer ved hjelp av AI"
+
+#: includes-core/TaxopressCoreAdmin.php:418
+#: includes-core/TaxopressCoreAdmin.php:436
+#: includes-core/TaxopressCoreAdmin.php:454
+#: includes-core/TaxopressCoreAdmin.php:472
+msgid ""
+"PublishPress Taxonomies Pro allows you to generate new terms for your "
+"content using the OpenAI, IBM Watson, Dandelion and Open Calais services. "
+"These services can analyze your content and add new terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg generere nye termer for innholdet ditt "
+"ved hjelp av OpenAI, IBM Watson, Dandelion og Open Calais-tjenestene. Disse "
+"tjenestene kan analysere innholdet ditt og legge til nye termer."
+
+#: includes-core/TaxopressCoreAdmin.php:490
+msgid "Additional taxonomies"
+msgstr "Tilleggs taxonomier"
+
+#: includes-core/TaxopressCoreAdmin.php:500
+msgid "Select additional taxonomies..."
+msgstr "Velg tilleggs taxonomier..."
+
+#: includes-core/TaxopressCoreAdmin.php:509
+#: includes-core/TaxopressCoreAdmin.php:511
+msgid ""
+"Upgrade to PublishPress Taxonomies Pro to generate separate terms for "
+"multiple taxonomies in one OpenAI request."
+msgstr ""
+"Oppgrader til PublishPress Taxonomies Pro for å generere separate begreper "
+"for flere taxonomier i én OpenAI-forespørsel."
+
+#: includes-core/TaxopressCoreAdmin.php:516
+msgid "Generate separate terms for multiple taxonomies in one OpenAI request."
+msgstr "Generer separate begreper for flere taxonomier i én OpenAI-forespørsel."
+
+#: includes-core/TaxopressCoreAdmin.php:548
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the OpenAI, IBM Watson, Dandelion and Open Calais services. "
+"These services can analyze your content and suggest new terms."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg foreslå nye termer for innholdet ditt "
+"ved hjelp av OpenAI, IBM Watson, Dandelion og Open Calais-tjenestene. Disse "
+"tjenestene kan analysere innholdet ditt og foreslå nye termer."
+
+#: includes-core/TaxopressCoreAdmin.php:567
+msgid "Add Custom Elements"
+msgstr "Legg til tilpassede elementer"
+
+#: includes-core/TaxopressCoreAdmin.php:572
+msgid ""
+"PublishPress Taxonomies Pro allows you complete control over where Auto "
+"Links are added. You can choose to skip any HTML elements that appear in "
+"your content."
+msgstr ""
+"PublishPress Taxonomies Pro gir deg full kontroll over hvor automatiske "
+"lenker legges til. Du kan velge å hoppe over eventuelle HTML-elementer som "
+"vises i innholdet ditt."
+
+#: includes-core/TaxopressCoreAdmin.php:591
+msgid "Use Regular Expressions to modify Auto Terms"
+msgstr "Bruk regulære uttrykk for å endre automatiske termer"
+
+#: includes-core/TaxopressCoreAdmin.php:596
+msgid ""
+"PublishPress Taxonomies Pro allows you to change how Auto Terms analyzes "
+"your posts. You will need to know how to write Regular Expressions to use "
+"this feature."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg endre hvordan automatiske termer "
+"analyserer innleggene dine. Du må vite hvordan du skriver regulære uttrykk "
+"for å bruke denne funksjonen."
+
+#: includes-core/TaxopressCoreAdmin.php:618
+msgid ""
+"This feature allows you to connect terms. When the main term or any of "
+"these terms are added to the post, all the other terms will be added also."
+msgstr ""
+"Denne funksjonen lar deg koble termer. Når hovedtermen eller noen av disse "
+"termene legges til innlegget, vil alle de andre termene også bli lagt til."
+
+#: includes-core/TaxopressCoreAdmin.php:638
+msgid "Linked Terms Feature"
+msgstr "Funksjon for koblede termer"
+
+#: includes-core/TaxopressCoreAdmin.php:642
+msgid ""
+"PublishPress Taxonomies Pro allows you to create powerful connections "
+"between your terms. When one term is added to a post, its linked terms can "
+"be automatically added too. This helps maintain consistent organization "
+"across your content."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg lage kraftige forbindelser mellom "
+"termene dine. Når en term legges til et innlegg, kan de koblede termene "
+"også legges til automatisk. Dette hjelper med å opprettholde en konsekvent "
+"organisering på tvers av innholdet ditt."
+
+#: includes-core/TaxopressCoreAdmin.php:660
+msgid ""
+"This feature allows you to associate additional words with each term. For "
+"example, \"website\" can have synonyms such as \"websites\", \"web site\", "
+"and \"web pages\"."
+msgstr ""
+"Denne funksjonen lar deg assosiere flere ord med hver term. For eksempel "
+"kan \"nettsted\" ha synonymer som \"nettsider\", \"nettside\", og "
+"\"nettsider\"."
+
+#: includes-core/TaxopressCoreAdmin.php:676
+msgid "Synonyms Terms Feature"
+msgstr "Funksjon for synonymer"
+
+#: includes-core/TaxopressCoreAdmin.php:680
+msgid ""
+"PublishPress Taxonomies Pro allows you to have multiple words associated "
+"with a single term. If PublishPress Taxonomies scans your content and finds "
+"a synonym, it will act as if it has found the main term."
+msgstr ""
+"PublishPress Taxonomies Pro lar deg ha flere ord assosiert med en enkelt "
+"term. Hvis PublishPress Taxonomies skanner innholdet ditt og finner et "
+"synonym, vil det opptre som om det har funnet hovedtermen."
+
+#: includes-core/TaxopressCoreAdmin.php:700
+msgid "Taxonomy Display"
+msgstr "Visning av taksonomi"
+
+#: includes-core/TaxopressCoreAdmin.php:706
+#: includes-core/TaxopressCoreAdmin.php:708
+#: includes-core/TaxopressCoreAdmin.php:796
+#: includes-core/TaxopressCoreAdmin.php:797
+msgid "This feature is available in PublishPress Taxonomies Pro"
+msgstr "Denne funksjonen er tilgjengelig i PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:713
+msgid "Customize the display of terms in the PublishPress Taxonomies metabox."
+msgstr "Tilpass visningen av termer i PublishPress Taxonomies-metaboksen."
+
+#: includes-core/TaxopressCoreAdmin.php:714
+msgid "Options include checkboxes and a dropdown list."
+msgstr "Alternativene inkluderer avkrysningsbokser og en nedtrekksliste."
+
+#: includes-core/TaxopressCoreAdmin.php:748
+msgid "Copy Term with Metadata"
+msgstr "Kopier term med metadata"
+
+#: includes-core/TaxopressCoreAdmin.php:753
+msgid "To Copy terms with their metadata, please upgrade to pro."
+msgstr "For å kopiere termer med metadata, vennligst oppgrader til pro."
+
+#: includes-core/TaxopressCoreAdmin.php:754
+msgid ""
+"With PublishPress Taxonomies Pro, you can duplicate taxonomy terms along "
+"with all their metadata. This includes term descriptions, images, and "
+"custom fields. You can copy terms between taxonomies to maintain consistent "
+"organization across your site."
+msgstr ""
+"Med PublishPress Taxonomies Pro kan du duplisere taksonomitermer sammen med "
+"all deres metadata. Dette inkluderer termbeskrivelser, bilder og tilpassede "
+"felt. Du kan kopiere termer mellom taksonomier for å opprettholde en "
+"konsekvent organisering på tvers av nettstedet ditt."
+
+#: includes-core/TaxopressCoreAdmin.php:801
+msgid ""
+"Choose the display formats of your terms, options include table list, "
+"ordered list, border-cloud and lots more."
+msgstr ""
+"Velg visningsformatene for termene dine, alternativer inkluderer "
+"tabelliste, ordnet liste, grense-sky og mye mer."
+
+#: includes-core/TaxopressCoreAdmin.php:821
+msgid "Hourly"
+msgstr "Timevis"
+
+#: includes-core/TaxopressCoreAdmin.php:834
+msgid "Daily"
+msgstr "Dagsvis"
+
+#: includes-core/TaxopressCoreAdmin.php:842
+#: includes-core/TaxopressCoreAdmin.php:891
+msgid "Pro Feature"
+msgstr "Pro-funksjon"
+
+#: includes-core/TaxopressCoreAdmin.php:844
+#: includes-core/TaxopressCoreAdmin.php:893
+msgid "Some of these features are available in PublishPress Taxonomies Pro"
+msgstr "Noen av disse funksjonene er tilgjengelige i PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:854
+#: includes-core/TaxopressCoreAdmin.php:942
+#: includes-core/TaxopressCoreAdmin.php:967, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#: includes-core/TaxopressCoreAdmin.php:855
+msgid "Name (Pro)"
+msgstr "Navn (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:856
+msgid "Counter (Pro)"
+msgstr "Teller (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:857
+msgid "Random (Pro)"
+msgstr "Tilfeldig (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:858
+msgid "Term Order (Pro)"
+msgstr "Termrekkefølge (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:863
+#: includes-core/TaxopressCoreAdmin.php:1013
+#: includes-core/TaxopressCoreAdmin.php:1057
+msgid "Order terms for display by"
+msgstr "Ordne begrepene for visning etter"
+
+#: includes-core/TaxopressCoreAdmin.php:941
+#: includes-core/TaxopressCoreAdmin.php:1002
+#: includes-core/TaxopressCoreAdmin.php:1046
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:198
+msgid "Name"
+msgstr "Navn"
+
+#: includes-core/TaxopressCoreAdmin.php:943
+#: includes-core/TaxopressCoreAdmin.php:1003
+#: includes-core/TaxopressCoreAdmin.php:1047
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:199
+msgid "Counter"
+msgstr "Teller"
+
+#: includes-core/TaxopressCoreAdmin.php:945
+msgid "Term Order"
+msgstr "Termrekkefølge"
+
+#: includes-core/TaxopressCoreAdmin.php:963
+msgid "You have disabled PublishPress Taxonomies ordering"
+msgstr "Du har deaktivert PublishPress Taxonomies-bestilling"
+
+#: includes-core/TaxopressCoreAdmin.php:969
+#, php-format
+msgid "Terms in this taxonomy are ordered by %s"
+msgstr "Termer i denne taksonomien er ordnet etter %s"
+
+#: includes-core/TaxopressCoreAdmin.php:1005
+#: includes-core/TaxopressCoreAdmin.php:1049
+msgid "Term Order(Pro)"
+msgstr "Termrekkefølge (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:1032
+#: includes-core/TaxopressCoreAdmin.php:1033
+#: includes-core/TaxopressCoreAdmin.php:1076
+#: includes-core/TaxopressCoreAdmin.php:1077
+msgid ""
+"Upgrade to PublishPress Taxonomies Pro to use Term Order to manually order "
+"Terms"
+msgstr ""
+"Oppgrader til PublishPress Taxonomies Pro for å bruke Termrekkefølge til å "
+"manuelt ordne termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:114
+msgid "The provider request was not sent."
+msgstr "Leverandørforespørselen ble ikke sendt."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:129
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:453
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:597
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:761
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1427
+msgid "Result from api."
+msgstr "Resultat fra API."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:155
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:991
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1274
+msgid "Request completed."
+msgstr "Forespørsel fullført."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:163
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:999
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1161
+msgid "Security error. Kindly reload this page and try again"
+msgstr "Sikkerhetsfeil. Vennligst last inn denne siden på nytt og prøv igjen"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:169
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1005
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1167
+msgid ""
+"Permission error. You do not have permission to manage PublishPress "
+"Taxonomies"
+msgstr ""
+"Tillatelsesfeil. Du har ikke tillatelse til å administrere PublishPress "
+"Taxonomies"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:189
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:807
+msgid "Posts content and title is empty."
+msgstr "Innholdet og tittelen på innlegg er tom."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:196
+msgid "Permission error. You do not have permission to preview this post."
+msgstr "Tillatelsesfeil. Du har ikke tillatelse til å forhåndsvise dette innlegget."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:223
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1018
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1181
+#, php-format
+msgid ""
+"You do not have permission to manage this taxonomy. Enable Metabox Access "
+"Taxonomies for this role in %1sPublishPress Taxonomies Settings%2s."
+msgstr ""
+"Du har ikke tillatelse til å administrere denne taxonomy. Aktiver Metabox "
+"Access Taxonomies for denne rollen i %1sPublishPress Taxonomies Settings%2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:253
+msgid "Too many AI preview requests. Please wait a minute and try again."
+msgstr ""
+"For mange AI forhåndsvisningsforespørsel. Vennligst vent et minutt og prøv "
+"igjen."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:356
+msgid "Term Results"
+msgstr "Termresultater"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:359
+msgid "No results found for this post with this taxonomy."
+msgstr "Ingen resultater funnet for dette innlegget med denne taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:364
+msgid "Invalid Auto Term ID. Please save the settings before using preview."
+msgstr ""
+"Ugyldig Auto Term ID. Vennligst lagre innstillingene før du bruker "
+"forhåndsvisning."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:369
+msgid "You must enable at least one AI integration source to use auto term preview."
+msgstr ""
+"Du må aktivere minst én AI integrasjonskilde for å bruke auto term "
+"forhåndsvisning."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:372
+msgid ""
+"This Auto Terms option is not enabled for metaboxes. Please enable it in "
+"the Auto Terms settings."
+msgstr ""
+"Denne Auto Terms-alternativet er ikke aktivert for metaboxer. Vennligst "
+"aktiver det i innstillingene for Auto Terms."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:387
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:377
+#, php-format
+msgid "Click %1s to select or deselect them from this %2s."
+msgstr "Klikk %1s for å velge eller deselectere dem fra denne %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:400
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:413
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:416
+msgid "Suggest Existing Terms"
+msgstr "Foreslå eksisterende termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:438
+#, php-format
+msgid "AI Connectors: %s"
+msgstr "AI-koblinger: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:441
+msgid "AI Connectors"
+msgstr "AI-koblinger"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:487
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:490
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:495, fuzzy
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:509
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:514
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:517, fuzzy
+msgid "IBM Watson"
+msgstr "IBM Watson"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:531
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:536
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:539, fuzzy
+msgid "Dandelion"
+msgstr "Dandelion"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:553
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:558
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:561, fuzzy
+msgid "LSEG / Refinitiv"
+msgstr "LSEG / Refinitiv"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:568
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:494
+#, php-format
+msgid "Update %1s on this %2s"
+msgstr "Oppdater %1s på denne %2s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:656
+msgid "Existing Terms not found for the selected post type and taxonomies"
+msgstr "Eksisterende termer ble ikke funnet for den valgte posttypen og taxonomiene"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:722
+msgid ""
+"Existing Terms taxonomy is required. Kindly select taxonomies and save the "
+"settings before running preview."
+msgstr ""
+"Eksisterende termer taxonomy er påkrevd. Vennligst velg taxonomier og lagre "
+"innstillingene før du kjører forhåndsvisning."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:961
+msgid "Result from ajax request."
+msgstr "Resultat fra ajax-forespørsel."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:967
+msgid "The selected taxonomy is not associated with the selected post type."
+msgstr "Den valgte taxonomy er ikke assosiert med den valgte post type."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:973
+msgid "No results found for this taxonomy."
+msgstr "Ingen resultater funnet for denne taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1034
+msgid "You do not have permission to edit this post."
+msgstr "Du har ikke tillatelse til å redigere dette innlegget."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1047
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1217
+msgid "You do not have permission to assign terms from this taxonomy."
+msgstr "Du har ikke tillatelse til å tilordne termer fra denne taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1054
+#, php-format
+msgid "Click Term to select or deselect from this %1s"
+msgstr "Klikk på Term for å velge eller fjerne fra denne %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1057
+msgid "Both Taxonomy and Post are required."
+msgstr "Både Taxonomy og Post er påkrevd."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1118
+msgid "No new terms were selected or deselected."
+msgstr "Ingen nye termer ble valgt eller fjernet."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1123
+#, php-format
+msgid "%1s terms added to this %2s."
+msgstr "%1s termer lagt til dette %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1128
+#, php-format
+msgid "%1s terms removed from this %2s."
+msgstr "%1s termer fjernet fra dette %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1193
+msgid "You do not have capability to manage this taxonomy."
+msgstr "Du har ikke kapasitet til å administrere denne taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1204
+msgid "You do not have permission to edit this post with this taxonomy."
+msgstr "Du har ikke tillatelse til å redigere dette innlegget med denne taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1319
+#, php-format
+msgid "Terms cannot contain the following characters: %s"
+msgstr "Termer kan ikke inneholde følgende tegn: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1334
+#, php-format
+msgid "Terms must be at least %d characters long."
+msgstr "Termer må være minst %d tegn lange."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1340
+#, php-format
+msgid "Terms cannot exceed %d characters."
+msgstr "Termer kan ikke overstige %d tegn."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:357
+msgid "The Dandelion integration is disabled in the Legacy AI Sources settings."
+msgstr "Dandelion-integrasjonen er deaktivert i Legacy AI Sources-innstillingene."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:363
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:462
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:499
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:607
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:645
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:771
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1171
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1439
+msgid "No matched result from the API Server."
+msgstr "Ingen samsvarende resultat fra API-serveren."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:383
+msgid ""
+"The Dandelion integration requires an API Key. Please add your API Key in "
+"the Auto Term settings."
+msgstr ""
+"Dandelion-integrasjonen krever en API-nøkkel. Vennligst legg til din "
+"API-nøkkel i Auto Term-innstillingene."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:389
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:524
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:677
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:914
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1204
+msgid "Selected content is empty."
+msgstr "Valgt innhold er tomt."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:405
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:540
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:693
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1037
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1259
+msgid "Result from cache."
+msgstr "Resultat fra cache."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:444
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:582
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:750
+#, php-format
+msgid "API Error: %1s."
+msgstr "API-feil: %1$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:467
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:612
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:776
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1444
+msgid "Empty response."
+msgstr "Tom respons."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:470
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:615
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:779
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1447
+msgid "Error establishing connection with the API server. Try again."
+msgstr "Feil ved etablering av forbindelse med API-serveren. Prøv igjen."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:494
+msgid ""
+"The LSEG / Refinitiv integration is disabled in the Legacy AI Sources "
+"settings."
+msgstr ""
+"LSEG / Refinitiv-integrasjonen er deaktivert i innstillingene for Legacy "
+"AI-kilder."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:518
+msgid ""
+"The LSEG / Refinitiv integration requires an API Key. Please add your API "
+"Key in the Auto Term settings."
+msgstr ""
+"LSEG / Refinitiv-integrasjonen krever en API-nøkkel. Vennligst legg til din "
+"API-nøkkel i innstillingene for Auto Term."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:603
+msgid "API Error: No matched result for content."
+msgstr "API-feil: Ingen samsvarende resultat for innhold."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:639
+msgid "The IBM Watson integration is disabled in the Legacy AI Sources settings."
+msgstr ""
+"IBM Watson-integrasjonen er deaktivert i innstillingene for Legacy "
+"AI-kilder."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:665
+msgid ""
+"The IBM Watson integration requires an API Key and URL. Please add your API "
+"Key in the Auto Term settings."
+msgstr ""
+"IBM Watson-integrasjonen krever en API-nøkkel og URL. Vennligst legg til "
+"din API-nøkkel i innstillingene for Auto Term."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:671
+msgid ""
+"The IBM Watson API URL must use HTTPS and an official Natural Language "
+"Understanding service hostname."
+msgstr ""
+"IBM Watson API-URL må bruke HTTPS og et offisielt domenenavn for Natural "
+"Language Understanding-tjenesten."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:861
+msgid "No matched result from an AI Connector."
+msgstr "Ingen samsvarende resultat fra en AI-kobling."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:868
+msgid "AI Connectors require WordPress 7.0 or newer."
+msgstr "AI-koblinger krever WordPress 7.0 eller nyere."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:900
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1134
+msgid "Result from an AI Connector."
+msgstr "Resultat fra en AI-kobling."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:935
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1273
+#, php-format
+msgid ""
+"Invalid placeholder(s) detected: {%s}. Valid placeholders are: {content}, "
+"{post_terms}, {site_terms}"
+msgstr ""
+"Ugyldige plassholdere oppdaget: {%s}. Gyldige plassholdere er: {content}, "
+"{post_terms}, {site_terms}"
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:968
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1294
+msgid ""
+"You added {post_terms} in the prompt but your post does not contain any "
+"terms."
+msgstr ""
+"Du la til {post_terms} i prompten, men innlegget ditt inneholder ingen "
+"termer."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:974
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1297
+msgid ""
+"You added {site_terms} in the prompt but your site does not contain any "
+"terms for this taxonomy."
+msgstr ""
+"Du la til {site_terms} i prompten, men nettstedet ditt inneholder ingen "
+"termer for denne taksonomien."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:999
+msgid ""
+"The selected AI Connector is not configured. Choose a connected provider in "
+"Auto Terms > Sources."
+msgstr ""
+"Den valgte AI-tilkoblingen er ikke konfigurert. Velg en tilkoblet "
+"leverandør i Auto Termer > Kilder."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1008
+msgid ""
+"AI is disabled or unavailable on this site. Check the WordPress AI settings "
+"before generating terms."
+msgstr ""
+"AI er deaktivert eller utilgjengelig på dette nettstedet. Sjekk WordPress "
+"AI-innstillingene før du genererer termer."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1065
+msgid ""
+"The selected AI Connector cannot generate text for this request. Check its "
+"connection and text generation support in Settings > Connectors."
+msgstr ""
+"Den valgte AI-tilkoblingen kan ikke generere tekst for denne forespørselen. "
+"Sjekk tilkoblingen og tekstgenereringsstøtten i Innstillinger > "
+"Tilkoblinger."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1160
+msgid "The direct OpenAI integration is disabled in the Legacy AI Sources settings."
+msgstr ""
+"Den direkte OpenAI-integrasjonen er deaktivert i innstillingene for Legacy "
+"AI-kilder."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1198
+msgid ""
+"The OpenAI integration requires an API Key. Please add your API Key in the "
+"Auto Term settings."
+msgstr ""
+"OpenAI-integrasjonen krever en API-nøkkel. Vennligst legg til din "
+"API-nøkkel i innstillingene for Auto Term."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1362
+msgid ""
+"Error: OpenAI says there is an issue with this API key. Please check your "
+"plan or billing details."
+msgstr ""
+"Feil: OpenAI sier det er et problem med denne API-nøkkelen. Vennligst sjekk "
+"planen din eller faktureringsdetaljene."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:20
+#: modules/taxopress-ai/taxopress-ai.php:1271
+#: modules/taxopress-ai/taxopress-ai.php:1602
+msgid "Show All Existing Terms"
+msgstr "Vis alle eksisterende termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:25
+#: modules/taxopress-ai/taxopress-ai.php:1279
+#: modules/taxopress-ai/taxopress-ai.php:1603
+msgid "Manage Post Terms"
+msgstr "Administrer innleggstermer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:30
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:140
+#: modules/taxopress-ai/taxopress-ai.php:1604
+msgid "Auto Terms"
+msgstr "Auto-termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:35
+#: modules/taxopress-ai/taxopress-ai.php:1292
+#: modules/taxopress-ai/taxopress-ai.php:1605
+msgid "Create Terms"
+msgstr "Opprett termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:40
+msgid "View Existing Terms"
+msgstr "Vis eksisterende termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:41
+msgid "This feature allows you to browse all the terms in a taxonomy."
+msgstr "Denne funksjonen lar deg bla gjennom alle termene i en taksonomi."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:46
+msgid "View Current Post Terms"
+msgstr "Vis nåværende innleggsterminer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:47
+msgid ""
+"This feature allows you to manage all the terms that are currently attached "
+"to a post."
+msgstr ""
+"Denne funksjonen lar deg administrere alle termene som for øyeblikket er "
+"knyttet til et innlegg."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:52
+#: modules/taxopress-ai/taxopress-ai.php:1457
+msgid "View Terms"
+msgstr "Vis termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:53
+msgid ""
+"This feature allows you to browse based on selected auto terms settings and "
+"sources."
+msgstr ""
+"Denne funksjonen lar deg bla gjennom basert på valgte innstillinger og "
+"kilder for auto-termer."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:13
+msgid "Local content (no external provider)"
+msgstr "Lokalt innhold (ingen ekstern leverandør)"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:22
+#. translators: %s: configured WordPress AI Connector name.
+#, php-format
+msgid "AI Connector: %s"
+msgstr "AI-kobling: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:35
+msgid "OpenAI (configured legacy source)"
+msgstr "OpenAI (konfigurert eldre kilde)"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:55
+msgid "The selected taxonomy is invalid."
+msgstr "Den valgte taxonomien er ugyldig."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:62
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:131
+msgid "The selected term could not be found."
+msgstr "Fant ikke den valgte termen."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:65
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:134
+msgid "You do not have permission to edit this term."
+msgstr "Du har ikke tillatelse til å redigere denne termen."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:70
+msgid "You do not have permission to create terms in this taxonomy."
+msgstr "Du har ikke tillatelse til å opprette termer i denne taxonomien."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:74
+msgid "Enter a term name before requesting a description."
+msgstr "Skriv inn et termnavn før du ber om en beskrivelse."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:79
+msgid "The selected description source is not available."
+msgstr "Den valgte beskrivelseskilden er ikke tilgjengelig."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:83
+msgid "Too many description requests were made. Please wait a minute and try again."
+msgstr ""
+"Det er sendt for mange forespørsler om beskrivelser. Vent et minutt, og "
+"prøv på nytt."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:94
+msgid "The selected description source is not supported."
+msgstr "Den valgte beskrivelseskilden støttes ikke."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:103
+msgid "No description could be suggested from the available context."
+msgstr "Kunne ikke foreslå en beskrivelse basert på den tilgjengelige konteksten."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:137
+msgid "The description cannot be empty."
+msgstr "Beskrivelsen kan ikke være tom."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:141
+msgid ""
+"This description changed after the suggestion was generated. Reload the "
+"term before applying it."
+msgstr ""
+"Denne beskrivelsen ble endret etter at forslaget ble generert. Last inn "
+"termen på nytt før du bruker forslaget."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:155
+msgid "The term description was updated."
+msgstr "Termbeskrivelsen ble oppdatert."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:281
+#. translators: 1: term name, 2: one or two representative content titles.
+#, php-format
+msgid "%1$s brings together content including %2$s."
+msgstr "%1$s samler innhold, blant annet %2$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:288
+#. translators: 1: term name, 2: user-supplied context.
+#, php-format
+msgid "%1$s covers %2$s"
+msgstr "%1$s handler om %2$s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:295
+#. translators: 1: term name, 2: taxonomy label, 3: parent term name.
+#, php-format
+msgid "%1$s is a %2$s organized under %3$s."
+msgstr "%1$s er en %2$s organisert under %3$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:303
+#. translators: 1: term name, 2: taxonomy label.
+#, php-format
+msgid "Content related to %1$s in the %2$s taxonomy."
+msgstr "Innhold knyttet til %1$s i taxonomien %2$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:317
+msgid "The selected AI Connector is not available."
+msgstr "Den valgte AI-koblingen er ikke tilgjengelig."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:328
+msgid "The selected AI Connector cannot generate text."
+msgstr "Den valgte AI-koblingen kan ikke generere tekst."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:346
+msgid "The configured OpenAI source does not have an API key."
+msgstr "Den konfigurerte OpenAI-kilden har ingen API-nøkkel."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:405
+msgid "The OpenAI request failed."
+msgstr "OpenAI-forespørselen mislyktes."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:455
+msgid "The provider returned an empty description."
+msgstr "Leverandøren returnerte en tom beskrivelse."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:473
+msgid "Based on published content assigned directly to this term."
+msgstr "Basert på publisert innhold som er direkte tilordnet denne termen."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:476
+msgid "Based on the additional context you supplied."
+msgstr "Basert på den ekstra konteksten du oppga."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:479
+msgid ""
+"Based only on the term and taxonomy because no assigned published content "
+"was found."
+msgstr ""
+"Basert bare på termen og taxonomien fordi det ikke ble funnet noe tilordnet "
+"publisert innhold."
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:139
+msgid "Suggest Terms"
+msgstr "Forslå termer"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:366
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:368
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:527
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:529
+#, php-format
+msgid "Select all %1s"
+msgstr "Velg alle %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:366
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:368
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:527
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:529
+#, php-format
+msgid "Deselect all %1s"
+msgstr "Fjern merket for alle %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:385
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:542
+#, php-format
+msgid "Select %1s"
+msgstr "Velg %1s"
+
+#: modules/taxopress-ai/taxopress-ai.php:451
+#: modules/taxopress-ai/taxopress-ai.php:1661
+msgid "Label can't be empty."
+msgstr "Merket kan ikke være tomt."
+
+#: modules/taxopress-ai/taxopress-ai.php:452
+msgid "Label can't exceed 30 characters."
+msgstr "Merket kan ikke overskride 30 tegn."
+
+#: modules/taxopress-ai/taxopress-ai.php:453
+msgid "Unknown tab type."
+msgstr "Ukjent fane-type."
+
+#: modules/taxopress-ai/taxopress-ai.php:454
+msgid "Error saving label."
+msgstr "Feil ved lagring av merket."
+
+#: modules/taxopress-ai/taxopress-ai.php:455
+msgid "The request could not be completed. Please try again."
+msgstr "Forespørselen kunne ikke fullføres. Vennligst prøv igjen."
+
+#: modules/taxopress-ai/taxopress-ai.php:456
+msgid "Please choose a post to preview."
+msgstr "Vennligst velg et innlegg for å forhåndsvise."
+
+#: modules/taxopress-ai/taxopress-ai.php:472
+#: modules/taxopress-ai/taxopress-ai.php:473
+#: modules/taxopress-ai/taxopress-ai.php:505
+msgid "Metaboxes"
+msgstr "Metabokser"
+
+#: modules/taxopress-ai/taxopress-ai.php:498
+msgid "Metabox Settings"
+msgstr "Innstillinger for metabokser"
+
+#: modules/taxopress-ai/taxopress-ai.php:499
+msgid "Metabox Access"
+msgstr "Tilgang til metabokser"
+
+#: modules/taxopress-ai/taxopress-ai.php:508
+msgid ""
+"This feature allows you to customize the metabox interface you see when "
+"adding terms to posts."
+msgstr ""
+"Denne funksjonen lar deg tilpasse metabox-grensesnittet du ser når du "
+"legger til termer i innlegg."
+
+#: modules/taxopress-ai/taxopress-ai.php:870
+#: modules/taxopress-ai/taxopress-ai.php:915
+#: modules/taxopress-ai/taxopress-ai.php:997
+#: views/admin/page-settings.php:55
+msgid "Save Changes"
+msgstr "Lagre endringer"
+
+#: modules/taxopress-ai/taxopress-ai.php:986
+msgid "Select..."
+msgstr "Velg..."
+
+#: modules/taxopress-ai/taxopress-ai.php:1028
+msgid "Invalid request."
+msgstr "Ugyldig forespørsel."
+
+#: modules/taxopress-ai/taxopress-ai.php:1070
+msgid "No terms in your WordPress database."
+msgstr "Ingen termer i WordPress-databasen din."
+
+#: modules/taxopress-ai/taxopress-ai.php:1079
+msgid "There's no content to scan."
+msgstr "Det er ikke noe innhold å skanne."
+
+#: modules/taxopress-ai/taxopress-ai.php:1086
+msgid "No results from your WordPress database."
+msgstr "Ingen resultater fra WordPress-databasen din."
+
+#: modules/taxopress-ai/taxopress-ai.php:1128
+msgid "There are no terms that are relevant to your content."
+msgstr "Det er ingen termer som er relevante for innholdet ditt."
+
+#: modules/taxopress-ai/taxopress-ai.php:1177
+msgid "Tags"
+msgstr "Tagger"
+
+#: modules/taxopress-ai/taxopress-ai.php:1209, fuzzy
+msgid "PublishPress Taxonomies"
+msgstr "PublishPress Taxonomies"
+
+#: modules/taxopress-ai/taxopress-ai.php:1395
+#, php-format
+msgid ""
+"This user does not have access to manage any of this post attached "
+"taxonomies. Enable Metabox Access Taxonomies for this role in "
+"%1sPublishPress Taxonomies Settings%2s."
+msgstr ""
+"Denne brukeren har ikke tilgang til å administrere noen av taxonomiene "
+"knyttet til dette innlegget. Aktiver Metabox Access Taxonomies for denne "
+"rollen i %1sPublishPress Taxonomies Settings%2s."
+
+#: modules/taxopress-ai/taxopress-ai.php:1399
+msgid "No PublishPress Taxonomies Metabox features are enabled for this post type."
+msgstr ""
+"Ingen PublishPress Taxonomies Metabox-funksjoner er aktivert for denne "
+"posttypen."
+
+#: modules/taxopress-ai/taxopress-ai.php:1423
+#. translators: %s: tab label
+#, php-format
+msgid "Rename tab: %s"
+msgstr "Gi fanen nytt navn: %s"
+
+#: modules/taxopress-ai/taxopress-ai.php:1429
+msgid "Rename tab"
+msgstr "Gi nytt navn til fane"
+
+#: modules/taxopress-ai/taxopress-ai.php:1431
+msgid "Save tab name"
+msgstr "Lagre fanenavn"
+
+#: modules/taxopress-ai/taxopress-ai.php:1432
+msgid "Save, You can also press Enter to save and escape to cancel"
+msgstr "Lagre, Du kan også trykke Enter for å lagre og Escape for å avbryte"
+
+#: modules/taxopress-ai/taxopress-ai.php:1472
+msgid "Search existing terms"
+msgstr "Søk i eksisterende termer"
+
+#: modules/taxopress-ai/taxopress-ai.php:1474
+msgid "Search Terms..."
+msgstr "Søketermer..."
+
+#: modules/taxopress-ai/taxopress-ai.php:1493
+msgid "Create term"
+msgstr "Opprett term"
+
+#: modules/taxopress-ai/taxopress-ai.php:1495
+#: modules/taxopress-ai/taxopress-ai.php:1515
+msgid "Create Term"
+msgstr "Opprett term"
+
+#: modules/taxopress-ai/taxopress-ai.php:1498
+msgid "Taxonomy for new term"
+msgstr "Taxonomy for ny term"
+
+#: modules/taxopress-ai/taxopress-ai.php:1534
+msgid "Order terms by"
+msgstr "Sorter vilkår etter"
+
+#: modules/taxopress-ai/taxopress-ai.php:1544
+msgid "Sort direction"
+msgstr "Sorteringsretning"
+
+#: modules/taxopress-ai/taxopress-ai.php:1558
+msgid "Maximum terms"
+msgstr "Maksimale termer"
+
+#: modules/taxopress-ai/taxopress-ai.php:1577
+msgid ""
+"You do not have the required capabilities to manage any of this post "
+"attached taxonomies."
+msgstr ""
+"Du har ikke de nødvendige rettighetene til å administrere noen av "
+"taxonomiene knyttet til dette innlegget."
+
+#: modules/taxopress-ai/taxopress-ai.php:1664
+msgid "Label is too long."
+msgstr "Etiketten er for lang."
+
+#: modules/taxopress-ai/taxopress-ai.php:1682
+msgid "The label could not be saved."
+msgstr "Etiketten kunne ikke lagres."
+
+#: modules/taxopress-ai/taxopress-ai.php:1691
+msgid "You can not edit this label."
+msgstr "Du kan ikke redigere denne etiketten."
+
+#: modules/taxopress-ai/taxopress-ai.php:1694
+msgid "Invalid nonce token."
+msgstr "Ugyldig nonce-token."
+
+#: review-request/review.php:279
+#, php-format
+msgid ""
+"Hey, you've been using PublishPress Taxonomies for %s on your site. We hope "
+"the plugin has been useful. Please could you quickly leave a 5-star rating "
+"on WordPress.org? It really does help to keep PublishPress Taxonomies "
+"growing."
+msgstr ""
+"Hei, du har brukt PublishPress Taxonomies for %s på nettstedet ditt. Vi "
+"håper at plugin-en har vært nyttig. Kan du raskt legge igjen en 5-stjerners "
+"vurdering på WordPress.org? Det hjelper virkelig å holde PublishPress "
+"Taxonomies i vekst."
+
+#: review-request/review.php:288
+msgid "1 week"
+msgstr "1 uke"
+
+#: review-request/review.php:304
+msgid "3 months"
+msgstr "3 måneder"
+
+#: review-request/review.php:369
+msgid "Click here to add your rating for PublishPress Taxonomies"
+msgstr "Klikk her for å legge til vurderingen din for PublishPress Taxonomies"
+
+#: review-request/review.php:371
+msgid "Maybe later"
+msgstr "Kanskje senere"
+
+#: review-request/review.php:373
+msgid "I already did"
+msgstr "Jeg har allerede gjort det"
+
+#: simple-tags.php:58
+msgid ""
+"PublishPress Taxonomies Free requires PHP 8.2 or newer. The plugin cannot "
+"run until PHP is updated."
+msgstr ""
+"PublishPress Taxonomies Free krever PHP 8.2 eller nyere. Plugin-modulen kan "
+"ikke kjøre før PHP er oppdatert."
+
+#: simple-tags.php:68
+msgid ""
+"PublishPress Taxonomies Free requires WordPress 6.7 or newer. The plugin "
+"cannot run until WordPress is updated."
+msgstr ""
+"PublishPress Taxonomies Free krever WordPress 6.7 eller nyere. "
+"Plugin-modulen kan ikke kjøre før WordPress er oppdatert."
+
+#: simple-tags.php:143
+msgid "This plugin can be deleted."
+msgstr "Denne utvidelsen kan slettes."
+
+#: simple-tags.php:171
+msgid ""
+"PublishPress Taxonomies was not activated because PublishPress Taxonomies "
+"Pro is already active. Please keep only PublishPress Taxonomies Pro enabled."
+msgstr ""
+"PublishPress Taxonomies ble ikke aktivert fordi PublishPress Taxonomies Pro "
+"allerede er aktivert. Vennligst ha kun PublishPress Taxonomies Pro aktivert."
+
+#: views/admin/page-settings.php:6
+msgid "PublishPress Taxonomies: Options"
+msgstr "PublishPress Taxonomies: Alternativer"
+
+#: views/admin/page-settings.php:8
+msgid "Settings sections"
+msgstr "Innstillingsseksjoner"
+
+#: assets/js/admin.js:2763
+msgid "Changes saved!"
+msgstr "Endringene er lagret!"
+
+#: assets/js/admin.js:2763
+msgid "Error: changes can't be saved."
+msgstr "Feil: Endringene kan ikke lagres."
+
+#: inc/terms-table.php:1662
+msgctxt "term name"
+msgid "Name"
+msgstr "Navn"
+
+#: inc/terms-table.php:1671
+msgctxt "term name"
+msgid "Taxonomy"
+msgstr "taxonomy"

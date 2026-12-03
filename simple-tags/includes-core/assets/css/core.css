@@ -1,0 +1,134 @@
+.taxopress-core-terms-promobox{
+    margin: 0 !important;
+    padding: 8px 12px;
+}
+
+.taxopress-select-icon {
+    cursor: pointer;
+    position: relative;
+    background: #ffb200;
+    color: #000;
+    border-radius: 100%;
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    align-content: center;
+    top: -30px !important;
+    float: right !important;
+    margin-left: 5px !important;
+}
+
+/* Disabled select */
+.taxopress-select-with-icon select{
+    background-color: #e9ecef;
+    color: #6c757d;
+    opacity: 0.65;
+    border: 1px solid #6c757d;
+    pointer-events: none;
+    float: left !important;
+}
+
+.taxopress-select-with-icon select:hover{
+    background-color: #e9ecef;
+    color: #6c757d;
+}
+
+.taxopress-stpexplan{
+    margin-top: -15px !important;
+}
+
+tr.taxopress-select-with-icon .taxopress-stpexplan {
+    clear: both;
+    margin-top: 4px !important;
+}
+
+.taxopress.tooltip-text{
+    text-align: center !important;
+}
+
+.taxopress-term-wrap {
+    display: flex;
+    gap: 20px;
+}
+
+.taxopress-select-icon.taxopress-formats{
+    top: -40px !important;
+    margin-left: 15.4em !important;
+}
+
+.taxopress-blur-option {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+
+.taxopress-pro-feature-btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 0 0;
+    justify-content: flex-start;
+}
+
+.taxopress-pro-feature-btn {
+    background: #ffb200;
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 16px 6px 12px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: not-allowed;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    pointer-events: none;
+}
+
+.taxopress-pro-feature-lock {
+    font-size: 18px;
+    margin-right: 2px;
+    color: #000;
+}
+
+.taxopress-pro-feature-btn-wrapper .pp-tooltips-library {
+    margin-left: 6px;
+    position: relative;
+    top: 1px;
+}
+
+.taxopress-select-icon.order{
+    top: -10px !important;
+}
+
+.taxopress-autoterm-additional-taxonomies-promo {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 540px;
+}
+
+.taxopress-autoterm-additional-taxonomies-promo > select,
+.taxopress-autoterm-additional-taxonomies-promo > .pp_select2-container {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+}
+
+.taxopress-autoterm-additional-taxonomies-promo > .pp-tooltips-library {
+    flex: 0 0 24px;
+    margin-top: 2px;
+}
+
+.taxopress-autoterm-additional-taxonomies-promo .taxopress-select-icon {
+    display: block;
+    float: none !important;
+    top: 0 !important;
+    margin: 0 !important;
+}
+
+.taxopress-order {
+    display: flex;
+    align-items: flex-start;
+}

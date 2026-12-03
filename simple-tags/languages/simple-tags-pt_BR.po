@@ -1,0 +1,4700 @@
+# Copyright (C) 2026 PublishPress
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress Taxonomies Free 3.53.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-04T13:08:23+00:00\n"
+"PO-Revision-Date: 2026-11-27 13:05+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: simple-tags\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: pt-BR\n"
+
+#: simple-tags.php:4, fuzzy
+#. Plugin Name of the plugin
+msgid "PublishPress Taxonomies Free"
+msgstr "PublishPress Taxonomies Free"
+
+#: simple-tags.php:5
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/simple-tags/"
+msgstr "https://wordpress.org/plugins/simple-tags/"
+
+#: simple-tags.php:6
+#. Description of the plugin
+msgid ""
+"PublishPress Taxonomies allows you to create and manage Tags, Categories, "
+"and all your WordPress taxonomy terms."
+msgstr ""
+"PublishPress Taxonomies permite que você crie e gerencie Tags, Categorias e "
+"todos os seus termos de taxonomia do WordPress."
+
+#: simple-tags.php:8
+#. Author of the plugin
+msgid "PublishPress"
+msgstr "PublishPress"
+
+#: simple-tags.php:9
+#. Author URI of the plugin
+msgid "https://publishpress.com"
+msgstr "https://publishpress.com"
+
+#: blocks/post-tags.php:57
+msgid " Select current post"
+msgstr " Selecionar postagem atual"
+
+#: blocks/post-tags.php:58
+msgid "Current Posts (PublishPress Taxonomies)"
+msgstr "Postagens Atuais (PublishPress Taxonomies)"
+
+#: blocks/related-posts.php:74
+msgid "Select related post"
+msgstr "Selecionar postagem relacionada"
+
+#: blocks/related-posts.php:75
+#: inc/related-posts-widget.php:21
+msgid "Related Posts (PublishPress Taxonomies)"
+msgstr "Postagens Relacionadas (PublishPress Taxonomies)"
+
+#: blocks/tag-clouds.php:57
+msgid "Select Terms Display"
+msgstr "Selecionar Exibição de Termos"
+
+#: blocks/tag-clouds.php:58
+msgid "Terms Display (PublishPress Taxonomies)"
+msgstr "Exibição de Termos (PublishPress Taxonomies)"
+
+#: inc/post-tags-functions.php:167
+#: inc/related-posts-functions.php:237
+#: inc/schedule.php:166
+#: inc/tag-clouds-functions.php:227
+#: modules/taxopress-ai/taxopress-ai.php:189
+#: modules/taxopress-ai/taxopress-ai.php:330
+msgid "Settings updated successfully."
+msgstr "Configurações atualizadas com sucesso."
+
+#: inc/post-tags-functions.php:176
+msgid "Shortcode entry successfully deleted."
+msgstr "Entrada de shortcode excluída com sucesso."
+
+#: inc/post-tags-functions.php:332
+msgid "Invalid post terms ID."
+msgstr "ID de termos de post inválido."
+
+#: inc/post-tags-functions.php:398, fuzzy
+msgid "Tags: "
+msgstr "Tags: "
+
+#: inc/post-tags-functions.php:401
+msgid ""
+"<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" class=\"st-post-tags "
+"t%tag_scale%\" style=\"%tag_size% %tag_color%\" %tag_rel%>%tag_name%</a>"
+msgstr ""
+"<a href=\"%tag_link%\" title=\"%tag_name_attribute%\" class=\"st-post-tags "
+"t%tag_scale%\" style=\"%tag_size% %tag_color%\" %tag_rel%>%tag_name%</a>"
+
+#: inc/post-tags-functions.php:402
+msgid "No tag for this post."
+msgstr "Nenhuma tag para este post."
+
+#: inc/post-tags-functions.php:431
+#: inc/post-tags-table.php:18
+#: inc/post-tags-table.php:19
+#: inc/post-tags.php:76
+#: inc/post-tags.php:130
+#: inc/post-tags.php:890
+msgid "Terms for Current Post"
+msgstr "Termos para o Post Atual"
+
+#: inc/post-tags-table.php:69
+#: inc/post-tags.php:416
+#: inc/posts-table.php:40
+#: inc/related-posts-table.php:67
+#: inc/related-posts.php:384
+#: inc/tag-clouds-table.php:67
+#: inc/tag-clouds.php:375
+#: inc/terms-table.php:764
+#: inc/terms-table.php:771
+msgid "Title"
+msgstr "Título"
+
+#: inc/post-tags-table.php:70
+#: inc/post-tags.php:465
+#: inc/related-posts-table.php:68
+#: inc/related-posts.php:504
+#: inc/schedule-logs-table.php:55
+#: inc/tag-clouds-table.php:68
+#: inc/tag-clouds.php:487
+#: inc/terms-table.php:774
+#: inc/terms-table.php:960
+#: modules/taxopress-ai/taxopress-ai.php:1518
+msgid "Taxonomy"
+msgstr "Taxonomia"
+
+#: inc/post-tags-table.php:71
+#: inc/related-posts-table.php:70
+msgid "Automatic display"
+msgstr "Exibição automática"
+
+#: inc/post-tags-table.php:72
+#: inc/related-posts-table.php:71
+#: inc/tag-clouds-table.php:71
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: inc/post-tags-table.php:94
+#: inc/related-posts-table.php:93
+#: inc/tag-clouds-table.php:93
+msgid "No item avaliable."
+msgstr "Nenhum item disponível."
+
+#: inc/post-tags-table.php:269
+#: inc/related-posts-table.php:278
+#: inc/tag-clouds-table.php:278
+#: inc/terms-table.php:1345
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:625
+#: modules/taxopress-ai/taxopress-ai.php:1426
+msgid "Edit"
+msgstr "Editar"
+
+#: inc/post-tags-table.php:282
+#: inc/related-posts-table.php:291
+#: inc/schedule-logs-table.php:91
+#: inc/tag-clouds-table.php:291
+#: inc/terms-table.php:846
+#: inc/terms-table.php:1396
+msgid "Delete"
+msgstr "Excluir"
+
+#: inc/post-tags-table.php:350
+#: inc/post-tags.php:656
+#: inc/related-posts-table.php:419
+#: inc/related-posts.php:640
+msgid "Homepage"
+msgstr "Página Inicial"
+
+#: inc/post-tags-table.php:351
+#: inc/post-tags.php:657
+#: inc/related-posts-table.php:420
+#: inc/related-posts.php:641
+msgid "Blog display"
+msgstr "Exibição do Blog"
+
+#: inc/post-tags-table.php:352
+#: inc/related-posts-table.php:421
+msgid "Single post display"
+msgstr "Exibição de post único"
+
+#: inc/post-tags-table.php:353
+#: inc/related-posts-table.php:422
+msgid "RSS feed"
+msgstr "Feed RSS"
+
+#: inc/post-tags-table.php:363
+#: inc/post-tags.php:1069
+#: inc/related-posts-table.php:432
+#: inc/related-posts.php:1329
+#: inc/tag-clouds.php:1113
+#: inc/taxonomies.php:1995
+msgid "No"
+msgstr "Não"
+
+#: inc/post-tags-table.php:378
+#: inc/related-posts-table.php:448
+#: inc/tag-clouds-table.php:400
+#, php-format
+msgid "Shortcode for %s"
+msgstr "Shortcode para %s"
+
+#: inc/post-tags.php:77
+msgid "Current Post"
+msgstr "Postagem Atual"
+
+#: inc/post-tags.php:99
+#: inc/posts.php:188
+#: inc/related-posts.php:98
+#: inc/schedule.php:60
+#: inc/tag-clouds.php:98
+#: inc/taxonomies.php:139
+#: inc/terms.php:201
+msgid "Number of items per page"
+msgstr "Número de itens por página"
+
+#: inc/post-tags.php:136
+msgid "Add New Terms for Current Post"
+msgstr "Adicionar Novos Termos para a Postagem Atual"
+
+#: inc/post-tags.php:139
+msgid ""
+"This feature allows you create a customizable display of all the terms "
+"assigned to the current post."
+msgstr ""
+"Este recurso permite que você crie uma exibição personalizável de todos os "
+"termos atribuídos ao post atual."
+
+#: inc/post-tags.php:145
+#: inc/related-posts.php:149
+#: inc/tag-clouds.php:147
+#: inc/taxonomies.php:192
+#: inc/terms.php:295
+#. translators: %s: search keywords
+#, php-format
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Resultados da pesquisa para &#8220;%s&#8221;"
+
+#: inc/post-tags.php:158
+msgid "Search Terms for Current Post"
+msgstr "Pesquisar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:170
+#: inc/posts.php:256
+#: inc/related-posts.php:172
+#: inc/schedule.php:494
+#: inc/tag-clouds.php:174
+#: inc/taxonomies.php:268
+#: inc/terms.php:329
+msgid "Description here."
+msgstr "Descrição aqui."
+
+#: inc/post-tags.php:241
+msgid "Manage Terms for Current Post"
+msgstr "Gerenciar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:256
+msgid "Preview Terms for Current Post"
+msgstr "Visualizar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:261
+#: inc/related-posts.php:258
+#: inc/tag-clouds.php:272
+msgid "Toggle panel"
+msgstr "Alternar painel"
+
+#: inc/post-tags.php:283
+#: inc/related-posts.php:279
+#: modules/taxopress-ai/taxopress-ai.php:497
+msgid "Preview"
+msgstr "Visualizar"
+
+#: inc/post-tags.php:311
+msgid "Edit Terms for Current Post"
+msgstr "Editar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:318
+msgid "Add new Terms for Current Post"
+msgstr "Adicionar novos Termos para a Postagem Atual"
+
+#: inc/post-tags.php:329
+msgid ""
+"To create more Terms for Current Post, please upgrade to PublishPress "
+"Taxonomies Pro."
+msgstr ""
+"Para criar mais Termos para a Postagem Atual, faça upgrade para o "
+"PublishPress Taxonomies Pro."
+
+#: inc/post-tags.php:335
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Terms for "
+"Current Post. You can create Terms for Current Post for any taxonomy and "
+"then display those Terms for Current Post anywhere on your site."
+msgstr ""
+"Com o PublishPress Taxonomies Pro, você pode criar Termos ilimitados para a "
+"Postagem Atual. Você pode criar Termos para a Postagem Atual para qualquer "
+"taxonomy e depois exibir esses Termos para a Postagem Atual em qualquer "
+"lugar do seu site."
+
+#: inc/post-tags.php:348
+#: inc/related-posts.php:339
+#: inc/tag-clouds.php:336
+#: inc/taxonomies.php:476
+msgid "General"
+msgstr "Geral"
+
+#: inc/post-tags.php:355
+#: inc/tag-clouds.php:340
+msgid "Choose Terms"
+msgstr "Escolher Termos"
+
+#: inc/post-tags.php:360
+#: inc/related-posts.php:347
+msgid "Display"
+msgstr "Exibir"
+
+#: inc/post-tags.php:367
+#: inc/related-posts.php:355
+#: inc/tag-clouds.php:344, fuzzy
+msgid "Layout"
+msgstr "Layout"
+
+#: inc/post-tags.php:374
+#: inc/related-posts.php:351
+#: inc/tag-clouds.php:352, fuzzy
+msgid "Design"
+msgstr "Design"
+
+#: inc/post-tags.php:381
+#: inc/related-posts.php:363
+msgid "Options"
+msgstr "Opções"
+
+#: inc/post-tags.php:388
+#: inc/tag-clouds.php:356
+#: includes-core/TaxopressCoreAdmin.php:778
+msgid "Display Format"
+msgstr "Formato de Exibição"
+
+#: inc/post-tags.php:398
+#: inc/tag-clouds.php:348
+msgid "Exceptions"
+msgstr "Exceções"
+
+#: inc/post-tags.php:482
+#: inc/related-posts.php:909
+#: inc/tag-clouds.php:640
+msgid "24 hours"
+msgstr "24 horas"
+
+#: inc/post-tags.php:483
+#: inc/related-posts.php:913
+#: inc/tag-clouds.php:641
+msgid "7 days"
+msgstr "7 dias"
+
+#: inc/post-tags.php:484
+#: inc/related-posts.php:917
+#: inc/tag-clouds.php:642
+msgid "2 weeks"
+msgstr "2 semanas"
+
+#: inc/post-tags.php:485
+#: inc/related-posts.php:921
+#: inc/tag-clouds.php:643
+#: review-request/review.php:296
+msgid "1 month"
+msgstr "1 mês"
+
+#: inc/post-tags.php:486
+#: inc/related-posts.php:925
+#: inc/tag-clouds.php:644
+msgid "6 months"
+msgstr "6 meses"
+
+#: inc/post-tags.php:487
+#: inc/related-posts.php:929
+#: inc/tag-clouds.php:645
+msgid "1 year"
+msgstr "1 ano"
+
+#: inc/post-tags.php:488
+#: inc/related-posts.php:933
+#: inc/schedule.php:405
+#: inc/schedule.php:439
+#: inc/tag-clouds.php:646
+msgid "No limit"
+msgstr "Sem limite"
+
+#: inc/post-tags.php:497
+#: inc/tag-clouds.php:655
+msgid "Limit terms based on timeframe"
+msgstr "Limitar termos com base no período de tempo"
+
+#: inc/post-tags.php:505
+#: inc/tag-clouds.php:664
+#: includes-core/TaxopressCoreAdmin.php:901
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:232
+msgid "Ascending"
+msgstr "Crescente"
+
+#: inc/post-tags.php:506
+#: inc/tag-clouds.php:665
+#: includes-core/TaxopressCoreAdmin.php:902
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:233
+msgid "Descending"
+msgstr "Decrescente"
+
+#: inc/post-tags.php:515
+#: inc/tag-clouds.php:674
+#: includes-core/TaxopressCoreAdmin.php:907
+msgid "Order direction"
+msgstr "Direção da ordem"
+
+#: inc/post-tags.php:540
+#: inc/related-posts.php:523
+#: inc/tag-clouds.php:840
+msgid "Font size minimum"
+msgstr "Tamanho mínimo da fonte"
+
+#: inc/post-tags.php:549
+#: inc/related-posts.php:533
+#: inc/tag-clouds.php:850
+msgid "Font size maximum"
+msgstr "Tamanho máximo da fonte"
+
+#: inc/post-tags.php:556
+#: inc/related-posts.php:540
+#: inc/tag-clouds.php:857
+msgid "Point"
+msgstr "Ponto"
+
+#: inc/post-tags.php:557
+#: inc/related-posts.php:541
+#: inc/tag-clouds.php:858, fuzzy
+msgid "Pixel"
+msgstr "Pixel"
+
+#: inc/post-tags.php:558
+#: inc/related-posts.php:542
+#: inc/tag-clouds.php:859, fuzzy
+msgid "Em"
+msgstr "Em"
+
+#: inc/post-tags.php:559
+#: inc/related-posts.php:543
+#: inc/tag-clouds.php:860
+msgid "Percent"
+msgstr "Porcentagem"
+
+#: inc/post-tags.php:567
+#: inc/related-posts.php:552
+#: inc/tag-clouds.php:869
+msgid "Unit font size"
+msgstr "Unidade de tamanho da fonte"
+
+#: inc/post-tags.php:575
+#: inc/post-tags.php:816
+#: inc/post-tags.php:926
+#: inc/related-posts.php:403
+#: inc/related-posts.php:560
+#: inc/related-posts.php:1025
+#: inc/schedule.php:331
+#: inc/tag-clouds.php:395
+#: inc/tag-clouds.php:768
+#: inc/tag-clouds.php:806
+#: inc/tag-clouds.php:879
+#: inc/taxonomies.php:633
+#: inc/taxonomies.php:756
+#: inc/taxonomies.php:770
+#: inc/taxonomies.php:884
+#: inc/taxonomies.php:924
+#: inc/taxonomies.php:951
+#: inc/taxonomies.php:988
+#: inc/taxonomies.php:1012
+#: inc/taxonomies.php:1036
+#: inc/taxonomies.php:1061
+#: inc/taxonomies.php:1085
+#: inc/taxonomies.php:1112
+#: inc/taxonomies.php:1594
+#: inc/taxonomies.php:1665
+#: inc/taxonomies.php:1692
+#: inc/taxonomies.php:1719
+msgid "False"
+msgstr "Falso"
+
+#: inc/post-tags.php:580
+#: inc/post-tags.php:821
+#: inc/post-tags.php:931
+#: inc/related-posts.php:408
+#: inc/related-posts.php:565
+#: inc/related-posts.php:1030
+#: inc/schedule.php:336
+#: inc/tag-clouds.php:400
+#: inc/tag-clouds.php:773
+#: inc/tag-clouds.php:811
+#: inc/tag-clouds.php:883
+#: inc/taxonomies.php:638
+#: inc/taxonomies.php:761
+#: inc/taxonomies.php:774
+#: inc/taxonomies.php:888
+#: inc/taxonomies.php:928
+#: inc/taxonomies.php:956
+#: inc/taxonomies.php:992
+#: inc/taxonomies.php:1016
+#: inc/taxonomies.php:1040
+#: inc/taxonomies.php:1066
+#: inc/taxonomies.php:1090
+#: inc/taxonomies.php:1117
+#: inc/taxonomies.php:1598
+#: inc/taxonomies.php:1669
+#: inc/taxonomies.php:1696
+#: inc/taxonomies.php:1723
+msgid "True"
+msgstr "Verdadeiro"
+
+#: inc/post-tags.php:590
+#: inc/related-posts.php:576
+#: inc/tag-clouds.php:900
+msgid "Enable colors for terms"
+msgstr "Ativar cores para termos"
+
+#: inc/post-tags.php:600
+#: inc/related-posts.php:586
+#: inc/tag-clouds.php:910
+msgid "Font color minimum"
+msgstr "Cor mínima da fonte"
+
+#: inc/post-tags.php:601
+#: inc/related-posts.php:587
+msgid "This is the color of the least popular term."
+msgstr "Esta é a cor do termo menos popular."
+
+#: inc/post-tags.php:610
+#: inc/related-posts.php:597
+#: inc/tag-clouds.php:921
+msgid "Font color maximum"
+msgstr "Cor da fonte máxima"
+
+#: inc/post-tags.php:611
+#: inc/related-posts.php:598
+msgid "This is the color of the most popular term."
+msgstr "Esta é a cor do termo mais popular."
+
+#: inc/post-tags.php:665
+msgid "Attempt to automatically display terms"
+msgstr "Tentar exibir termos automaticamente"
+
+#: inc/post-tags.php:668
+msgid ""
+"PublishPress Taxonomies will attempt to automatically display terms in this "
+"content. It may not be successful for all post types and layouts."
+msgstr ""
+"O PublishPress Taxonomies tentará exibir termos automaticamente neste "
+"conteúdo. Pode não ser bem-sucedido para todos os tipos de postagens e "
+"layouts."
+
+#: inc/post-tags.php:705
+msgid "Above post content"
+msgstr "Acima do conteúdo da postagem"
+
+#: inc/post-tags.php:709
+msgid "Below post content"
+msgstr "Abaixo do conteúdo da postagem"
+
+#: inc/post-tags.php:724
+msgid "Automatic display position"
+msgstr "Posição de exibição automática"
+
+#: inc/post-tags.php:725
+msgid ""
+"Choose whether automatically displayed terms appear above or below the post "
+"content."
+msgstr ""
+"Escolha se os termos exibidos automaticamente aparecem acima ou abaixo do "
+"conteúdo da postagem."
+
+#: inc/post-tags.php:735
+#: inc/tag-clouds.php:830
+msgid "Maximum terms to display"
+msgstr "Número máximo de termos a exibir"
+
+#: inc/post-tags.php:739
+#: inc/related-posts.php:1133
+msgid "You must set zero (0) to display all post tags."
+msgstr "Você deve definir zero (0) para exibir todas as tags do post."
+
+#: inc/post-tags.php:759
+msgid "Post term separator string:\t"
+msgstr "String separadora de termos da postagem:\t"
+
+#: inc/post-tags.php:772
+#: inc/tag-clouds.php:714
+msgid "Text to display before terms list"
+msgstr "Texto a ser exibido antes da lista de termos"
+
+#: inc/post-tags.php:776
+#: inc/tag-clouds.php:718
+msgid ""
+"Enter the text that should be display before terms list. This field accepts "
+"basic HTML."
+msgstr ""
+"Insira o texto que deve ser exibido antes da lista de termos. Este campo "
+"aceita HTML básico."
+
+#: inc/post-tags.php:788
+#: inc/tag-clouds.php:730
+msgid "Text to display after terms list"
+msgstr "Texto a ser exibido após a lista de termos"
+
+#: inc/post-tags.php:792
+#: inc/tag-clouds.php:734
+msgid ""
+"Enter the text that should be display after terms list. This field accepts "
+"basic HTML."
+msgstr ""
+"Insira o texto que deve ser exibido após a lista de termos. Este campo "
+"aceita HTML básico."
+
+#: inc/post-tags.php:804
+msgid "Text to display if no terms found"
+msgstr "Texto a exibir se nenhum termo for encontrado"
+
+#: inc/post-tags.php:831
+msgid "Hide display output if no terms ?"
+msgstr "Ocultar saída de exibição se nenhum termo?"
+
+#: inc/post-tags.php:852
+msgid "Terms for Current Post div class"
+msgstr "Classe div de Termos para a Postagem Atual"
+
+#: inc/post-tags.php:863
+#: inc/related-posts.php:1073
+#: inc/tag-clouds.php:953
+msgid "Term link class"
+msgstr "Classe do link do termo"
+
+#: inc/post-tags.php:876
+#: inc/related-posts.php:746
+#: inc/tag-clouds.php:966
+msgid "Term link format"
+msgstr "Formato do link do termo"
+
+#: inc/post-tags.php:877
+#, php-format
+msgid ""
+"You can use any of the tokens shown below or find more details %1sin the "
+"documentation%2s."
+msgstr ""
+"Você pode usar qualquer um dos tokens mostrados abaixo ou encontrar mais "
+"detalhes %1$sna documentação%2$s."
+
+#: inc/post-tags.php:895
+msgid "Here are the tokens you can use for Terms for Current Post format"
+msgstr ""
+"Aqui estão os tokens que você pode usar para o formato de Termos para a "
+"Postagem Atual"
+
+#: inc/post-tags.php:897
+msgid "The URL of the tag"
+msgstr "A URL da tag"
+
+#: inc/post-tags.php:898
+msgid "The name of the tag"
+msgstr "O nome da tag"
+
+#: inc/post-tags.php:899
+#: inc/tag-clouds.php:987
+msgid "This provides rel tag markup"
+msgstr "Isso fornece a marcação da tag rel"
+
+#: inc/post-tags.php:899
+#: inc/tag-clouds.php:987
+msgid "it creates"
+msgstr "ele cria"
+
+#: inc/post-tags.php:900
+msgid "Replaced by the RSS tag link"
+msgstr "Substituído pelo link da tag RSS"
+
+#: inc/post-tags.php:901
+msgid "Replaced by the tag ID"
+msgstr "Substituído pelo ID da tag"
+
+#: inc/post-tags.php:902
+msgid "Replaced by the tag’s name, formatted for attribute HTML"
+msgstr "Substituído pelo nome da tag, formatado para atributo HTML"
+
+#: inc/post-tags.php:903
+msgid "The description of the tag"
+msgstr "A descrição da tag"
+
+#: inc/post-tags.php:904
+msgid "The font size of the tag"
+msgstr "O tamanho da fonte da tag"
+
+#: inc/post-tags.php:905
+msgid "The font color of the tag"
+msgstr "A cor da fonte da tag"
+
+#: inc/post-tags.php:907
+msgid "You can also add HTML elements to the formatting."
+msgstr "Você também pode adicionar elementos HTML à formatação."
+
+#: inc/post-tags.php:943
+msgid "Exclude hidden terms from Current Post?"
+msgstr "Excluir termos ocultos da Postagem Atual?"
+
+#: inc/post-tags.php:974
+#: inc/related-posts.php:1227
+msgid ""
+"You're using PublishPress Taxonomies Free.\n"
+"                                            The Pro version has more "
+"features and support."
+msgstr ""
+"Você está usando PublishPress Taxonomies Free. A versão Pro tem mais "
+"recursos e suporte."
+
+#: inc/post-tags.php:977
+#: inc/related-posts.php:1231
+#: inc/tag-clouds.php:1022
+#: includes-core/TaxopressCoreAdmin.php:21
+#: includes-core/TaxopressCoreAdmin.php:81
+#: includes-core/TaxopressCoreAdmin.php:131
+#: includes-core/TaxopressCoreAdmin.php:184
+#: includes-core/TaxopressCoreAdmin.php:208
+#: includes-core/TaxopressCoreAdmin.php:232
+#: includes-core/TaxopressCoreAdmin.php:256
+#: includes-core/TaxopressCoreAdmin.php:283
+#: includes-core/TaxopressCoreAdmin.php:301
+#: includes-core/TaxopressCoreAdmin.php:401
+#: includes-core/TaxopressCoreAdmin.php:420
+#: includes-core/TaxopressCoreAdmin.php:438
+#: includes-core/TaxopressCoreAdmin.php:456
+#: includes-core/TaxopressCoreAdmin.php:474
+#: includes-core/TaxopressCoreAdmin.php:550
+#: includes-core/TaxopressCoreAdmin.php:574
+#: includes-core/TaxopressCoreAdmin.php:598
+#: includes-core/TaxopressCoreAdmin.php:644
+#: includes-core/TaxopressCoreAdmin.php:682
+#: includes-core/TaxopressCoreAdmin.php:756
+msgid "Upgrade to Pro"
+msgstr "Atualizar para Pro"
+
+#: inc/post-tags.php:1011
+msgid "Save Terms for Current Post"
+msgstr "Salvar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:1017
+msgid "Add Terms for Current Post"
+msgstr "Adicionar Termos para a Postagem Atual"
+
+#: inc/post-tags.php:1029
+#: inc/related-posts.php:1289
+#: inc/tag-clouds.php:1073, fuzzy
+msgid "Shortcode: "
+msgstr "Shortcode: "
+
+#: inc/post-tags.php:1060
+#: inc/related-posts.php:1319
+#: inc/tag-clouds.php:1103
+#: inc/taxonomies.php:1985
+msgid "Please complete the following required fields to save your changes:"
+msgstr ""
+"Por favor, preencha os seguintes campos obrigatórios para salvar suas "
+"alterações:"
+
+#: inc/post-tags.php:1063
+#: inc/related-posts.php:1322
+#: inc/tag-clouds.php:1106
+#: inc/taxonomies.php:1988
+msgid "Okay"
+msgstr "Ok"
+
+#: inc/post-tags.php:1070
+#: inc/related-posts.php:1331
+#: inc/tag-clouds.php:1115
+#: inc/taxonomies.php:1997
+msgid "Yes"
+msgstr "Sim"
+
+#: inc/post-tags.php:1079
+#: inc/related-posts.php:1343
+#: modules/taxopress-ai/taxopress-ai.php:1040
+msgid "Security check failed."
+msgstr "Verificação de segurança falhou."
+
+#: inc/post-tags.php:1083
+#: inc/related-posts.php:1347
+#: inc/tag-clouds.php:1134
+#: inc/terms-functions.php:299
+#: inc/terms-functions.php:316
+#: inc/terms-functions.php:360
+#: modules/taxopress-ai/taxopress-ai.php:1063
+#: modules/taxopress-ai/taxopress-ai.php:1673
+#: modules/taxopress-ai/taxopress-ai.php:1688
+msgid "Permission denied."
+msgstr "Permissão negada."
+
+#: inc/post-tags.php:1090
+#: inc/related-posts.php:1354
+msgid "Select a post to see a preview."
+msgstr "Selecione um post para ver uma prévia."
+
+#: inc/post-tags.php:1133
+msgid "No terms found for this post."
+msgstr "Nenhum termo encontrado para este post."
+
+#: inc/posts-table.php:26
+#: inc/schedule-logs-table.php:53
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1011, fuzzy
+msgid "Post"
+msgstr "Post"
+
+#: inc/posts-table.php:27
+#: inc/posts.php:165
+#: inc/posts.php:166
+#: inc/posts.php:217
+#: inc/related-posts.php:642, fuzzy
+msgid "Posts"
+msgstr "Posts"
+
+#: inc/posts-table.php:41
+#: inc/terms.php:176
+#: inc/terms.php:177
+#: inc/terms.php:243
+#: inc/terms.php:277
+msgid "Terms"
+msgstr "Termos"
+
+#: inc/posts-table.php:42
+#: inc/tag-clouds-table.php:69
+#: inc/tag-clouds.php:459
+msgid "Post Type"
+msgstr "Post Type"
+
+#: inc/posts-table.php:43
+msgid "Post Status"
+msgstr "Status do Post"
+
+#: inc/posts-table.php:44
+#: inc/term-authors.php:282
+#: inc/term-authors.php:326
+#: inc/term-authors.php:337
+#: inc/term-authors.php:353
+msgid "Author"
+msgstr "Autor"
+
+#: inc/posts-table.php:45
+#: inc/schedule-logs-table.php:58
+msgid "Date"
+msgstr "Data"
+
+#: inc/posts-table.php:123
+msgid "Filter by term"
+msgstr "Filtrar por termo"
+
+#: inc/posts-table.php:126
+msgid "Terms Filter"
+msgstr "Filtro de Termos"
+
+#: inc/posts-table.php:141
+#: inc/terms-table.php:948
+msgid "Filter by post type"
+msgstr "Filtrar por post type"
+
+#: inc/posts-table.php:145
+msgid "Post Types Filter"
+msgstr "Filtro de Tipos de Post"
+
+#: inc/posts-table.php:146
+#: inc/taxonomies.php:248
+msgid "All Post Types"
+msgstr "Todos os Post Types"
+
+#: inc/posts-table.php:154
+#: inc/term-authors.php:204
+#: inc/terms-table.php:982
+msgid "Filter"
+msgstr "Filtrar"
+
+#: inc/posts-table.php:177
+msgid "No posts found."
+msgstr "Nenhum post encontrado."
+
+#: inc/posts-tags-widget.php:21
+msgid "Terms for Current Post (PublishPress Taxonomies)"
+msgstr "Termos para o Post Atual (PublishPress Taxonomies)"
+
+#: inc/posts-tags-widget.php:24
+msgid "PublishPress Taxonomies Terms for Current Post Shortcode"
+msgstr "Termos do PublishPress Taxonomies para o shortcode do Post Atual"
+
+#: inc/posts-tags-widget.php:106
+#: inc/related-posts-widget.php:106
+msgid "this page."
+msgstr "esta página."
+
+#: inc/posts-tags-widget.php:109
+msgid "Terms for Current Post are added on "
+msgstr "Os termos para o Post Atual são adicionados em "
+
+#: inc/posts-tags-widget.php:117
+msgid "Select widget terms for current post."
+msgstr "Selecione os termos do widget para o post atual."
+
+#: inc/posts-tags-widget.php:138
+#: inc/related-posts-widget.php:138
+msgid "Here"
+msgstr "Aqui"
+
+#: inc/posts-tags-widget.php:141
+msgid "No terms for current post shortcode available. Add new shortcode "
+msgstr ""
+"Nenhum termo disponível para o shortcode do post atual. Adicione um novo "
+"shortcode "
+
+#: inc/posts.php:219
+msgid ""
+"This feature allows you to search for terms and see all the posts attached "
+"to that term."
+msgstr ""
+"Este recurso permite que você busque termos e veja todos os posts "
+"associados a esse termo."
+
+#: inc/posts.php:244
+msgid "Search Posts"
+msgstr "Buscar Posts"
+
+#: inc/related-posts-functions.php:246
+msgid "Related Posts successfully deleted."
+msgstr "Postagens Relacionadas excluídas com sucesso."
+
+#: inc/related-posts-functions.php:342
+msgid "Related Posts not found."
+msgstr "Postagens Relacionadas não encontradas."
+
+#: inc/related-posts-functions.php:408
+#: inc/related-posts-table.php:17
+#: inc/related-posts.php:75
+#: inc/related-posts.php:76
+#: inc/related-posts.php:133
+msgid "Related Posts"
+msgstr "Postagens Relacionadas"
+
+#: inc/related-posts-functions.php:417
+msgid "No related posts."
+msgstr "Nenhuma postagem relacionada."
+
+#: inc/related-posts-table.php:16
+msgid "Related Post"
+msgstr "Postagem Relacionada"
+
+#: inc/related-posts-table.php:69
+#: inc/related-posts.php:343
+#: inc/related-posts.php:821
+#: inc/taxonomies.php:482
+#: inc/terms-table.php:775
+msgid "Post Types"
+msgstr "Tipos de Post"
+
+#: inc/related-posts-table.php:351
+msgid "Current post type"
+msgstr "Tipo de post atual"
+
+#: inc/related-posts-table.php:353
+#: inc/tag-clouds-table.php:361
+msgid "All"
+msgstr "Todos"
+
+#: inc/related-posts-table.php:388
+#: includes-core/TaxopressCoreAdmin.php:694
+msgid "Default"
+msgstr "Padrão"
+
+#: inc/related-posts-widget.php:24
+msgid "PublishPress Taxonomies Related Posts Shortcode"
+msgstr "Shortcode de Posts Relacionados da Taxonomia PublishPress"
+
+#: inc/related-posts-widget.php:109
+msgid "Related Posts are added on "
+msgstr "Posts Relacionados são adicionados em "
+
+#: inc/related-posts-widget.php:117
+msgid "Select widget Related Posts."
+msgstr "Selecione o widget de Posts Relacionados."
+
+#: inc/related-posts-widget.php:141
+msgid "No Related Posts shortcode available. Add new shortcode "
+msgstr ""
+"Nenhum shortcode de Posts Relacionados disponível. Adicione um novo "
+"shortcode "
+
+#: inc/related-posts.php:139
+msgid "Add New Related Post"
+msgstr "Adicionar Novo Post Relacionado"
+
+#: inc/related-posts.php:142
+msgid ""
+"The Related Posts feature works by checking for shared taxonomy terms. If "
+"your post has the terms “WordPress” and “Website”, then Related Posts will "
+"display other posts that also have the terms “WordPress” and “Website”."
+msgstr ""
+"O recurso de Posts Relacionados funciona verificando termos de taxonomia "
+"compartilhados. Se o seu post tiver os termos “WordPress” e “Website”, "
+"então os Posts Relacionados exibirão outros posts que também têm os termos "
+"“WordPress” e “Website”."
+
+#: inc/related-posts.php:161
+msgid "Search Related Posts"
+msgstr "Pesquisar Posts Relacionados"
+
+#: inc/related-posts.php:236
+msgid "Manage Related Posts"
+msgstr "Gerenciar Posts Relacionados"
+
+#: inc/related-posts.php:252
+msgid "Preview Related Posts"
+msgstr "Visualizar Posts Relacionados"
+
+#: inc/related-posts.php:302
+msgid "Edit Related Posts"
+msgstr "Editar Posts Relacionados"
+
+#: inc/related-posts.php:309
+msgid "Add new Related Posts"
+msgstr "Adicionar novos Posts Relacionados"
+
+#: inc/related-posts.php:320
+msgid "To create more Related Posts, please upgrade to PublishPress Taxonomies Pro."
+msgstr ""
+"Para criar mais Posts Relacionados, por favor, faça upgrade para o "
+"PublishPress Taxonomies Pro."
+
+#: inc/related-posts.php:326
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Related Posts. "
+"You can create Related Posts for any taxonomy and then display those "
+"Related Posts anywhere on your site."
+msgstr ""
+"Com o PublishPress Taxonomies Pro, você pode criar Posts Relacionados "
+"ilimitados. Você pode criar Posts Relacionados para qualquer taxonomia e "
+"depois exibir esses Posts Relacionados em qualquer lugar do seu site."
+
+#: inc/related-posts.php:359
+#: inc/related-posts.php:726
+#: inc/tag-clouds-table.php:70
+#: inc/tag-clouds.php:705
+msgid "Display format"
+msgstr "Formato de exibição"
+
+#: inc/related-posts.php:367
+#: inc/taxonomies.php:505
+msgid "Advanced"
+msgstr "Avançado"
+
+#: inc/related-posts.php:418
+msgid "Hide title in output ?"
+msgstr "Ocultar título na saída?"
+
+#: inc/related-posts.php:430
+#: inc/schedule-logs-table.php:203
+#: inc/tag-clouds.php:417
+msgid "None"
+msgstr "Nenhum"
+
+#: inc/related-posts.php:434, fuzzy
+msgid "H1"
+msgstr "H1"
+
+#: inc/related-posts.php:438
+#: inc/tag-clouds.php:418, fuzzy
+msgid "H2"
+msgstr "H2"
+
+#: inc/related-posts.php:442
+#: inc/tag-clouds.php:419, fuzzy
+msgid "H3"
+msgstr "H3"
+
+#: inc/related-posts.php:446
+#: inc/tag-clouds.php:420, fuzzy
+msgid "H4"
+msgstr "H4"
+
+#: inc/related-posts.php:451
+#: inc/tag-clouds.php:421, fuzzy
+msgid "H5"
+msgstr "H5"
+
+#: inc/related-posts.php:455
+#: inc/tag-clouds.php:422, fuzzy
+msgid "H6"
+msgstr "H6"
+
+#: inc/related-posts.php:469
+#: inc/tag-clouds.php:436
+msgid "Title header"
+msgstr "Cabeçalho do título"
+
+#: inc/related-posts.php:655
+msgid "Maximum related posts to display"
+msgstr "Máximo de posts relacionados a exibir"
+
+#: inc/related-posts.php:659
+msgid "Specify the number of related posts to display."
+msgstr "Especifique o número de posts relacionados a exibir."
+
+#: inc/related-posts.php:663
+msgid "Attempt to automatically display related posts"
+msgstr "Tentar exibir automaticamente posts relacionados"
+
+#: inc/related-posts.php:666
+msgid ""
+"PublishPress Taxonomies will attempt to automatically display related posts "
+"in this content. It may not be successful for all post types and layouts."
+msgstr ""
+"PublishPress Taxonomies tentará exibir automaticamente posts relacionados "
+"neste conteúdo. Pode não ter sucesso para todos os tipos de post e layouts."
+
+#: inc/related-posts.php:715
+msgid "Box List"
+msgstr "Lista de Caixa"
+
+#: inc/related-posts.php:716
+#: inc/tag-clouds-table.php:379
+#: inc/tag-clouds.php:691
+msgid "Unordered List (UL/LI)"
+msgstr "Lista Não Ordenada (UL/LI)"
+
+#: inc/related-posts.php:717
+#: inc/tag-clouds-table.php:380
+#: inc/tag-clouds.php:692
+msgid "Ordered List (OL/LI)"
+msgstr "Lista Ordenada (OL/LI)"
+
+#: inc/related-posts.php:747
+#, php-format
+msgid ""
+"This setting allows you to customize the appearance of Related Post links. "
+"You can use any of the tokens shown below or find more details %1sin the "
+"documentation%2s."
+msgstr ""
+"Esta configuração permite que você personalize a aparência dos links de "
+"Posts Relacionados. Você pode usar qualquer um dos tokens mostrados abaixo "
+"ou encontrar mais detalhes %1sna documentação%2s."
+
+#: inc/related-posts.php:757
+msgid "Related Posts format"
+msgstr "Formato de Posts Relacionados"
+
+#: inc/related-posts.php:762
+msgid "Here are the tokens you can use for related posts format"
+msgstr "Aqui estão os tokens que você pode usar para o formato de posts relacionados"
+
+#: inc/related-posts.php:764
+msgid "The URL of the post"
+msgstr "A URL do post"
+
+#: inc/related-posts.php:765
+msgid "The title of the post"
+msgstr "O título do post"
+
+#: inc/related-posts.php:766
+msgid "The date of the post (this shows inside a tooltip)"
+msgstr "A data do post (isso aparece dentro de uma dica de ferramenta)"
+
+#: inc/related-posts.php:767
+msgid "The number of tags used by both posts"
+msgstr "O número de tags usadas por ambos os posts"
+
+#: inc/related-posts.php:768
+msgid "The number of comments on the post"
+msgstr "O número de comentários no post"
+
+#: inc/related-posts.php:769
+msgid "The ID of the post"
+msgstr "O ID do post"
+
+#: inc/related-posts.php:770
+msgid "A list of tags used by both the current post and the related post"
+msgstr "Uma lista de tags usadas tanto pelo post atual quanto pelo post relacionado"
+
+#: inc/related-posts.php:771
+msgid "The post excerpt"
+msgstr "O resumo do post"
+
+#: inc/related-posts.php:772
+msgid "The post featured image URL"
+msgstr "A URL da imagem em destaque do post"
+
+#: inc/related-posts.php:773
+msgid "The post content"
+msgstr "O conteúdo do post"
+
+#: inc/related-posts.php:774
+msgid "The post category"
+msgstr "A categoria do post"
+
+#: inc/related-posts.php:775
+msgid "The font size of the post"
+msgstr "O tamanho da fonte do post"
+
+#: inc/related-posts.php:776
+msgid "The color of the post title"
+msgstr "A cor do título do post"
+
+#: inc/related-posts.php:824
+msgid "PublishPress Taxonomies will display related posts from selected post types."
+msgstr ""
+"PublishPress Taxonomies exibirá posts relacionados dos tipos de posts "
+"selecionados."
+
+#: inc/related-posts.php:878
+msgid "Text to display before posts list"
+msgstr "Texto a exibir antes da lista de posts"
+
+#: inc/related-posts.php:882
+msgid "Enter the text that should be displayed before the posts list."
+msgstr "Digite o texto que deve ser exibido antes da lista de posts."
+
+#: inc/related-posts.php:894
+msgid "Text to display after posts list"
+msgstr "Texto a exibir após a lista de posts"
+
+#: inc/related-posts.php:898
+msgid "Enter the text that should be display after the posts list."
+msgstr "Digite o texto que deve ser exibido após a lista de posts."
+
+#: inc/related-posts.php:944
+msgid "Limit related posts based on timeframe"
+msgstr "Limitar postagens relacionadas com base no período de tempo"
+
+#: inc/related-posts.php:956
+msgid "Least common tags between posts"
+msgstr "Tags menos comuns entre postagens"
+
+#: inc/related-posts.php:963
+msgid "Most common tags between posts"
+msgstr "Tags mais comuns entre postagens"
+
+#: inc/related-posts.php:971
+msgid "Older Entries"
+msgstr "Entradas mais antigas"
+
+#: inc/related-posts.php:975
+msgid "Newer Entries"
+msgstr "Entradas mais novas"
+
+#: inc/related-posts.php:979
+msgid "Alphabetical"
+msgstr "Alfabética"
+
+#: inc/related-posts.php:983
+msgid "Inverse Alphabetical"
+msgstr "Alfabética Inversa"
+
+#: inc/related-posts.php:990
+#: includes-core/TaxopressCoreAdmin.php:944
+#: includes-core/TaxopressCoreAdmin.php:1004
+#: includes-core/TaxopressCoreAdmin.php:1048
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:200
+msgid "Random"
+msgstr "Aleatório"
+
+#: inc/related-posts.php:1000
+msgid "Related Posts Order"
+msgstr "Ordem das Postagens Relacionadas"
+
+#: inc/related-posts.php:1012
+msgid "Text to show when there is no related post"
+msgstr "Texto a mostrar quando não há post relacionado"
+
+#: inc/related-posts.php:1040
+msgid "Hide output if no related post is found ?"
+msgstr "Ocultar saída se nenhum post relacionado for encontrado?"
+
+#: inc/related-posts.php:1062
+msgid "Related Posts div class"
+msgstr "Classe div de Postagens Relacionadas"
+
+#: inc/related-posts.php:1080
+msgid "d.m.Y (e.g., 09.10.2024)"
+msgstr "d.m.Y (ex: 09.10.2024)"
+
+#: inc/related-posts.php:1081
+msgid "F j, Y (e.g., October 9, 2024)"
+msgstr "F j, Y (ex: 9 de outubro de 2024)"
+
+#: inc/related-posts.php:1082
+msgid "Y-m-d (e.g., 2024-10-09)"
+msgstr "Y-m-d (por exemplo, 2024-10-09)"
+
+#: inc/related-posts.php:1083
+msgid "m/d/Y (e.g., 10/09/2024)"
+msgstr "m/d/Y (por exemplo, 10/09/2024)"
+
+#: inc/related-posts.php:1084
+msgid "d M, Y (e.g., 09 Oct, 2024)"
+msgstr "d M, Y (por exemplo, 09 Out, 2024)"
+
+#: inc/related-posts.php:1093
+msgid "Post date format"
+msgstr "Formato da data do post"
+
+#: inc/related-posts.php:1102
+msgid "Maximum characters of post content to display"
+msgstr "Número máximo de caracteres do conteúdo do post a ser exibido"
+
+#: inc/related-posts.php:1115
+msgid "Maximum number of categories"
+msgstr "Número máximo de categorias"
+
+#: inc/related-posts.php:1119
+msgid "You must set zero (0) to display all post categories."
+msgstr "Você deve definir zero (0) para exibir todas as categorias do post."
+
+#: inc/related-posts.php:1129
+msgid "Maximum number of tags"
+msgstr "Número máximo de tags"
+
+#: inc/related-posts.php:1140
+msgid "Thumbnail (150x150)"
+msgstr "Miniatura (150x150)"
+
+#: inc/related-posts.php:1141
+msgid "Medium (300x300)"
+msgstr "Média (300x300)"
+
+#: inc/related-posts.php:1142
+msgid "Large (1024x1024)"
+msgstr "Grande (1024x1024)"
+
+#: inc/related-posts.php:1143
+msgid "1536x1536 (High Res)"
+msgstr "1536x1536 (Alta Resolução)"
+
+#: inc/related-posts.php:1144
+msgid "2048x2048 (Ultra High Res)"
+msgstr "2048x2048 (Ultra Alta Resolução)"
+
+#: inc/related-posts.php:1155
+msgid "Thumbnail image resolution"
+msgstr "Resolução da imagem da miniatura"
+
+#: inc/related-posts.php:1166
+msgid "Default post thumbnail"
+msgstr "Miniatura padrão do post"
+
+#: inc/related-posts.php:1177
+msgid "Using default PublishPress Taxonomies image"
+msgstr "Usando a imagem padrão das taxonomias do PublishPress"
+
+#: inc/related-posts.php:1186
+msgid "Select Media"
+msgstr "Selecionar Mídia"
+
+#: inc/related-posts.php:1189
+msgid "Use Default Image"
+msgstr "Usar Imagem Padrão"
+
+#: inc/related-posts.php:1192
+msgid "Remove Image"
+msgstr "Remover Imagem"
+
+#: inc/related-posts.php:1199
+msgid ""
+"Select the default %post_thumb_url% to be used when a post doesn't have a "
+"featured image."
+msgstr ""
+"Selecione o %post_thumb_url% padrão a ser usado quando um post não tem uma "
+"imagem em destaque."
+
+#: inc/related-posts.php:1268
+msgid "Save Related Posts"
+msgstr "Salvar Posts Relacionados"
+
+#: inc/related-posts.php:1276
+msgid "Add Related Posts"
+msgstr "Adicionar Posts Relacionados"
+
+#: inc/related-posts.php:1422
+msgid "No related posts found."
+msgstr "Nenhum post relacionado encontrado."
+
+#: inc/schedule-logs-table.php:15, fuzzy
+msgid "autotermsschedulelog"
+msgstr "autotermsschedulelog"
+
+#: inc/schedule-logs-table.php:16, fuzzy
+msgid "autotermsschedulelogs"
+msgstr "autotermsschedulelogs"
+
+#: inc/schedule-logs-table.php:52
+msgid "Select all scheduled auto terms logs"
+msgstr "Selecionar todos os logs de termos automáticos agendados"
+
+#: inc/schedule-logs-table.php:54
+#: inc/terms-table.php:950
+msgid "Post type"
+msgstr "post type"
+
+#: inc/schedule-logs-table.php:56
+msgid "Terms added"
+msgstr "Termos adicionados"
+
+#: inc/schedule-logs-table.php:57
+msgid "Term sources"
+msgstr "Fontes de termos"
+
+#: inc/schedule-logs-table.php:71
+msgid "Schedule log is empty."
+msgstr "O log de agendamento está vazio."
+
+#: inc/schedule-logs-table.php:82
+#. translators: %s: log ID.
+#, php-format
+msgid "Select scheduled auto terms log %s"
+msgstr "Selecionar log de termos automáticos agendado %s"
+
+#: inc/schedule-logs-table.php:141
+msgid "Edit Main Post"
+msgstr "Editar Post Principal"
+
+#: inc/schedule-logs-table.php:154
+msgid "Delete Log"
+msgstr "Excluir Log"
+
+#: inc/schedule.php:42
+#: inc/schedule.php:43
+#: inc/schedule.php:210, fuzzy
+msgid "Auto Terms Schedule"
+msgstr "Auto Terms Schedule"
+
+#: inc/schedule.php:85
+msgid "Schedule is disabled. Please enable a schedule frequency to run a test."
+msgstr ""
+"O agendamento está desativado. Por favor, habilite uma frequência de "
+"agendamento para executar um teste."
+
+#: inc/schedule.php:101
+#, php-format
+msgid ""
+"Scheduled the cron event %s to run now. The original event will not be "
+"affected."
+msgstr ""
+"Agendou o evento cron %s para ser executado agora. O evento original não "
+"será afetado."
+
+#: inc/schedule.php:125
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1153
+msgid "An error occured."
+msgstr "Ocorreu um erro."
+
+#: inc/schedule.php:128
+msgid "Limit per batches is required."
+msgstr "Limite por lotes é obrigatório."
+
+#: inc/schedule.php:130
+msgid "Batches wait time is required."
+msgstr "Tempo de espera por lotes é obrigatório."
+
+#: inc/schedule.php:163
+msgid "Schedule is not enabled for selected Auto Terms."
+msgstr "O agendamento não está habilitado para os Termos Automáticos selecionados."
+
+#: inc/schedule.php:212
+msgid ""
+"This feature allows you to run the Auto Terms feature on a schedule. This "
+"is helpful if you regularly import content into WordPress. PublishPress "
+"Taxonomies can run on a schedule and add terms to your imported content."
+msgstr ""
+"Este recurso permite que você execute o recurso de Termos Automáticos em um "
+"cronograma. Isso é útil se você importar conteúdo regularmente no "
+"WordPress. O PublishPress Taxonomies pode ser executado em um cronograma e "
+"adicionar termos ao seu conteúdo importado."
+
+#: inc/schedule.php:222
+msgid "Settings"
+msgstr "Configurações"
+
+#: inc/schedule.php:234
+msgid "Select an option..."
+msgstr "Selecione uma opção..."
+
+#: inc/schedule.php:258
+#: modules/taxopress-ai/taxopress-ai.php:1480
+msgid "Auto Terms setting"
+msgstr "Configuração dos Termos Automáticos"
+
+#: inc/schedule.php:262
+msgid "Select Auto Terms settings to use when running the \"Schedule\" feature."
+msgstr ""
+"Selecione as configurações dos Termos Automáticos para usar ao executar o "
+"recurso \"Agendar\"."
+
+#: inc/schedule.php:268
+msgid "Do not run on a schedule"
+msgstr "Não executar em um cronograma"
+
+#: inc/schedule.php:269
+msgid "Weekly"
+msgstr "Semanal"
+
+#: inc/schedule.php:273
+msgid "Schedule Frequency"
+msgstr "Frequência do Agendamento"
+
+#: inc/schedule.php:299
+msgid "Disable 'Do not run on a schedule' to select schedule frequency."
+msgstr ""
+"Desative 'Não executar em um cronograma' para selecionar a frequência do "
+"agendamento."
+
+#: inc/schedule.php:347
+msgid "Exclude previously analyzed content"
+msgstr "Excluir conteúdo analisado anteriormente"
+
+#: inc/schedule.php:348
+msgid ""
+"This enables you to skip posts that have already been analyzed by the "
+"Schedule feature."
+msgstr ""
+"Isso permite que você ignore postagens que já foram analisadas pelo recurso "
+"de Agendamento."
+
+#: inc/schedule.php:356
+msgid "Limit per batches"
+msgstr "Limite por lotes"
+
+#: inc/schedule.php:360
+msgid ""
+"This enables your scheduled Auto Terms to run in batches. If you have a lot "
+"of content, set this to a lower number to avoid timeouts."
+msgstr ""
+"Isso permite que seus Termos Automáticos agendados sejam executados em "
+"lotes. Se você tiver muito conteúdo, defina isso para um número menor para "
+"evitar timeouts."
+
+#: inc/schedule.php:370
+msgid "Batches wait time"
+msgstr "Tempo de espera por lotes"
+
+#: inc/schedule.php:371
+msgid ""
+"This is the wait time (in seconds) between processing batches of Auto "
+"Terms. If you have a lot of existing content, set this to a higher number "
+"to avoid timeouts."
+msgstr ""
+"Este é o tempo de espera (em segundos) entre o processamento de lotes de "
+"Termos Automáticos. Se você tiver muito conteúdo existente, defina isso "
+"para um número maior para evitar timeouts."
+
+#: inc/schedule.php:380
+#: inc/schedule.php:415
+msgid "24 hours ago"
+msgstr "Há 24 horas"
+
+#: inc/schedule.php:384
+#: inc/schedule.php:419
+msgid "7 days ago"
+msgstr "há 7 dias"
+
+#: inc/schedule.php:388
+#: inc/schedule.php:423
+msgid "2 weeks ago"
+msgstr "há 2 semanas"
+
+#: inc/schedule.php:392
+#: inc/schedule.php:427
+msgid "1 month ago"
+msgstr "há 1 mês"
+
+#: inc/schedule.php:397
+#: inc/schedule.php:431
+msgid "6 months ago"
+msgstr "há 6 meses"
+
+#: inc/schedule.php:401
+#: inc/schedule.php:435
+msgid "1 year ago"
+msgstr "há 1 ano"
+
+#: inc/schedule.php:452
+msgid "Limit Auto Terms, based on published date"
+msgstr "Limitar Auto Terms, com base na data de publicação"
+
+#: inc/schedule.php:456
+msgid ""
+"This setting can limit your scheduled Auto Terms query to only recent "
+"content. We recommend using this feature to avoid timeouts on large sites."
+msgstr ""
+"Esta configuração pode limitar sua consulta programada de Auto Terms apenas "
+"a conteúdo recente. Recomendamos usar este recurso para evitar timeouts em "
+"sites grandes."
+
+#: inc/schedule.php:466
+msgid "Save Settings"
+msgstr "Salvar Configurações"
+
+#: inc/schedule.php:467
+msgid "Test Run"
+msgstr "Executar Teste"
+
+#: inc/schedule.php:476
+msgid "Recent Schedule Runs"
+msgstr "Execuções Recentes do Cronograma"
+
+#: inc/schedule.php:482
+#, php-format
+msgid "You can see full log details on the %1s screen"
+msgstr "Você pode ver os detalhes completos do log na tela %1s"
+
+#: inc/schedule.php:482
+msgid "Auto Terms Logs"
+msgstr "Logs de Auto Terms"
+
+#: inc/tag-clouds-functions.php:236
+msgid "Terms Display successfully deleted."
+msgstr "Exibição de Termos excluída com sucesso."
+
+#: inc/tag-clouds-functions.php:343
+#: inc/tag-clouds-table.php:16
+#: inc/tag-clouds-table.php:17
+#: inc/tag-clouds.php:75
+#: inc/tag-clouds.php:76
+#: inc/tag-clouds.php:131
+msgid "Terms Display"
+msgstr "Exibição de Termos"
+
+#: inc/tag-clouds-table.php:378
+#: inc/tag-clouds.php:690
+#: includes-core/TaxopressCoreAdmin.php:772
+msgid "Cloud"
+msgstr "Nuvem"
+
+#: inc/tag-clouds-table.php:381
+#: inc/tag-clouds.php:693
+msgid "WordPress Default"
+msgstr "Padrão do WordPress"
+
+#: inc/tag-clouds-table.php:382
+#: inc/tag-clouds.php:694
+msgid "Table List"
+msgstr "Lista de Tabela"
+
+#: inc/tag-clouds-table.php:383
+#: inc/tag-clouds.php:695
+msgid "Border Cloud"
+msgstr "Nuvem de Bordas"
+
+#: inc/tag-clouds-table.php:384
+#: inc/tag-clouds.php:696
+msgid "Parent / Child"
+msgstr "Pai / Filho"
+
+#: inc/tag-clouds.php:137
+msgid "Add New Terms Display"
+msgstr "Adicionar Exibição de Novos Termos"
+
+#: inc/tag-clouds.php:140
+msgid ""
+"This feature allows you to create a customizable display of all the terms "
+"in one taxonomy."
+msgstr ""
+"Este recurso permite que você crie uma exibição personalizável de todos os "
+"termos em uma taxonomy."
+
+#: inc/tag-clouds.php:163
+msgid "Search Terms Display"
+msgstr "Buscar Exibição de Termos"
+
+#: inc/tag-clouds.php:244
+msgid "Manage Terms Display"
+msgstr "Gerenciar Exibição de Termos"
+
+#: inc/tag-clouds.php:260
+msgid "Preview Terms Display"
+msgstr "Visualizar Exibição de Termos"
+
+#: inc/tag-clouds.php:265
+#: inc/terms-table.php:1434
+msgid "Move up"
+msgstr "Mover para cima"
+
+#: inc/tag-clouds.php:268
+#: inc/terms-table.php:1443
+msgid "Move down"
+msgstr "Mover para baixo"
+
+#: inc/tag-clouds.php:305
+msgid "Edit Terms Display"
+msgstr "Editar Exibição de Termos"
+
+#: inc/tag-clouds.php:312
+msgid "Add new Terms Display"
+msgstr "Adicionar nova Exibição de Termos"
+
+#: inc/tag-clouds.php:323
+msgid "To create more Terms Display, please upgrade to PublishPress Taxonomies Pro."
+msgstr ""
+"Para criar mais Exibições de Termos, por favor, faça upgrade para "
+"PublishPress Taxonomies Pro."
+
+#: inc/tag-clouds.php:326
+msgid ""
+"With PublishPress Taxonomies Pro, you can create unlimited Terms Display. "
+"You can create Terms Display for any taxonomy and then display those Terms "
+"Display anywhere on your site."
+msgstr ""
+"Com PublishPress Taxonomies Pro, você pode criar Exibições de Termos "
+"ilimitadas. Você pode criar Exibições de Termos para qualquer taxonomy e, "
+"em seguida, exibir essas Exibições de Termos em qualquer lugar do seu site."
+
+#: inc/tag-clouds.php:410
+msgid "Hide title in output?"
+msgstr "Ocultar título na saída?"
+
+#: inc/tag-clouds.php:423
+msgid "Paragraph"
+msgstr "Parágrafo"
+
+#: inc/tag-clouds.php:424, fuzzy
+msgid "Div"
+msgstr "Div"
+
+#: inc/tag-clouds.php:442
+msgid "All post types"
+msgstr "Todos os tipos de post"
+
+#: inc/tag-clouds.php:493
+msgid "All Parent Terms"
+msgstr "Todos os Termos Pais"
+
+#: inc/tag-clouds.php:543
+msgid "Parent Term"
+msgstr "Termo Pai"
+
+#: inc/tag-clouds.php:549
+msgid "Display only Parent Terms"
+msgstr "Exibir apenas Termos Pais"
+
+#: inc/tag-clouds.php:550
+msgid "Display only Sub-Terms"
+msgstr "Exibir apenas Sub-Termos"
+
+#: inc/tag-clouds.php:551
+msgid "Display Parents and Sub-Terms"
+msgstr "Exibir Pais e Sub-Termos"
+
+#: inc/tag-clouds.php:561
+msgid "Display Mode"
+msgstr "Modo de Exibição"
+
+#: inc/tag-clouds.php:578
+msgid "Term selection mode"
+msgstr "Modo de seleção de termos"
+
+#: inc/tag-clouds.php:586
+msgid "Automatic"
+msgstr "Automático"
+
+#: inc/tag-clouds.php:589
+msgid "Display terms based on settings in the \"General\" tab."
+msgstr "Exibir termos com base nas configurações na aba \"Geral\"."
+
+#: inc/tag-clouds.php:595
+msgid "Custom"
+msgstr "Personalizado"
+
+#: inc/tag-clouds.php:598
+msgid ""
+"Display only the specific terms entered in the \"Custom terms to display\" "
+"field below."
+msgstr ""
+"Exibir apenas os termos específicos inseridos no campo \"Termos "
+"personalizados para exibir\" abaixo."
+
+#: inc/tag-clouds.php:604
+msgid "Combined"
+msgstr "Combinado"
+
+#: inc/tag-clouds.php:607
+msgid "Display automatic terms plus any additional custom terms specified below."
+msgstr ""
+"Exibir termos automáticos mais quaisquer termos personalizados adicionais "
+"especificados abaixo."
+
+#: inc/tag-clouds.php:622
+msgid "Custom terms to display"
+msgstr "Termos personalizados para exibir"
+
+#: inc/tag-clouds.php:623
+msgid "Enter terms (comma-separated) to display. Used in Custom and Combined modes."
+msgstr ""
+"Insira os termos (separados por vírgula) a serem exibidos. Usado nos modos "
+"Personalizado e Combinado."
+
+#: inc/tag-clouds.php:632
+msgid "Minimum term usage"
+msgstr "Uso mínimo de termos"
+
+#: inc/tag-clouds.php:633
+msgid ""
+"Only display terms used by at least this many content items. Set to 0 for "
+"no minimum."
+msgstr ""
+"Exiba apenas termos usados por pelo menos este número de itens de conteúdo. "
+"Defina como 0 para nenhum mínimo."
+
+#: inc/tag-clouds.php:756
+msgid "Exclude terms from terms display"
+msgstr "Excluir termos da exibição de termos"
+
+#: inc/tag-clouds.php:757
+msgid "Enter terms (comma-separated) to exclude from the terms display."
+msgstr ""
+"Digite os termos (separados por vírgula) a serem excluídos da exibição de "
+"termos."
+
+#: inc/tag-clouds.php:785
+msgid "Exclude hidden terms from Terms Display?"
+msgstr "Excluir termos ocultos da Exibição de Termos?"
+
+#: inc/tag-clouds.php:821
+msgid "Hide display output if no terms?"
+msgstr "Ocultar a saída de exibição se não houver termos?"
+
+#: inc/tag-clouds.php:911
+msgid "This is the color of the least popular term"
+msgstr "Esta é a cor do termo menos popular"
+
+#: inc/tag-clouds.php:922
+msgid "This is the color of the most popular term"
+msgstr "Esta é a cor do termo mais popular"
+
+#: inc/tag-clouds.php:942
+msgid "Term display div class"
+msgstr "Classe div da exibição de termos"
+
+#: inc/tag-clouds.php:967
+#, php-format
+msgid ""
+"This option allows you to change the format of your terms. You can use any "
+"of the tokens shown below. Find more details %1sin the documentation%2s."
+msgstr ""
+"Esta opção permite que você altere o formato dos seus termos. Você pode "
+"usar qualquer um dos tokens mostrados abaixo. Encontre mais detalhes %1sna "
+"documentação%2s."
+
+#: inc/tag-clouds.php:977
+msgid "Terms Display format"
+msgstr "Formato de Exibição de Termos"
+
+#: inc/tag-clouds.php:981
+msgid "Here are the tokens you can use for Term link format"
+msgstr "Aqui estão os tokens que você pode usar para o formato do link do Termo"
+
+#: inc/tag-clouds.php:983
+msgid "The URL of the term"
+msgstr "A URL do termo"
+
+#: inc/tag-clouds.php:984
+msgid "The ID of the term"
+msgstr "O ID do termo"
+
+#: inc/tag-clouds.php:985
+msgid "The weighted size of the term in the display"
+msgstr "O tamanho ponderado do termo na exibição"
+
+#: inc/tag-clouds.php:986
+msgid "The number of times the term is used"
+msgstr "O número de vezes que o termo é usado"
+
+#: inc/tag-clouds.php:988
+msgid "The font size for the term"
+msgstr "O tamanho da fonte para o termo"
+
+#: inc/tag-clouds.php:989
+msgid "The font color for the term"
+msgstr "A cor da fonte para o termo"
+
+#: inc/tag-clouds.php:990
+msgid "The name of the term"
+msgstr "O nome do termo"
+
+#: inc/tag-clouds.php:991
+msgid "The name of the term with any HTML stripped out"
+msgstr "O nome do termo com qualquer HTML removido"
+
+#: inc/tag-clouds.php:992
+msgid "The description of the term"
+msgstr "A descrição do termo"
+
+#: inc/tag-clouds.php:1018
+msgid ""
+"You're using PublishPress Taxonomies Free.\n"
+"                                        The Pro version has more features "
+"and support."
+msgstr ""
+"Você está usando o PublishPress Taxonomies Free.\n"
+"                                        A versão Pro tem mais recursos e "
+"suporte."
+
+#: inc/tag-clouds.php:1027
+msgid "Font size minimum must not be greater than Font size maximum value."
+msgstr ""
+"O tamanho mínimo da fonte não pode ser maior que o valor máximo do tamanho "
+"da fonte."
+
+#: inc/tag-clouds.php:1059
+msgid "Save Terms Display"
+msgstr "Salvar Exibição de Termos"
+
+#: inc/tag-clouds.php:1063
+msgid "Add Terms Display"
+msgstr "Adicionar Exibição de Termos"
+
+#: inc/tag-clouds.php:1130
+msgid "Invalid nonce"
+msgstr "Nonce inválido"
+
+#: inc/tag-clouds.php:1138
+msgid "Missing display ID."
+msgstr "ID de exibição ausente."
+
+#: inc/tag-clouds.php:1146
+msgid "Invalid terms display configuration."
+msgstr "Configuração de exibição de termos inválida."
+
+#: inc/tag-clouds.php:1198
+msgid "There are no terms in this taxonomy."
+msgstr "Não há termos nesta taxonomy."
+
+#: inc/taxonomies-functions.php:126
+#: inc/taxonomies-functions.php:2063
+msgid "Please provide a taxonomy to delete"
+msgstr "Por favor, forneça uma taxonomy para deletar"
+
+#: inc/taxonomies-functions.php:279
+msgid "Please provide a taxonomy name"
+msgstr "Por favor, forneça um nome para a taxonomy"
+
+#: inc/taxonomies-functions.php:644
+msgid "Native taxonomy settings could not be verified after saving."
+msgstr "Não foi possível verificar as configurações nativas de taxonomy após salvar."
+
+#: inc/taxonomies-functions.php:676
+msgid "A native preset could not be verified after saving."
+msgstr "Não foi possível verificar uma predefinição nativa após salvar."
+
+#: inc/taxonomies-functions.php:703
+msgid "The taxonomy term scope changed before conversion."
+msgstr "O escopo do termo de taxonomy foi alterado antes da conversão."
+
+#: inc/taxonomies-functions.php:717
+msgid "The taxonomy conversion could not be saved."
+msgstr "Não foi possível salvar a conversão de taxonomy."
+
+#: inc/taxonomies-functions.php:1209
+msgid "Object"
+msgstr "Objeto"
+
+#: inc/taxonomies-functions.php:1243
+#: inc/taxonomies-functions.php:1654
+#, php-format
+msgid "%s has been successfully added"
+msgstr "%s foi adicionado com sucesso"
+
+#: inc/taxonomies-functions.php:1258
+#: inc/taxonomies-functions.php:1656
+#, php-format
+msgid "%s has failed to be added"
+msgstr "%s falhou ao ser adicionado"
+
+#: inc/taxonomies-functions.php:1273
+#: inc/taxonomies-functions.php:1660
+#, php-format
+msgid "%s has been successfully updated"
+msgstr "%s foi atualizado com sucesso"
+
+#: inc/taxonomies-functions.php:1287
+#: inc/taxonomies-functions.php:1662
+#, php-format
+msgid "%s has failed to be updated"
+msgstr "%s falhou ao ser atualizado"
+
+#: inc/taxonomies-functions.php:1302
+#: inc/taxonomies-functions.php:1666
+#, php-format
+msgid "%s has been successfully deleted"
+msgstr "%s foi deletado com sucesso"
+
+#: inc/taxonomies-functions.php:1316
+#: inc/taxonomies-functions.php:1668
+#, php-format
+msgid "%s has failed to be deleted"
+msgstr "%s falhou ao ser deletado"
+
+#: inc/taxonomies-functions.php:1328
+msgid "Nonce failed verification"
+msgstr "Verificação de nonce falhou"
+
+#: inc/taxonomies-functions.php:1342
+#, php-format
+msgid "Please choose a different taxonomy name. %s is already registered."
+msgstr "Por favor, escolha um nome de taxonomy diferente. %s já está registrado."
+
+#: inc/taxonomies-functions.php:1355
+msgid "Please provide a post type to attach to."
+msgstr "Por favor, forneça um post type para anexar."
+
+#: inc/taxonomies-functions.php:1378
+#, php-format
+msgid ""
+"Please choose a different post type name. %s matches an existing page slug, "
+"which can cause conflicts."
+msgstr ""
+"Por favor, escolha um nome de post type diferente. %s corresponde a um slug "
+"de página existente, o que pode causar conflitos."
+
+#: inc/taxonomies-functions.php:1394
+msgid "Please do not use quotes in post type/taxonomy names or rewrite slugs"
+msgstr "Por favor, não use aspas nos nomes de post type/taxonomy ou reescreva slugs"
+
+#: inc/taxonomies-functions.php:1672
+#, php-format
+msgid "%s has been successfully imported"
+msgstr "%s foi importado com sucesso"
+
+#: inc/taxonomies-functions.php:1674
+#, php-format
+msgid "%s has failed to be imported"
+msgstr "%s falhou ao ser importado"
+
+#: inc/taxonomies-functions.php:1760
+#: inc/taxonomies-functions.php:1778
+#: inc/taxonomies-functions.php:1801
+#: inc/taxonomies-functions.php:1820
+#: inc/taxonomies.php:1280
+#, php-format
+msgid "Add new %s"
+msgstr "Adicionar novo %s"
+
+#: inc/taxonomies-functions.php:1761
+#: inc/taxonomies-functions.php:1776
+#: inc/taxonomies-functions.php:1802
+#: inc/taxonomies-functions.php:1818
+#: inc/taxonomies.php:1214
+#, php-format
+msgid "Edit %s"
+msgstr "Editar %s"
+
+#: inc/taxonomies-functions.php:1762
+#: inc/taxonomies-functions.php:1803
+#, php-format
+msgid "New %s"
+msgstr "Novo %s"
+
+#: inc/taxonomies-functions.php:1763
+#: inc/taxonomies-functions.php:1764
+#: inc/taxonomies-functions.php:1804
+#: inc/taxonomies-functions.php:1807
+#: inc/taxonomies.php:1235
+#, php-format
+msgid "View %s"
+msgstr "Ver %s"
+
+#: inc/taxonomies-functions.php:1765
+#: inc/taxonomies-functions.php:1773
+#: inc/taxonomies-functions.php:1808
+#: inc/taxonomies-functions.php:1826
+#: inc/taxonomies-functions.php:2523
+#: inc/taxonomies.php:1193
+#: inc/terms-table.php:943
+#, php-format
+msgid "All %s"
+msgstr "Todos os %s"
+
+#: inc/taxonomies-functions.php:1766
+#: inc/taxonomies-functions.php:1771
+#: inc/taxonomies-functions.php:1809
+#: inc/taxonomies-functions.php:1824
+#: inc/taxonomies.php:1364
+#, php-format
+msgid "Search %s"
+msgstr "Pesquisar %s"
+
+#: inc/taxonomies-functions.php:1767
+#: inc/taxonomies-functions.php:1810
+#, php-format
+msgid "No %s found."
+msgstr "Nenhum %s encontrado."
+
+#: inc/taxonomies-functions.php:1768
+#: inc/taxonomies-functions.php:1811
+#, php-format
+msgid "No %s found in trash."
+msgstr "Nenhum %s encontrado na lixeira."
+
+#: inc/taxonomies-functions.php:1772
+#: inc/taxonomies-functions.php:1825
+#: inc/taxonomies.php:1385
+#, php-format
+msgid "Popular %s"
+msgstr "%s populares"
+
+#: inc/taxonomies-functions.php:1774
+#: inc/taxonomies-functions.php:1816
+#: inc/taxonomies.php:1322
+#, php-format
+msgid "Parent %s"
+msgstr "%s pai"
+
+#: inc/taxonomies-functions.php:1775
+#: inc/taxonomies-functions.php:1817
+#: inc/taxonomies.php:1343
+#, php-format
+msgid "Parent %s:"
+msgstr "%s pai:"
+
+#: inc/taxonomies-functions.php:1777
+#: inc/taxonomies-functions.php:1819
+#, php-format
+msgid "Update %s"
+msgstr "Atualizar %s"
+
+#: inc/taxonomies-functions.php:1779
+#: inc/taxonomies-functions.php:1821
+#: inc/taxonomies.php:1301
+#, php-format
+msgid "New %s name"
+msgstr "Novo nome de %s"
+
+#: inc/taxonomies-functions.php:1780
+#: inc/taxonomies-functions.php:1827
+#: inc/taxonomies.php:1411
+#. translators: Used for autofill
+#, php-format
+msgid "Separate %s with commas"
+msgstr "Separe %s com vírgulas"
+
+#: inc/taxonomies-functions.php:1781
+#: inc/taxonomies-functions.php:1828
+#: inc/taxonomies.php:1436
+#, php-format
+msgid "Add or remove %s"
+msgstr "Adicionar ou remover %s"
+
+#: inc/taxonomies-functions.php:1782
+#: inc/taxonomies-functions.php:1829
+#: inc/taxonomies.php:1462
+#. translators: Used for autofill
+#, php-format
+msgid "Choose from the most used %s"
+msgstr "Escolha entre os mais usados %s"
+
+#: inc/taxonomies-functions.php:1908
+msgid "Kindly select an action in bulk action dropdown!"
+msgstr "Por favor, selecione uma ação no menu suspenso de ações em massa!"
+
+#: inc/taxonomies-functions.php:1920
+msgid "Kindly select atleast one taxonomy to proceed"
+msgstr "Por favor, selecione pelo menos uma taxonomy para prosseguir"
+
+#: inc/taxonomies-functions.php:1931
+msgid "Taxonomy has been successfully deactivated"
+msgstr "A taxonomy foi desativada com sucesso"
+
+#: inc/taxonomies-functions.php:1940
+msgid "Taxonomy has been successfully activated"
+msgstr "A taxonomy foi ativada com sucesso"
+
+#: inc/taxonomies-functions.php:1949
+msgid "Taxonomy has been successfully deleted"
+msgstr "A taxonomy foi excluída com sucesso"
+
+#: inc/taxonomies.php:79
+msgid ""
+"Are you sure you want to delete this? Deleting will NOT remove created "
+"content."
+msgstr ""
+"Você tem certeza de que deseja excluir isso? A exclusão NÃO removerá o "
+"conteúdo criado."
+
+#: inc/taxonomies.php:83
+msgid "Please select at least one post type."
+msgstr "Por favor, selecione pelo menos um post type."
+
+#: inc/taxonomies.php:85
+msgid "Taxonomy slug cannot be numbers only."
+msgstr "O slug da taxonomy não pode ser apenas números."
+
+#: inc/taxonomies.php:116
+#: inc/taxonomies.php:117
+#: inc/taxonomies.php:179
+msgid "Taxonomies"
+msgstr "Taxonomies"
+
+#: inc/taxonomies.php:181
+msgid "Add New"
+msgstr "Adicionar Novo"
+
+#: inc/taxonomies.php:183
+msgid "Add from Templates"
+msgstr "Adicionar a partir de modelos"
+
+#: inc/taxonomies.php:185
+msgid ""
+"This feature allows you to create new taxonomies and edit all the settings "
+"for each taxonomy."
+msgstr ""
+"Este recurso permite que você crie novas taxonomies e edite todas as "
+"configurações para cada taxonomy."
+
+#: inc/taxonomies.php:208
+msgid "Search Taxonomies"
+msgstr "Pesquisar Taxonomies"
+
+#: inc/taxonomies.php:226
+#: inc/terms-table.php:970
+msgid "All Taxonomies"
+msgstr "Todas as Taxonomies"
+
+#: inc/taxonomies.php:227
+#: inc/terms-table.php:971
+msgid "Public Taxonomies"
+msgstr "Taxonomies Públicas"
+
+#: inc/taxonomies.php:228
+#: inc/terms-table.php:972
+msgid "Private Taxonomies"
+msgstr "Taxonomies Privadas"
+
+#: inc/taxonomies.php:308
+msgid "Invalid nonce. Request is not authorized."
+msgstr "Nonce inválido. A solicitação não está autorizada."
+
+#: inc/taxonomies.php:318
+msgid "You do not have permission to view terms in this taxonomy."
+msgstr "Você não tem permissão para visualizar termos nesta taxonomy."
+
+#: inc/taxonomies.php:333
+msgid "Unable to retrieve terms for this taxonomy."
+msgstr "Não foi possível recuperar termos para esta taxonomy."
+
+#: inc/taxonomies.php:441
+msgid "Manage Taxonomy"
+msgstr "Gerenciar Taxonomia"
+
+#: inc/taxonomies.php:463
+msgid "Edit Taxonomy"
+msgstr "Editar Taxonomia"
+
+#: inc/taxonomies.php:465
+msgid "Add new Taxonomy"
+msgstr "Adicionar nova Taxonomia"
+
+#: inc/taxonomies.php:488, fuzzy
+msgid "Permalinks"
+msgstr "Permalinks"
+
+#: inc/taxonomies.php:493
+msgid "Admin Area"
+msgstr "Área de Admin"
+
+#: inc/taxonomies.php:497
+msgid "Other Labels"
+msgstr "Outros Rótulos"
+
+#: inc/taxonomies.php:501, fuzzy
+msgid "REST API"
+msgstr "REST API"
+
+#: inc/taxonomies.php:509
+msgid "Order"
+msgstr "Ordem"
+
+#: inc/taxonomies.php:514
+#: inc/terms-table.php:772
+#: inc/terms-table.php:1667, fuzzy
+msgid "Slug"
+msgstr "Slug"
+
+#: inc/taxonomies.php:523
+msgid "Deactivate or Delete"
+msgstr "Desativar ou Excluir"
+
+#: inc/taxonomies.php:541
+#: inc/taxonomies.php:812
+msgid "Taxonomy Slug"
+msgstr "Slug da Taxonomia"
+
+#: inc/taxonomies.php:544
+#: inc/taxonomies.php:815
+msgid "Slug has changed"
+msgstr "Slug foi alterado"
+
+#: inc/taxonomies.php:549
+#: inc/taxonomies.php:820
+msgid "Slug already exists"
+msgstr "Slug já existe"
+
+#: inc/taxonomies.php:553
+#: inc/taxonomies.php:825
+msgid "Special character not allowed in slug."
+msgstr "Caracter especial não permitido no slug."
+
+#: inc/taxonomies.php:564
+msgid ""
+"The “slug” is the URL-friendly version of the name. It is usually all "
+"lowercase and contains only letters, numbers, and underscores."
+msgstr ""
+"O “slug” é a versão amigável da URL do nome. Geralmente, é tudo em letras "
+"minúsculas e contém apenas letras, números e sublinhados."
+
+#: inc/taxonomies.php:576
+#: inc/taxonomies.php:845
+msgid ""
+"DO NOT EDIT the taxonomy slug unless also planning to migrate terms. "
+"Changing the slug registers a new taxonomy entry."
+msgstr ""
+"NÃO EDITE o slug da taxonomia a menos que também planeje migrar termos. "
+"Alterar o slug registra uma nova entrada de taxonomia."
+
+#: inc/taxonomies.php:589
+#: inc/taxonomies.php:858
+msgid "Migrate terms to newly renamed taxonomy?"
+msgstr "Migrar termos para a taxonomia renomeada?"
+
+#: inc/taxonomies.php:608
+#: inc/taxonomies.php:1166
+msgid "(e.g. Jobs)"
+msgstr "(por exemplo, Vagas)"
+
+#: inc/taxonomies.php:609
+msgid "Plural Label"
+msgstr "Rótulo Plural"
+
+#: inc/taxonomies.php:620
+msgid "(e.g. Job)"
+msgstr "(por exemplo, Vaga)"
+
+#: inc/taxonomies.php:621
+msgid "Singular Label"
+msgstr "Rótulo Singular"
+
+#: inc/taxonomies.php:648
+msgid "Parent-Child Relationships"
+msgstr "Relações Pai-Filho"
+
+#: inc/taxonomies.php:649
+msgid "Can terms in this taxonomy be organized into hierarchical relationships?"
+msgstr "Os termos nesta taxonomy podem ser organizados em relações hierárquicas?"
+
+#: inc/taxonomies.php:668
+#: inc/terms-table.php:765
+#: inc/terms-table.php:773
+msgid "Description"
+msgstr "Descrição"
+
+#: inc/taxonomies.php:669
+msgid "Describe what your taxonomy is used for."
+msgstr "Descreva para que sua taxonomy é utilizada."
+
+#: inc/taxonomies.php:680
+msgid "Default Terms"
+msgstr "Termos Padrão"
+
+#: inc/taxonomies.php:681
+msgid ""
+"Set the default terms for this taxonomy. These will be automatically added "
+"to all new posts. Enter the term names or slugs. Separate multiple terms "
+"with by comma."
+msgstr ""
+"Defina os termos padrão para esta taxonomy. Estes serão adicionados "
+"automaticamente a todos os novos posts. Insira os nomes ou slugs dos "
+"termos. Separe múltiplos termos com vírgula."
+
+#: inc/taxonomies.php:789
+msgid "Archive page result"
+msgstr "Resultado da página de arquivo"
+
+#: inc/taxonomies.php:790
+msgid ""
+"Normally, WordPress will only show one post type on taxonomy archive pages. "
+"Enable this feature to show content from all selected posts types."
+msgstr ""
+"Normalmente, o WordPress mostrará apenas um post type nas páginas de "
+"arquivo de taxonomy. Ative este recurso para mostrar conteúdo de todos os "
+"post types selecionados."
+
+#: inc/taxonomies.php:899
+msgid "Rewrite"
+msgstr "Reescrever"
+
+#: inc/taxonomies.php:900
+msgid ""
+"WordPress can use a custom permalink for this taxonomy. It does not have to "
+"match the slug."
+msgstr ""
+"O WordPress pode usar um permalink personalizado para esta taxonomy. Não "
+"precisa coincidir com o slug."
+
+#: inc/taxonomies.php:912
+msgid "(default: taxonomy name)"
+msgstr "(padrão: nome da taxonomy)"
+
+#: inc/taxonomies.php:913
+msgid "Custom Rewrite Slug"
+msgstr "Slug de Reescrita Personalizado"
+
+#: inc/taxonomies.php:914
+msgid "Custom taxonomy rewrite slug."
+msgstr "Slug de reescrita personalizada para a taxonomy."
+
+#: inc/taxonomies.php:939
+msgid "Rewrite With Front"
+msgstr "Reescrever com Fronteira"
+
+#: inc/taxonomies.php:940
+msgid "Should the permastruct be prepended with the front base."
+msgstr "A estrutura do permalink deve ser precedida pela base de frente?"
+
+#: inc/taxonomies.php:966
+msgid "Rewrite Hierarchical"
+msgstr "Reescrever Hierárquico"
+
+#: inc/taxonomies.php:967
+msgid "Should the permastruct allow hierarchical urls."
+msgstr "A estrutura do permalink deve permitir URLs hierárquicos?"
+
+#: inc/taxonomies.php:1003
+msgid "Show user interface"
+msgstr "Mostrar interface do usuário"
+
+#: inc/taxonomies.php:1004
+msgid ""
+"Should there be a visible interface in the WordPress admin area to manage "
+"these terms?"
+msgstr ""
+"Deve haver uma interface visível na área administrativa do WordPress para "
+"gerenciar esses termos?"
+
+#: inc/taxonomies.php:1027
+msgid "Show in admin menus"
+msgstr "Mostrar nos menus de admin"
+
+#: inc/taxonomies.php:1028
+msgid "Should there be links to this taxonomy in the WordPress admin menus?"
+msgstr "Deve haver links para esta taxonomy nos menus do WordPress?"
+
+#: inc/taxonomies.php:1051
+msgid "Show in frontend menus"
+msgstr "Mostrar nos menus do frontend"
+
+#: inc/taxonomies.php:1052
+msgid ""
+"Should this taxonomy be available for the frontend “Menus” and “Navigation” "
+"options?"
+msgstr ""
+"Esta taxonomy deve estar disponível para as opções de “Menus” e “Navegação” "
+"do frontend?"
+
+#: inc/taxonomies.php:1076
+msgid "Show admin column"
+msgstr "Mostrar coluna de admin"
+
+#: inc/taxonomies.php:1077
+msgid ""
+"Should a column for this taxonomy appear on screens such as “Posts” and "
+"“Pages”?"
+msgstr ""
+"Uma coluna para esta taxonomy deve aparecer em telas como “Posts” e "
+"“Páginas”?"
+
+#: inc/taxonomies.php:1100
+msgid "Show in \"Quick Edit\" and \"Bulk Edit\""
+msgstr "Mostrar em \"Edição Rápida\" e \"Edição em Massa\""
+
+#: inc/taxonomies.php:1104
+msgid ""
+"Should this taxonomy be available in editing tools on screens such as "
+"“Posts” and “Pages”?"
+msgstr ""
+"Esta taxonomy deve estar disponível nas ferramentas de edição em telas como "
+"“Posts” e “Páginas”?"
+
+#: inc/taxonomies.php:1128
+msgid "Show in Filter"
+msgstr "Mostrar em Filtro"
+
+#: inc/taxonomies.php:1132
+msgid ""
+"Should this taxonomy be available in filters on screens such as “Posts” and "
+"“Pages”?"
+msgstr ""
+"Esta taxonomy deve estar disponível nos filtros em telas como “Posts” e "
+"“Páginas”?"
+
+#: inc/taxonomies.php:1140
+msgid "Term Authors"
+msgstr "Autores de termos"
+
+#: inc/taxonomies.php:1143
+msgid "Use global setting"
+msgstr "Usar configuração global"
+
+#: inc/taxonomies.php:1144
+msgid "Enabled"
+msgstr "Ativado"
+
+#: inc/taxonomies.php:1145
+#: includes-core/TaxopressCoreAdmin.php:962
+msgid "Disabled"
+msgstr "Desativado"
+
+#: inc/taxonomies.php:1147
+msgid ""
+"Choose whether terms in this taxonomy can have authors. The global setting "
+"is in Settings → Term Authors. New terms default to the logged-in user."
+msgstr ""
+"Escolha se os termos desta taxonomy podem ter autores. A configuração "
+"global está em Configurações → Autores de termos. Por padrão, os novos "
+"termos são atribuídos ao usuário conectado."
+
+#: inc/taxonomies.php:1167
+msgid "Menu Name"
+msgstr "Nome do Menu"
+
+#: inc/taxonomies.php:1168
+msgid "Custom admin menu name for your taxonomy."
+msgstr "Nome personalizado do menu de admin para sua taxonomy."
+
+#: inc/taxonomies.php:1184
+msgid "(e.g. All Jobs)"
+msgstr "(ex.: Todos os Trabalhos)"
+
+#: inc/taxonomies.php:1185
+msgid "All Items"
+msgstr "Todos os Itens"
+
+#: inc/taxonomies.php:1186
+msgid ""
+"Used as tab text when showing all terms for hierarchical taxonomy while "
+"editing post."
+msgstr ""
+"Usado como texto da aba ao mostrar todos os termos para taxonomy "
+"hierárquica ao editar post."
+
+#: inc/taxonomies.php:1205
+msgid "(e.g. Edit Job)"
+msgstr "(ex.: Editar Trabalho)"
+
+#: inc/taxonomies.php:1206
+msgid "Edit Item"
+msgstr "Editar Item"
+
+#: inc/taxonomies.php:1207
+msgid "Used at the top of the term editor screen for an existing taxonomy term."
+msgstr ""
+"Usado no topo da tela do editor de termos para um termo de taxonomy "
+"existente."
+
+#: inc/taxonomies.php:1226
+msgid "(e.g. View Job)"
+msgstr "(ex.: Ver Trabalho)"
+
+#: inc/taxonomies.php:1227
+msgid "View Item"
+msgstr "Ver Item"
+
+#: inc/taxonomies.php:1228
+msgid ""
+"Used in the admin bar when viewing editor screen for an existing taxonomy "
+"term."
+msgstr ""
+"Usado na barra de administração ao visualizar a tela do editor para um "
+"termo de taxonomy existente."
+
+#: inc/taxonomies.php:1247
+msgid "(e.g. Update Job Name)"
+msgstr "(por exemplo, Atualizar Nome do Trabalho)"
+
+#: inc/taxonomies.php:1248
+msgid "Update Item Name"
+msgstr "Atualizar Nome do Item"
+
+#: inc/taxonomies.php:1249
+#: inc/taxonomies.php:1294
+#: inc/taxonomies.php:1315
+#: inc/taxonomies.php:1336
+#: inc/taxonomies.php:1357
+#: inc/taxonomies.php:1378
+#: inc/taxonomies.php:1405
+#: inc/taxonomies.php:1429
+#: inc/taxonomies.php:1456
+msgid "Custom taxonomy label. Used in the admin menu for displaying taxonomies."
+msgstr ""
+"Rótulo de taxonomy personalizado. Usado no menu de administração para "
+"exibir taxonomies."
+
+#: inc/taxonomies.php:1256
+#, php-format
+msgid "Update %s name"
+msgstr "Atualizar nome de %s"
+
+#: inc/taxonomies.php:1271
+msgid "(e.g. Add New Job)"
+msgstr "(por exemplo, Adicionar Novo Trabalho)"
+
+#: inc/taxonomies.php:1272
+msgid "Add New Item"
+msgstr "Adicionar Novo Item"
+
+#: inc/taxonomies.php:1273
+msgid ""
+"Used at the top of the term editor screen and button text for a new "
+"taxonomy term."
+msgstr ""
+"Usado no topo da tela do editor de termos e texto do botão para um novo "
+"termo de taxonomy."
+
+#: inc/taxonomies.php:1292
+msgid "(e.g. New Job Name)"
+msgstr "(por exemplo, Novo Nome do Trabalho)"
+
+#: inc/taxonomies.php:1293
+msgid "New Item Name"
+msgstr "Novo Nome do Item"
+
+#: inc/taxonomies.php:1313
+msgid "(e.g. Parent Job)"
+msgstr "(por exemplo, Trabalho Pai)"
+
+#: inc/taxonomies.php:1314
+msgid "Parent Item"
+msgstr "Item Pai"
+
+#: inc/taxonomies.php:1334
+msgid "(e.g. Parent Job:)"
+msgstr "(por exemplo, Trabalho Pai:)"
+
+#: inc/taxonomies.php:1335
+msgid "Parent Item Colon"
+msgstr "Dois Pontos do Item Pai"
+
+#: inc/taxonomies.php:1355
+msgid "(e.g. Search Jobs)"
+msgstr "(por exemplo, Buscar Trabalhos)"
+
+#: inc/taxonomies.php:1356
+msgid "Search Items"
+msgstr "Buscar Itens"
+
+#: inc/taxonomies.php:1376
+msgid "(e.g. Popular Jobs)"
+msgstr "(por exemplo, Trabalhos Populares)"
+
+#: inc/taxonomies.php:1377
+msgid "Popular Items"
+msgstr "Itens Populares"
+
+#: inc/taxonomies.php:1397
+msgid "(e.g. Separate Jobs with commas)"
+msgstr "(por exemplo, Separe os Trabalhos com vírgulas)"
+
+#: inc/taxonomies.php:1401
+msgid "Separate Items with Commas"
+msgstr "Separe os Itens com Vírgulas"
+
+#: inc/taxonomies.php:1424
+msgid "(e.g. Add or remove Jobs)"
+msgstr "(por exemplo, Adicionar ou remover Jobs)"
+
+#: inc/taxonomies.php:1428
+msgid "Add or Remove Items"
+msgstr "Adicionar ou Remover Itens"
+
+#: inc/taxonomies.php:1451
+msgid "(e.g. Choose from the most used Jobs)"
+msgstr "(por exemplo, Escolher entre os Jobs mais utilizados)"
+
+#: inc/taxonomies.php:1455
+msgid "Choose From Most Used"
+msgstr "Escolher Entre os Mais Usados"
+
+#: inc/taxonomies.php:1475
+msgid "(e.g. No jobs)"
+msgstr "(por exemplo, Sem jobs)"
+
+#: inc/taxonomies.php:1476
+msgid "No terms"
+msgstr "Sem termos"
+
+#: inc/taxonomies.php:1477
+msgid ""
+"Used when indicating that there are no terms in the given taxonomy "
+"associated with an object."
+msgstr "Usado ao indicar que não há termos na taxonomia dada associados a um objeto."
+
+#: inc/taxonomies.php:1484
+#, php-format
+msgid "No %s"
+msgstr "Sem %s"
+
+#: inc/taxonomies.php:1496
+msgid "(e.g. Jobs list navigation)"
+msgstr "(por exemplo, navegação na lista de Jobs)"
+
+#: inc/taxonomies.php:1500
+msgid "Items List Navigation"
+msgstr "Navegação na Lista de Itens"
+
+#: inc/taxonomies.php:1501
+msgid "Screen reader text for the pagination heading on the term listing screen."
+msgstr ""
+"Texto para leitores de tela para o cabeçalho de paginação na tela de "
+"listagem de termos."
+
+#: inc/taxonomies.php:1508
+#, php-format
+msgid "%s list navigation"
+msgstr "%s navegação na lista"
+
+#: inc/taxonomies.php:1523
+msgid "(e.g. Jobs list)"
+msgstr "(por exemplo, lista de Jobs)"
+
+#: inc/taxonomies.php:1524
+msgid "Items List"
+msgstr "Lista de Itens"
+
+#: inc/taxonomies.php:1525
+msgid "Screen reader text for the items list heading on the term listing screen."
+msgstr ""
+"Texto para leitores de tela para o cabeçalho da lista de itens na tela de "
+"listagem de termos."
+
+#: inc/taxonomies.php:1532
+#, php-format
+msgid "%s list"
+msgstr "%s lista"
+
+#: inc/taxonomies.php:1544
+msgid "(e.g. No jobs found)"
+msgstr "(por exemplo, Nenhum job encontrado)"
+
+#: inc/taxonomies.php:1545
+msgid "Not Found"
+msgstr "Não Encontrado"
+
+#: inc/taxonomies.php:1546
+msgid ""
+"The text displayed via clicking ‘Choose from the most used items’ in the "
+"taxonomy meta box when no items are available."
+msgstr ""
+"O texto exibido ao clicar em ‘Escolher entre os itens mais utilizados’ na "
+"caixa meta da taxonomia quando não há itens disponíveis."
+
+#: inc/taxonomies.php:1553
+#, php-format
+msgid "No %s found"
+msgstr "Nenhum %s encontrado"
+
+#: inc/taxonomies.php:1565
+msgid "(e.g. &larr; Back to jobs"
+msgstr "(por exemplo, &larr; Voltar para empregos"
+
+#: inc/taxonomies.php:1569
+msgid "Back to Items"
+msgstr "Voltar para Itens"
+
+#: inc/taxonomies.php:1570
+msgid ""
+"The text displayed after a term has been updated for a link back to main "
+"index."
+msgstr ""
+"O texto exibido após um termo foi atualizado para um link de volta ao "
+"índice principal."
+
+#: inc/taxonomies.php:1577
+#, php-format
+msgid "Back to %s"
+msgstr "Voltar para %s"
+
+#: inc/taxonomies.php:1609
+msgid "Show in REST API"
+msgstr "Mostrar na API REST"
+
+#: inc/taxonomies.php:1610
+msgid "Add the taxonomy to the WordPress wp-json API."
+msgstr "Adicione a taxonomy à API wp-json do WordPress."
+
+#: inc/taxonomies.php:1630
+msgid "REST API base slug"
+msgstr "Base slug da API REST"
+
+#: inc/taxonomies.php:1631
+msgid "The base slug that this taxonomy will use in the REST API."
+msgstr "O slug base que esta taxonomy usará na API REST."
+
+#: inc/taxonomies.php:1639
+msgid "REST API controller class"
+msgstr "Classe do controlador da API REST"
+
+#: inc/taxonomies.php:1643
+msgid ""
+"The name of a custom Rest Controller class instead of "
+"WP_REST_Terms_Controller."
+msgstr ""
+"O nome de uma classe de Controlador Rest personalizada em vez de "
+"WP_REST_Terms_Controller."
+
+#: inc/taxonomies.php:1644
+msgid "Custom controller to use instead of WP_REST_Terms_Controller."
+msgstr "Controlador personalizado a ser usado em vez de WP_REST_Terms_Controller."
+
+#: inc/taxonomies.php:1680
+msgid "Public"
+msgstr "Público"
+
+#: inc/taxonomies.php:1681
+msgid "The taxonomy is for public use. It can be seen by frontend users."
+msgstr "A taxonomy é para uso público. Pode ser vista pelos usuários da interface."
+
+#: inc/taxonomies.php:1707
+msgid "Public Queryable"
+msgstr "Consultável publicamente"
+
+#: inc/taxonomies.php:1708
+msgid "The taxonomy is publicly queryable."
+msgstr "A taxonomy é consultável publicamente."
+
+#: inc/taxonomies.php:1734
+msgid "Query Var"
+msgstr "Variável de consulta"
+
+#: inc/taxonomies.php:1735
+msgid "Enable a custom query_var key for this taxonomy."
+msgstr "Ative uma chave customizada query_var para esta taxonomy."
+
+#: inc/taxonomies.php:1748
+msgid "Custom Query Var String"
+msgstr "String de Variável de Consulta Personalizada"
+
+#: inc/taxonomies.php:1749
+msgid "Sets a custom query_var slug for this taxonomy."
+msgstr "Define um slug query_var personalizado para esta taxonomy."
+
+#: inc/taxonomies.php:1760
+msgid "Metabox callback"
+msgstr "Callback da Metabox"
+
+#: inc/taxonomies.php:1761
+msgid ""
+"Sets a callback function name for the meta box display. Hierarchical "
+"default: post_categories_meta_box, non-hierarchical default: "
+"post_tags_meta_box. To remove the metabox completely, use \"false\"."
+msgstr ""
+"Define um nome de função de retorno para a exibição da caixa de meta. "
+"Padrão hierárquico: post_categories_meta_box, padrão não hierárquico: "
+"post_tags_meta_box. Para remover a metabox completamente, use \"false\"."
+
+#: inc/taxonomies.php:1772
+msgid "Categories"
+msgstr "Categorias"
+
+#: inc/taxonomies.php:1780
+#, php-format
+msgid ""
+"This feature controls the order of %s when you're editing posts, and in "
+"frontend displays."
+msgstr ""
+"Este recurso controla a ordem de %s quando você está editando posts e nas "
+"exibições do frontend."
+
+#: inc/taxonomies.php:1790
+msgid "Enable PublishPress Taxonomies ordering"
+msgstr "Ativar a ordenação de Taxonomias do PublishPress"
+
+#: inc/taxonomies.php:1795
+msgid ""
+"Enable PublishPress Taxonomies ordering for this taxonomy in the frontend "
+"and admin area."
+msgstr ""
+"Ativar a ordenação de Taxonomias do PublishPress para esta taxonomy na área "
+"do frontend e admin."
+
+#: inc/taxonomies.php:1845
+msgid "Re-activate Taxonomy"
+msgstr "Re-ativar Taxonomy"
+
+#: inc/taxonomies.php:1848
+msgid "Deactivate Taxonomy"
+msgstr "Desativar Taxonomy"
+
+#: inc/taxonomies.php:1862
+msgid "Delete Taxonomy"
+msgstr "Excluir Taxonomy"
+
+#: inc/taxonomies.php:1870
+msgid "Delete PublishPress Taxonomies Edit Data"
+msgstr "Excluir Dados de Edição de Taxonomias do PublishPress"
+
+#: inc/taxonomies.php:1873
+msgid ""
+"You can only delete taxonomies created with PublishPress Taxonomies. "
+"However, you can delete any changes or edit made from PublishPress "
+"Taxonomies which will remove PublishPress Taxonomies version edit restoring "
+"original taxonomies data or removing it if already deleted"
+msgstr ""
+"Você só pode excluir taxonomies criadas com o PublishPress Taxonomies. No "
+"entanto, você pode excluir quaisquer alterações ou edições feitas a partir "
+"do PublishPress Taxonomies, o que removerá a edição da versão do "
+"PublishPress Taxonomies restaurando os dados originais das taxonomies ou "
+"removendo-os se já tiverem sido excluídos"
+
+#: inc/taxonomies.php:1940
+msgid "Save Taxonomy"
+msgstr "Salvar Taxonomy"
+
+#: inc/taxonomies.php:1955
+msgid "Add Taxonomy"
+msgstr "Adicionar Taxonomy"
+
+#: inc/term-authors.php:145
+#: inc/term-authors.php:149
+msgid "Please select a valid author."
+msgstr "Selecione um autor válido."
+
+#: inc/term-authors.php:182
+msgid "Filter by term author"
+msgstr "Filtrar por autor do termo"
+
+#: inc/term-authors.php:188
+msgid "All authors"
+msgstr "Todos os autores"
+
+#: inc/term-authors.php:189
+msgid "No author"
+msgstr "Sem autor"
+
+#: inc/term-authors.php:312
+msgid "— No author —"
+msgstr "— Sem autor —"
+
+#: inc/term-authors.php:328
+#: inc/term-authors.php:339
+msgid "The user credited with creating this term."
+msgstr "O usuário creditado por criar este termo."
+
+#: inc/terms-functions.php:17
+msgid "Select a hierarchical taxonomy before setting a parent."
+msgstr "Selecione uma taxonomy hierárquica antes de definir um termo pai."
+
+#: inc/terms-functions.php:20
+msgid "You do not have permission to edit terms in this taxonomy."
+msgstr "Você não tem permissão para editar termos nesta taxonomy."
+
+#: inc/terms-functions.php:23
+msgid "Select a parent term, or choose No parent."
+msgstr "Selecione um termo pai ou escolha Sem pai."
+
+#: inc/terms-functions.php:30
+msgid "The parent term must belong to the selected taxonomy."
+msgstr "O termo pai deve pertencer à taxonomy selecionada."
+
+#: inc/terms-functions.php:36
+msgid "Select at least one term to update."
+msgstr "Selecione pelo menos um termo para atualizar."
+
+#: inc/terms-functions.php:42
+msgid "The selection contains an invalid term."
+msgstr "A seleção contém um termo inválido."
+
+#: inc/terms-functions.php:47
+msgid "All selected terms must belong to the selected taxonomy."
+msgstr "Todos os termos selecionados devem pertencer à taxonomy selecionada."
+
+#: inc/terms-functions.php:50
+msgid "You do not have permission to edit all selected terms."
+msgstr "Você não tem permissão para editar todos os termos selecionados."
+
+#: inc/terms-functions.php:412
+msgid "Term copied successfully."
+msgstr "Termo copiado com sucesso."
+
+#: inc/terms-functions.php:421
+#: inc/terms-table.php:1039
+msgid "Term deleted successfully."
+msgstr "Termo excluído com sucesso."
+
+#: inc/terms-functions.php:430
+msgid "Term removed from all posts successfully."
+msgstr "Termo removido de todos os posts com sucesso."
+
+#: inc/terms-table.php:766
+#: inc/terms-table.php:780
+#: modules/taxopress-ai/taxopress-ai.php:1560
+msgid "Count"
+msgstr "Contagem"
+
+#: inc/terms-table.php:770
+msgid "Select all terms"
+msgstr "Selecionar todos os termos"
+
+#: inc/terms-table.php:776
+msgid "Custom URL"
+msgstr "URL personalizado"
+
+#: inc/terms-table.php:777
+#: includes-core/TaxopressCoreAdmin.php:659
+msgid "Synonyms"
+msgstr "Sinônimos"
+
+#: inc/terms-table.php:778
+#: includes-core/TaxopressCoreAdmin.php:617
+msgid "Linked Terms"
+msgstr "Termos vinculados"
+
+#: inc/terms-table.php:779, fuzzy
+msgid "Status"
+msgstr "Status"
+
+#: inc/terms-table.php:832
+#. translators: %s: term ID.
+#, php-format
+msgid "Select term %s"
+msgstr "Selecionar termo %s"
+
+#: inc/terms-table.php:847
+#: inc/terms-table.php:1418
+#: includes-core/TaxopressCoreAdmin.php:324
+msgid "Copy"
+msgstr "Copiar"
+
+#: inc/terms-table.php:851
+msgid "Set parent"
+msgstr "Definir termo pai"
+
+#: inc/terms-table.php:881
+msgid "Parent term"
+msgstr "Termo pai"
+
+#: inc/terms-table.php:891
+msgid "Select parent term"
+msgstr "Selecionar termo pai"
+
+#: inc/terms-table.php:893
+msgid "No parent (top level)"
+msgstr "Sem pai (nível superior)"
+
+#: inc/terms-table.php:929
+msgid "Destination taxonomy"
+msgstr "Taxonomy de destino"
+
+#: inc/terms-table.php:931
+msgid "Select Destination Taxonomy"
+msgstr "Selecionar Taxonomia de Destino"
+
+#: inc/terms-table.php:937
+msgid "Destination post"
+msgstr "Post de destino"
+
+#: inc/terms-table.php:938
+msgid "Search posts"
+msgstr "Pesquisar posts"
+
+#: inc/terms-table.php:940
+msgid "post type"
+msgstr "post type"
+
+#: inc/terms-table.php:942
+#, php-format
+msgid "Select Destination %s"
+msgstr "Selecionar Destino %s"
+
+#: inc/terms-table.php:958
+msgid "Filter by taxonomy"
+msgstr "Filtrar por taxonomy"
+
+#: inc/terms-table.php:968
+msgid "Filter by taxonomy type"
+msgstr "Filtrar por tipo de taxonomy"
+
+#: inc/terms-table.php:1036
+msgid "Terms deleted successfully."
+msgstr "Termos excluídos com sucesso."
+
+#: inc/terms-table.php:1100
+msgid "Term(s) copied successfully."
+msgstr "Termo(s) copiados com sucesso."
+
+#: inc/terms-table.php:1120
+#. translators: %s: Number of terms updated.
+#, php-format
+msgid "%s term updated."
+msgid_plural "%s terms updated."
+msgstr[0] "%s termo atualizado."
+msgstr[1] "%s termos atualizados."
+
+#: inc/terms-table.php:1123
+#. translators: %s: Number of terms with the requested parent already.
+#, php-format
+msgid "%s term unchanged."
+msgid_plural "%s terms unchanged."
+msgstr[0] "%s termo não foi alterado."
+msgstr[1] "%s termos não foram alterados."
+
+#: inc/terms-table.php:1127
+#. translators: %s: Number of terms skipped to avoid a hierarchy loop.
+#, php-format
+msgid "%s term skipped."
+msgid_plural "%s terms skipped."
+msgstr[0] "%s termo foi ignorado."
+msgstr[1] "%s termos foram ignorados."
+
+#: inc/terms-table.php:1131
+#. translators: %s: Number of failed updates.
+#, php-format
+msgid "%s term could not be updated."
+msgid_plural "%s terms could not be updated."
+msgstr[0] "Não foi possível atualizar %s termo."
+msgstr[1] "Não foi possível atualizar %s termos."
+
+#: inc/terms-table.php:1137
+#. translators: 1: Parent term name, 2: Comma-separated updated term names.
+#, php-format
+msgid "Assigned to \"%1$s\": %2$s."
+msgstr "Atribuído a \"%1$s\": %2$s."
+
+#: inc/terms-table.php:1139
+#. translators: %s: Comma-separated updated term names.
+#, php-format
+msgid "Moved to the top level: %s."
+msgstr "Movido para o nível superior: %s."
+
+#: inc/terms-table.php:1143
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid "Unchanged: %s. These terms already have the requested parent."
+msgstr "Não alterado: %s. Esses termos já têm o pai solicitado."
+
+#: inc/terms-table.php:1145
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid "Skipped: %s. A term cannot be its own parent."
+msgstr "Ignorado: %s. Um termo não pode ser pai de si mesmo."
+
+#: inc/terms-table.php:1147
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid ""
+"Skipped: %s. The chosen parent is a descendant of these terms, which would "
+"create a circular hierarchy."
+msgstr ""
+"Ignorado: %s. O pai escolhido é descendente desses termos, o que criaria "
+"uma hierarquia circular."
+
+#: inc/terms-table.php:1149
+#. translators: %s: Comma-separated term names.
+#, php-format
+msgid ""
+"Could not update: %s. Permission was denied or WordPress could not save the "
+"requested parent."
+msgstr ""
+"Não foi possível atualizar: %s. A permissão foi negada ou o WordPress não "
+"conseguiu salvar o pai solicitado."
+
+#: inc/terms-table.php:1162
+msgid "View term details"
+msgstr "Ver detalhes do termo"
+
+#: inc/terms-table.php:1190
+msgid "Hidden"
+msgstr "Oculto"
+
+#: inc/terms-table.php:1193
+msgid "Live"
+msgstr "Ao Vivo"
+
+#: inc/terms-table.php:1215
+msgid "No terms found."
+msgstr "Nenhum termo encontrado."
+
+#: inc/terms-table.php:1354
+msgid "Suggest Description"
+msgstr "Sugerir descrição"
+
+#: inc/terms-table.php:1365
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Quick edit &#8220;%s&#8221; inline"
+msgstr "Edição rápida &#8220;%s&#8221; inline"
+
+#: inc/terms-table.php:1366
+msgid "Quick&nbsp;Edit"
+msgstr "Edição&nbsp;Rápida"
+
+#: inc/terms-table.php:1381
+msgid "Remove From All Posts"
+msgstr "Remover de Todos os Posts"
+
+#: inc/terms-table.php:1404
+msgid "View"
+msgstr "Visualizar"
+
+#: inc/terms-table.php:1433
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Move %s up"
+msgstr "Mover %s para cima"
+
+#: inc/terms-table.php:1442
+#. translators: %s: Taxonomy term name.
+#, php-format
+msgid "Move %s down"
+msgstr "Mover %s para baixo"
+
+#: inc/terms-table.php:1659
+msgid "Quick Edit"
+msgstr "Edição Rápida"
+
+#: inc/terms-table.php:1692
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: inc/terms-table.php:1693
+msgid "Update"
+msgstr "Atualizar"
+
+#: inc/terms.php:245
+#: inc/terms.php:286
+msgid "This screen allows you to search and edit all the terms on your site."
+msgstr "Esta tela permite que você pesquise e edite todos os termos em seu site."
+
+#: inc/terms.php:284
+msgid "This screen allows you to order terms via drag and drop."
+msgstr "Esta tela permite que você ordene os termos via arrastar e soltar."
+
+#: inc/terms.php:314
+msgid "Search Terms"
+msgstr "Termos de Pesquisa"
+
+#: inc/utilities.php:12
+#: inc/utilities.php:14
+#: inc/utilities.php:36
+msgid "Media Tags"
+msgstr "Tags de Mídia"
+
+#: inc/utilities.php:13
+msgid "Media Tag"
+msgstr "Tag de Mídia"
+
+#: inc/utilities.php:15
+msgid "All Media Tags"
+msgstr "Todas as Tags de Mídia"
+
+#: inc/utilities.php:16
+msgid "Edit Media Tag"
+msgstr "Editar Tag de Mídia"
+
+#: inc/utilities.php:17
+msgid "View Media Tag"
+msgstr "Ver Tag de Mídia"
+
+#: inc/utilities.php:18
+msgid "Update Media Tag name"
+msgstr "Atualizar o nome da Tag de Mídia"
+
+#: inc/utilities.php:19
+msgid "Add new Media Tag"
+msgstr "Adicionar nova Tag de Mídia"
+
+#: inc/utilities.php:20
+msgid "New Media Tag name"
+msgstr "Novo nome da Tag de Mídia"
+
+#: inc/utilities.php:21
+msgid "Parent Media Tag"
+msgstr "Tag de Mídia Pai"
+
+#: inc/utilities.php:22
+msgid "Parent Media Tag:"
+msgstr "Tag de Mídia Pai:"
+
+#: inc/utilities.php:23
+msgid "Search Media Tags"
+msgstr "Pesquisar Tags de Mídia"
+
+#: inc/utilities.php:24
+msgid "Popular Media Tags"
+msgstr "Tags de Mídia Populares"
+
+#: inc/utilities.php:25
+msgid "Separate Media Tags with commas"
+msgstr "Separe as Tags de Mídia com vírgulas"
+
+#: inc/utilities.php:26
+msgid "Add or remove Media Tags"
+msgstr "Adicionar ou remover Tags de Mídia"
+
+#: inc/utilities.php:27
+msgid "Choose from the most used Media Tags"
+msgstr "Escolha entre as Tags de Mídia mais usadas"
+
+#: inc/utilities.php:28
+msgid "No Media Tags found"
+msgstr "Nenhuma Tag de Mídia encontrada"
+
+#: inc/utilities.php:29
+msgid "No Media Tags"
+msgstr "Sem Tags de Mídia"
+
+#: inc/utilities.php:30
+msgid "Media Tags list navigation"
+msgstr "Navegação na lista de Tags de Mídia"
+
+#: inc/utilities.php:31
+msgid "Media Tags list"
+msgstr "Lista de Tags de Mídia"
+
+#: inc/utilities.php:32
+msgid "Back to Media Tags"
+msgstr "Voltar para Tags de Mídia"
+
+#: inc/utilities.php:64
+#: inc/utilities.php:65
+#: inc/utilities.php:67
+#: inc/utilities.php:72
+msgid "PublishPress Taxonomies Logs"
+msgstr "Logs de Taxonomias do PublishPress"
+
+#: inc/utilities.php:66
+msgid "Search PublishPress Taxonomies Logs"
+msgstr "Pesquisar Logs de Taxonomias do PublishPress"
+
+#: inc/utilities.php:68
+msgid "Edit PublishPress Taxonomies Logs"
+msgstr "Editar Logs de Taxonomias do PublishPress"
+
+#: inc/utilities.php:69
+msgid "Update PublishPress Taxonomies Logs"
+msgstr "Atualizar Logs de Taxonomias do PublishPress"
+
+#: inc/utilities.php:70
+msgid "Add New PublishPress Taxonomies Logs"
+msgstr "Adicionar Novos Logs de Taxonomias do PublishPress"
+
+#: inc/utilities.php:71
+msgid "New PublishPress Taxonomies Logs"
+msgstr "Novos Logs de Taxonomias do PublishPress"
+
+#: includes-core/TaxopressCoreAdmin.php:78
+msgid ""
+"You're using PublishPress Taxonomies Free. The Pro version has more "
+"features and support."
+msgstr ""
+"Você está usando o PublishPress Taxonomies Free. A versão Pro tem mais "
+"recursos e suporte."
+
+#: includes-core/TaxopressCoreAdmin.php:109
+msgid "Upgrade to PublishPress Taxonomies Pro"
+msgstr "Atualizar para o PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:114
+msgid "Enhance the power of PublishPress Taxonomies with the Pro version:"
+msgstr "Aprimore o poder do PublishPress Taxonomies com a versão Pro:"
+
+#: includes-core/TaxopressCoreAdmin.php:117
+msgid "Unlimited “Term Display”"
+msgstr "“Exibição de Termos” Ilimitada"
+
+#: includes-core/TaxopressCoreAdmin.php:118
+msgid "Unlimited “Terms for Current Posts”"
+msgstr "“Termos para Postagens Atuais” Ilimitados"
+
+#: includes-core/TaxopressCoreAdmin.php:119
+msgid "Unlimited “Related Posts”"
+msgstr "“Postagens Relacionadas” Ilimitadas"
+
+#: includes-core/TaxopressCoreAdmin.php:120
+msgid "Unlimited “Auto Links”"
+msgstr "“Links Automáticos” Ilimitados"
+
+#: includes-core/TaxopressCoreAdmin.php:121
+msgid "Unlimited “Auto Terms”"
+msgstr "“Termos Automáticos” Ilimitados"
+
+#: includes-core/TaxopressCoreAdmin.php:122
+msgid "Create new terms using OpenAI and other sources"
+msgstr "Crie novos termos usando OpenAI e outras fontes"
+
+#: includes-core/TaxopressCoreAdmin.php:123
+msgid "Use Linked Terms"
+msgstr "Usar Termos Vinculados"
+
+#: includes-core/TaxopressCoreAdmin.php:124
+msgid "Use Synonyms"
+msgstr "Usar Sinônimos"
+
+#: includes-core/TaxopressCoreAdmin.php:125
+msgid "Schedule Auto Terms to run automatically"
+msgstr "Agendar Termos Automáticos para serem executados automaticamente"
+
+#: includes-core/TaxopressCoreAdmin.php:126
+msgid "Control the display of term metaboxes"
+msgstr "Controle a exibição das metaboxes de termos"
+
+#: includes-core/TaxopressCoreAdmin.php:127
+msgid "Fast, professional support"
+msgstr "Suporte rápido e profissional"
+
+#: includes-core/TaxopressCoreAdmin.php:128
+msgid "No ads inside the plugin"
+msgstr "Sem anúncios dentro do plugin"
+
+#: includes-core/TaxopressCoreAdmin.php:138
+msgid "Need PublishPress Taxonomies Support?"
+msgstr "Precisa de suporte para PublishPress Taxonomies?"
+
+#: includes-core/TaxopressCoreAdmin.php:143
+msgid "If you need help or have a new feature request, let us know."
+msgstr ""
+"Se você precisar de ajuda ou tiver uma nova solicitação de recurso, nos "
+"avise."
+
+#: includes-core/TaxopressCoreAdmin.php:145
+msgid "Request Support"
+msgstr "Solicitar Suporte"
+
+#: includes-core/TaxopressCoreAdmin.php:152
+msgid "Detailed documentation is also available on the plugin website."
+msgstr "Documentação detalhada também está disponível no site do plugin."
+
+#: includes-core/TaxopressCoreAdmin.php:154
+msgid "View Knowledge Base"
+msgstr "Ver Base de Conhecimento"
+
+#: includes-core/TaxopressCoreAdmin.php:177
+msgid "OpenAI Integration"
+msgstr "Integração OpenAI"
+
+#: includes-core/TaxopressCoreAdmin.php:182
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate OpenAI to analyze your "
+"content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você integre o OpenAI para analisar "
+"seu conteúdo e sugerir termos."
+
+#: includes-core/TaxopressCoreAdmin.php:201
+msgid "IBM Watson Integration"
+msgstr "Integração IBM Watson"
+
+#: includes-core/TaxopressCoreAdmin.php:206
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate Watson to analyze your "
+"content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você integre o Watson para analisar "
+"seu conteúdo e sugerir termos."
+
+#: includes-core/TaxopressCoreAdmin.php:225
+msgid "Dandelion Integration"
+msgstr "Integração Dandelion"
+
+#: includes-core/TaxopressCoreAdmin.php:230
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate Dandelion to analyze "
+"your content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você integre o Dandelion para "
+"analisar seu conteúdo e sugerir termos."
+
+#: includes-core/TaxopressCoreAdmin.php:249
+msgid "LSEG / Refinitiv Integration"
+msgstr "Integração LSEG / Refinitiv"
+
+#: includes-core/TaxopressCoreAdmin.php:254
+msgid ""
+"PublishPress Taxonomies Pro allows you to integrate LSEG / Refinitiv to "
+"analyze your content and suggest terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você integre o LSEG / Refinitiv "
+"para analisar seu conteúdo e sugerir termos."
+
+#: includes-core/TaxopressCoreAdmin.php:277
+#: includes-core/TaxopressCoreAdmin.php:294
+#: includes-core/TaxopressCoreAdmin.php:543
+msgid "Suggest terms using AI"
+msgstr "Sugerir termos usando IA"
+
+#: includes-core/TaxopressCoreAdmin.php:281
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the OpenAI. This service can analyze your content and suggest "
+"new terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você sugira novos termos para seu "
+"conteúdo usando o OpenAI. Este serviço pode analisar seu conteúdo e sugerir "
+"novos termos."
+
+#: includes-core/TaxopressCoreAdmin.php:299
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the IBM Watson. This service can analyze your content and "
+"suggest new terms."
+msgstr ""
+"PublishPress Taxonomies Pro permite que você sugira novos termos para seu "
+"conteúdo usando o IBM Watson. Este serviço pode analisar seu conteúdo e "
+"sugerir novos termos."
+
+#: includes-core/TaxopressCoreAdmin.php:363
+msgid "Copy with Metadata"
+msgstr "Copiar com Metadados"
+
+#: includes-core/TaxopressCoreAdmin.php:394
+msgid "Auto Terms using AI Connectors"
+msgstr "Termos Automáticos usando Conectores de IA"
+
+#: includes-core/TaxopressCoreAdmin.php:399
+msgid ""
+"PublishPress Taxonomies Pro can generate terms using any compatible AI "
+"provider configured in Settings > Connectors."
+msgstr ""
+"O PublishPress Taxonomies Pro pode gerar termos usando qualquer provedor de "
+"IA compatível configurado em Configurações > Conectores."
+
+#: includes-core/TaxopressCoreAdmin.php:413
+#: includes-core/TaxopressCoreAdmin.php:431
+#: includes-core/TaxopressCoreAdmin.php:449
+#: includes-core/TaxopressCoreAdmin.php:467
+msgid "Auto terms using AI"
+msgstr "Termos automáticos usando IA"
+
+#: includes-core/TaxopressCoreAdmin.php:418
+#: includes-core/TaxopressCoreAdmin.php:436
+#: includes-core/TaxopressCoreAdmin.php:454
+#: includes-core/TaxopressCoreAdmin.php:472
+msgid ""
+"PublishPress Taxonomies Pro allows you to generate new terms for your "
+"content using the OpenAI, IBM Watson, Dandelion and Open Calais services. "
+"These services can analyze your content and add new terms."
+msgstr ""
+"O PublishPress Taxonomies Pro permite gerar novos termos para seu conteúdo "
+"usando os serviços OpenAI, IBM Watson, Dandelion e Open Calais. Esses "
+"serviços podem analisar seu conteúdo e adicionar novos termos."
+
+#: includes-core/TaxopressCoreAdmin.php:490
+msgid "Additional taxonomies"
+msgstr "Taxonomias adicionais"
+
+#: includes-core/TaxopressCoreAdmin.php:500
+msgid "Select additional taxonomies..."
+msgstr "Selecione taxonomias adicionais..."
+
+#: includes-core/TaxopressCoreAdmin.php:509
+#: includes-core/TaxopressCoreAdmin.php:511
+msgid ""
+"Upgrade to PublishPress Taxonomies Pro to generate separate terms for "
+"multiple taxonomies in one OpenAI request."
+msgstr ""
+"Faça upgrade para o PublishPress Taxonomies Pro para gerar termos separados "
+"para múltiplas taxonomias em uma única solicitação OpenAI."
+
+#: includes-core/TaxopressCoreAdmin.php:516
+msgid "Generate separate terms for multiple taxonomies in one OpenAI request."
+msgstr ""
+"Gere termos separados para múltiplas taxonomias em uma única solicitação "
+"OpenAI."
+
+#: includes-core/TaxopressCoreAdmin.php:548
+msgid ""
+"PublishPress Taxonomies Pro allows you to suggest new terms for your "
+"content using the OpenAI, IBM Watson, Dandelion and Open Calais services. "
+"These services can analyze your content and suggest new terms."
+msgstr ""
+"O PublishPress Taxonomies Pro permite sugerir novos termos para seu "
+"conteúdo usando os serviços OpenAI, IBM Watson, Dandelion e Open Calais. "
+"Esses serviços podem analisar seu conteúdo e sugerir novos termos."
+
+#: includes-core/TaxopressCoreAdmin.php:567
+msgid "Add Custom Elements"
+msgstr "Adicionar Elementos Personalizados"
+
+#: includes-core/TaxopressCoreAdmin.php:572
+msgid ""
+"PublishPress Taxonomies Pro allows you complete control over where Auto "
+"Links are added. You can choose to skip any HTML elements that appear in "
+"your content."
+msgstr ""
+"O PublishPress Taxonomies Pro permite total controle sobre onde os Links "
+"Automáticos são adicionados. Você pode optar por ignorar qualquer elemento "
+"HTML que apareça em seu conteúdo."
+
+#: includes-core/TaxopressCoreAdmin.php:591
+msgid "Use Regular Expressions to modify Auto Terms"
+msgstr "Use Expressões Regulares para modificar Termos Automáticos"
+
+#: includes-core/TaxopressCoreAdmin.php:596
+msgid ""
+"PublishPress Taxonomies Pro allows you to change how Auto Terms analyzes "
+"your posts. You will need to know how to write Regular Expressions to use "
+"this feature."
+msgstr ""
+"O PublishPress Taxonomies Pro permite que você altere como os Termos "
+"Automáticos analisam suas postagens. Você precisará saber como escrever "
+"Expressões Regulares para usar esse recurso."
+
+#: includes-core/TaxopressCoreAdmin.php:618
+msgid ""
+"This feature allows you to connect terms. When the main term or any of "
+"these terms are added to the post, all the other terms will be added also."
+msgstr ""
+"Esse recurso permite conectar termos. Quando o termo principal ou qualquer "
+"um desses termos é adicionado à postagem, todos os outros termos também "
+"serão adicionados."
+
+#: includes-core/TaxopressCoreAdmin.php:638
+msgid "Linked Terms Feature"
+msgstr "Recurso de Termos Vinculados"
+
+#: includes-core/TaxopressCoreAdmin.php:642
+msgid ""
+"PublishPress Taxonomies Pro allows you to create powerful connections "
+"between your terms. When one term is added to a post, its linked terms can "
+"be automatically added too. This helps maintain consistent organization "
+"across your content."
+msgstr ""
+"O PublishPress Taxonomies Pro permite criar conexões poderosas entre seus "
+"termos. Quando um termo é adicionado a uma postagem, seus termos vinculados "
+"podem ser adicionados automaticamente também. Isso ajuda a manter uma "
+"organização consistente em seu conteúdo."
+
+#: includes-core/TaxopressCoreAdmin.php:660
+msgid ""
+"This feature allows you to associate additional words with each term. For "
+"example, \"website\" can have synonyms such as \"websites\", \"web site\", "
+"and \"web pages\"."
+msgstr ""
+"Esse recurso permite associar palavras adicionais a cada termo. Por "
+"exemplo, \"website\" pode ter sinônimos como \"websites\", \"web site\" e "
+"\"páginas da web\"."
+
+#: includes-core/TaxopressCoreAdmin.php:676
+msgid "Synonyms Terms Feature"
+msgstr "Recurso de Termos Sinônimos"
+
+#: includes-core/TaxopressCoreAdmin.php:680
+msgid ""
+"PublishPress Taxonomies Pro allows you to have multiple words associated "
+"with a single term. If PublishPress Taxonomies scans your content and finds "
+"a synonym, it will act as if it has found the main term."
+msgstr ""
+"O PublishPress Taxonomies Pro permite que você tenha várias palavras "
+"associadas a um único termo. Se o PublishPress Taxonomies escanear seu "
+"conteúdo e encontrar um sinônimo, ele atuará como se tivesse encontrado o "
+"termo principal."
+
+#: includes-core/TaxopressCoreAdmin.php:700
+msgid "Taxonomy Display"
+msgstr "Exibição de Taxonomia"
+
+#: includes-core/TaxopressCoreAdmin.php:706
+#: includes-core/TaxopressCoreAdmin.php:708
+#: includes-core/TaxopressCoreAdmin.php:796
+#: includes-core/TaxopressCoreAdmin.php:797
+msgid "This feature is available in PublishPress Taxonomies Pro"
+msgstr "Esse recurso está disponível no PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:713
+msgid "Customize the display of terms in the PublishPress Taxonomies metabox."
+msgstr "Personalize a exibição de termos na metabox do PublishPress Taxonomies."
+
+#: includes-core/TaxopressCoreAdmin.php:714
+msgid "Options include checkboxes and a dropdown list."
+msgstr "As opções incluem caixas de seleção e uma lista suspensa."
+
+#: includes-core/TaxopressCoreAdmin.php:748
+msgid "Copy Term with Metadata"
+msgstr "Copiar Termo com Metadados"
+
+#: includes-core/TaxopressCoreAdmin.php:753
+msgid "To Copy terms with their metadata, please upgrade to pro."
+msgstr "Para copiar termos com seus metadados, faça upgrade para a versão pro."
+
+#: includes-core/TaxopressCoreAdmin.php:754
+msgid ""
+"With PublishPress Taxonomies Pro, you can duplicate taxonomy terms along "
+"with all their metadata. This includes term descriptions, images, and "
+"custom fields. You can copy terms between taxonomies to maintain consistent "
+"organization across your site."
+msgstr ""
+"Com o PublishPress Taxonomies Pro, você pode duplicar termos de taxonomia "
+"junto com todos os seus metadados. Isso inclui descrições de termos, "
+"imagens e campos personalizados. Você pode copiar termos entre taxonomias "
+"para manter uma organização consistente em seu site."
+
+#: includes-core/TaxopressCoreAdmin.php:801
+msgid ""
+"Choose the display formats of your terms, options include table list, "
+"ordered list, border-cloud and lots more."
+msgstr ""
+"Escolha os formatos de exibição dos seus termos, as opções incluem lista em "
+"tabela, lista ordenada, nuvem com bordas e muitas mais."
+
+#: includes-core/TaxopressCoreAdmin.php:821
+msgid "Hourly"
+msgstr "Horário"
+
+#: includes-core/TaxopressCoreAdmin.php:834
+msgid "Daily"
+msgstr "Diário"
+
+#: includes-core/TaxopressCoreAdmin.php:842
+#: includes-core/TaxopressCoreAdmin.php:891
+msgid "Pro Feature"
+msgstr "Recurso Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:844
+#: includes-core/TaxopressCoreAdmin.php:893
+msgid "Some of these features are available in PublishPress Taxonomies Pro"
+msgstr "Alguns desses recursos estão disponíveis no PublishPress Taxonomies Pro"
+
+#: includes-core/TaxopressCoreAdmin.php:854
+#: includes-core/TaxopressCoreAdmin.php:942
+#: includes-core/TaxopressCoreAdmin.php:967, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#: includes-core/TaxopressCoreAdmin.php:855
+msgid "Name (Pro)"
+msgstr "Nome (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:856
+msgid "Counter (Pro)"
+msgstr "Contador (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:857
+msgid "Random (Pro)"
+msgstr "Aleatório (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:858
+msgid "Term Order (Pro)"
+msgstr "Ordem dos Termos (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:863
+#: includes-core/TaxopressCoreAdmin.php:1013
+#: includes-core/TaxopressCoreAdmin.php:1057
+msgid "Order terms for display by"
+msgstr "Ordenar termos para exibição por"
+
+#: includes-core/TaxopressCoreAdmin.php:941
+#: includes-core/TaxopressCoreAdmin.php:1002
+#: includes-core/TaxopressCoreAdmin.php:1046
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:198
+msgid "Name"
+msgstr "Nome"
+
+#: includes-core/TaxopressCoreAdmin.php:943
+#: includes-core/TaxopressCoreAdmin.php:1003
+#: includes-core/TaxopressCoreAdmin.php:1047
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:199
+msgid "Counter"
+msgstr "Contador"
+
+#: includes-core/TaxopressCoreAdmin.php:945
+msgid "Term Order"
+msgstr "Ordem dos Termos"
+
+#: includes-core/TaxopressCoreAdmin.php:963
+msgid "You have disabled PublishPress Taxonomies ordering"
+msgstr "Você desativou a ordenação do PublishPress Taxonomies"
+
+#: includes-core/TaxopressCoreAdmin.php:969
+#, php-format
+msgid "Terms in this taxonomy are ordered by %s"
+msgstr "Os termos nesta taxonomy estão ordenados por %s"
+
+#: includes-core/TaxopressCoreAdmin.php:1005
+#: includes-core/TaxopressCoreAdmin.php:1049
+msgid "Term Order(Pro)"
+msgstr "Ordem dos Termos (Pro)"
+
+#: includes-core/TaxopressCoreAdmin.php:1032
+#: includes-core/TaxopressCoreAdmin.php:1033
+#: includes-core/TaxopressCoreAdmin.php:1076
+#: includes-core/TaxopressCoreAdmin.php:1077
+msgid ""
+"Upgrade to PublishPress Taxonomies Pro to use Term Order to manually order "
+"Terms"
+msgstr ""
+"Atualize para o PublishPress Taxonomies Pro para usar a Ordem dos Termos "
+"para ordenar os Termos manualmente"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:114
+msgid "The provider request was not sent."
+msgstr "A solicitação do provedor não foi enviada."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:129
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:453
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:597
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:761
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1427
+msgid "Result from api."
+msgstr "Resultado da API."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:155
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:991
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1274
+msgid "Request completed."
+msgstr "Solicitação concluída."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:163
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:999
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1161
+msgid "Security error. Kindly reload this page and try again"
+msgstr "Erro de segurança. Por favor, recarregue esta página e tente novamente"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:169
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1005
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1167
+msgid ""
+"Permission error. You do not have permission to manage PublishPress "
+"Taxonomies"
+msgstr ""
+"Erro de permissão. Você não tem permissão para gerenciar PublishPress "
+"Taxonomies"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:189
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:807
+msgid "Posts content and title is empty."
+msgstr "O conteúdo e o título dos Posts estão vazios."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:196
+msgid "Permission error. You do not have permission to preview this post."
+msgstr "Erro de permissão. Você não tem permissão para visualizar este post."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:223
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1018
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1181
+#, php-format
+msgid ""
+"You do not have permission to manage this taxonomy. Enable Metabox Access "
+"Taxonomies for this role in %1sPublishPress Taxonomies Settings%2s."
+msgstr ""
+"Você não tem permissão para gerenciar esta taxonomy. Ative o Acesso a "
+"Taxonomias de Metabox para este papel em %1sConfigurações de Taxonomias "
+"PublishPress%2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:253
+msgid "Too many AI preview requests. Please wait a minute and try again."
+msgstr ""
+"Muitas solicitações de visualização de IA. Por favor, espere um minuto e "
+"tente novamente."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:356
+msgid "Term Results"
+msgstr "Resultados de Termos"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:359
+msgid "No results found for this post with this taxonomy."
+msgstr "Nenhum resultado encontrado para este post com esta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:364
+msgid "Invalid Auto Term ID. Please save the settings before using preview."
+msgstr ""
+"ID de Termo Automático inválido. Por favor, salve as configurações antes de "
+"usar a visualização."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:369
+msgid "You must enable at least one AI integration source to use auto term preview."
+msgstr ""
+"Você deve ativar pelo menos uma fonte de integração de IA para usar a "
+"visualização de termo automático."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:372
+msgid ""
+"This Auto Terms option is not enabled for metaboxes. Please enable it in "
+"the Auto Terms settings."
+msgstr ""
+"Esta opção de Termos Automáticos não está ativada para metaboxes. Por "
+"favor, ative-a nas configurações de Termos Automáticos."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:387
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:377
+#, php-format
+msgid "Click %1s to select or deselect them from this %2s."
+msgstr "Clique %1s para selecionar ou desmarcar eles desta %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:400
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:413
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:416
+msgid "Suggest Existing Terms"
+msgstr "Sugerir Termos Existentes"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:438
+#, php-format
+msgid "AI Connectors: %s"
+msgstr "Conectores de IA: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:441
+msgid "AI Connectors"
+msgstr "Conectores de IA"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:487
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:490
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:495, fuzzy
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:509
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:514
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:517, fuzzy
+msgid "IBM Watson"
+msgstr "IBM Watson"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:531
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:536
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:539, fuzzy
+msgid "Dandelion"
+msgstr "Dandelion"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:553
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:558
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:561, fuzzy
+msgid "LSEG / Refinitiv"
+msgstr "LSEG / Refinitiv"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:568
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:494
+#, php-format
+msgid "Update %1s on this %2s"
+msgstr "Atualizar %1s nesta %2s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:656
+msgid "Existing Terms not found for the selected post type and taxonomies"
+msgstr ""
+"Termos Existentes não encontrados para o tipo de post e taxonomias "
+"selecionados"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:722
+msgid ""
+"Existing Terms taxonomy is required. Kindly select taxonomies and save the "
+"settings before running preview."
+msgstr ""
+"Taxonomy de Termos Existentes é obrigatória. Por favor, selecione "
+"taxonomias e salve as configurações antes de executar a visualização."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:961
+msgid "Result from ajax request."
+msgstr "Resultado da solicitação ajax."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:967
+msgid "The selected taxonomy is not associated with the selected post type."
+msgstr "A taxonomia selecionada não está associada ao tipo de post selecionado."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:973
+msgid "No results found for this taxonomy."
+msgstr "Nenhum resultado encontrado para esta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1034
+msgid "You do not have permission to edit this post."
+msgstr "Você não tem permissão para editar este post."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1047
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1217
+msgid "You do not have permission to assign terms from this taxonomy."
+msgstr "Você não tem permissão para atribuir termos desta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1054
+#, php-format
+msgid "Click Term to select or deselect from this %1s"
+msgstr "Clique no Termo para selecionar ou desmarcar deste %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1057
+msgid "Both Taxonomy and Post are required."
+msgstr "Tanto a Taxonomy quanto o Post são obrigatórios."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1118
+msgid "No new terms were selected or deselected."
+msgstr "Nenhum novo termo foi selecionado ou desmarcado."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1123
+#, php-format
+msgid "%1s terms added to this %2s."
+msgstr "%1s termos adicionados a este %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1128
+#, php-format
+msgid "%1s terms removed from this %2s."
+msgstr "%1s termos removidos deste %2s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1193
+msgid "You do not have capability to manage this taxonomy."
+msgstr "Você não tem capacidade para gerenciar esta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1204
+msgid "You do not have permission to edit this post with this taxonomy."
+msgstr "Você não tem permissão para editar este post com esta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1319
+#, php-format
+msgid "Terms cannot contain the following characters: %s"
+msgstr "Os termos não podem conter os seguintes caracteres: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1334
+#, php-format
+msgid "Terms must be at least %d characters long."
+msgstr "Os termos devem ter pelo menos %d caracteres."
+
+#: modules/taxopress-ai/classes/TaxoPressAiAjax.php:1340
+#, php-format
+msgid "Terms cannot exceed %d characters."
+msgstr "Os termos não podem exceder %d caracteres."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:357
+msgid "The Dandelion integration is disabled in the Legacy AI Sources settings."
+msgstr ""
+"A integração com o Dandelion está desativada nas configurações de Fontes de "
+"IA Legadas."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:363
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:462
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:499
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:607
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:645
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:771
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1171
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1439
+msgid "No matched result from the API Server."
+msgstr "Nenhum resultado correspondente do Servidor API."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:383
+msgid ""
+"The Dandelion integration requires an API Key. Please add your API Key in "
+"the Auto Term settings."
+msgstr ""
+"A integração com o Dandelion requer uma Chave da API. Por favor, adicione "
+"sua Chave da API nas configurações de Termo Automático."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:389
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:524
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:677
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:914
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1204
+msgid "Selected content is empty."
+msgstr "O conteúdo selecionado está vazio."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:405
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:540
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:693
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1037
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1259
+msgid "Result from cache."
+msgstr "Resultado do cache."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:444
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:582
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:750
+#, php-format
+msgid "API Error: %1s."
+msgstr "Erro da API: %1s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:467
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:612
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:776
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1444
+msgid "Empty response."
+msgstr "Resposta vazia."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:470
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:615
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:779
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1447
+msgid "Error establishing connection with the API server. Try again."
+msgstr "Erro ao estabelecer conexão com o servidor da API. Tente novamente."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:494
+msgid ""
+"The LSEG / Refinitiv integration is disabled in the Legacy AI Sources "
+"settings."
+msgstr ""
+"A integração LSEG / Refinitiv está desativada nas configurações de Fontes "
+"de IA Legadas."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:518
+msgid ""
+"The LSEG / Refinitiv integration requires an API Key. Please add your API "
+"Key in the Auto Term settings."
+msgstr ""
+"A integração LSEG / Refinitiv requer uma Chave de API. Por favor, adicione "
+"sua Chave de API nas configurações de Termos Automáticos."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:603
+msgid "API Error: No matched result for content."
+msgstr "Erro da API: Nenhum resultado correspondente para o conteúdo."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:639
+msgid "The IBM Watson integration is disabled in the Legacy AI Sources settings."
+msgstr ""
+"A integração IBM Watson está desativada nas configurações de Fontes de IA "
+"Legadas."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:665
+msgid ""
+"The IBM Watson integration requires an API Key and URL. Please add your API "
+"Key in the Auto Term settings."
+msgstr ""
+"A integração IBM Watson requer uma Chave de API e URL. Por favor, adicione "
+"sua Chave de API nas configurações de Termos Automáticos."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:671
+msgid ""
+"The IBM Watson API URL must use HTTPS and an official Natural Language "
+"Understanding service hostname."
+msgstr ""
+"A URL da API IBM Watson deve usar HTTPS e um hostname oficial do serviço de "
+"Compreensão de Linguagem Natural."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:861
+msgid "No matched result from an AI Connector."
+msgstr "Nenhum resultado correspondente de um Conector de IA."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:868
+msgid "AI Connectors require WordPress 7.0 or newer."
+msgstr "Conectores de IA requerem WordPress 7.0 ou mais recente."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:900
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1134
+msgid "Result from an AI Connector."
+msgstr "Resultado de um Conector de IA."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:935
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1273
+#, php-format
+msgid ""
+"Invalid placeholder(s) detected: {%s}. Valid placeholders are: {content}, "
+"{post_terms}, {site_terms}"
+msgstr ""
+"Placeholder(s) inválido(s) detectado(s): {%s}. Os placeholders válidos são: "
+"{content}, {post_terms}, {site_terms}"
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:968
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1294
+msgid ""
+"You added {post_terms} in the prompt but your post does not contain any "
+"terms."
+msgstr ""
+"Você adicionou {post_terms} no prompt, mas sua postagem não contém nenhum "
+"termo."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:974
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1297
+msgid ""
+"You added {site_terms} in the prompt but your site does not contain any "
+"terms for this taxonomy."
+msgstr ""
+"Você adicionou {site_terms} no prompt, mas seu site não contém nenhum termo "
+"para essa taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:999
+msgid ""
+"The selected AI Connector is not configured. Choose a connected provider in "
+"Auto Terms > Sources."
+msgstr ""
+"O Conector de IA selecionado não está configurado. Escolha um provedor "
+"conectado em Termos Automáticos > Fontes."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1008
+msgid ""
+"AI is disabled or unavailable on this site. Check the WordPress AI settings "
+"before generating terms."
+msgstr ""
+"A IA está desativada ou indisponível neste site. Verifique as configurações "
+"de IA do WordPress antes de gerar termos."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1065
+msgid ""
+"The selected AI Connector cannot generate text for this request. Check its "
+"connection and text generation support in Settings > Connectors."
+msgstr ""
+"O Conector de IA selecionado não pode gerar texto para esta solicitação. "
+"Verifique sua conexão e suporte à geração de texto em Configurações > "
+"Conectores."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1160
+msgid "The direct OpenAI integration is disabled in the Legacy AI Sources settings."
+msgstr ""
+"A integração direta do OpenAI está desativada nas configurações de Fontes "
+"de IA Legadas."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1198
+msgid ""
+"The OpenAI integration requires an API Key. Please add your API Key in the "
+"Auto Term settings."
+msgstr ""
+"A integração OpenAI requer uma Chave de API. Por favor, adicione sua Chave "
+"de API nas configurações de Termos Automáticos."
+
+#: modules/taxopress-ai/classes/TaxoPressAiApi.php:1362
+msgid ""
+"Error: OpenAI says there is an issue with this API key. Please check your "
+"plan or billing details."
+msgstr ""
+"Erro: OpenAI diz que há um problema com esta chave de API. Por favor, "
+"verifique seu plano ou detalhes de cobrança."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:20
+#: modules/taxopress-ai/taxopress-ai.php:1271
+#: modules/taxopress-ai/taxopress-ai.php:1602
+msgid "Show All Existing Terms"
+msgstr "Mostrar Todos os Termos Existentes"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:25
+#: modules/taxopress-ai/taxopress-ai.php:1279
+#: modules/taxopress-ai/taxopress-ai.php:1603
+msgid "Manage Post Terms"
+msgstr "Gerenciar Termos de Postagem"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:30
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:140
+#: modules/taxopress-ai/taxopress-ai.php:1604
+msgid "Auto Terms"
+msgstr "Termos Automáticos"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:35
+#: modules/taxopress-ai/taxopress-ai.php:1292
+#: modules/taxopress-ai/taxopress-ai.php:1605
+msgid "Create Terms"
+msgstr "Criar Termos"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:40
+msgid "View Existing Terms"
+msgstr "Ver Termos Existentes"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:41
+msgid "This feature allows you to browse all the terms in a taxonomy."
+msgstr "Este recurso permite que você navegue por todos os termos em uma taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:46
+msgid "View Current Post Terms"
+msgstr "Ver Termos do Post Atual"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:47
+msgid ""
+"This feature allows you to manage all the terms that are currently attached "
+"to a post."
+msgstr ""
+"Este recurso permite que você gerencie todos os termos que estão atualmente "
+"associados a um post."
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:52
+#: modules/taxopress-ai/taxopress-ai.php:1457
+msgid "View Terms"
+msgstr "Ver Termos"
+
+#: modules/taxopress-ai/classes/TaxoPressAiFields.php:53
+msgid ""
+"This feature allows you to browse based on selected auto terms settings and "
+"sources."
+msgstr ""
+"Este recurso permite que você navegue com base nas configurações e fontes "
+"de termos automáticos selecionados."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:13
+msgid "Local content (no external provider)"
+msgstr "Conteúdo local (sem provedor externo)"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:22
+#. translators: %s: configured WordPress AI Connector name.
+#, php-format
+msgid "AI Connector: %s"
+msgstr "Conector de IA: %s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:35
+msgid "OpenAI (configured legacy source)"
+msgstr "OpenAI (fonte legada configurada)"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:55
+msgid "The selected taxonomy is invalid."
+msgstr "A taxonomy selecionada é inválida."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:62
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:131
+msgid "The selected term could not be found."
+msgstr "Não foi possível encontrar o termo selecionado."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:65
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:134
+msgid "You do not have permission to edit this term."
+msgstr "Você não tem permissão para editar este termo."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:70
+msgid "You do not have permission to create terms in this taxonomy."
+msgstr "Você não tem permissão para criar termos nesta taxonomy."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:74
+msgid "Enter a term name before requesting a description."
+msgstr "Digite o nome de um termo antes de solicitar uma descrição."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:79
+msgid "The selected description source is not available."
+msgstr "A fonte de descrição selecionada não está disponível."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:83
+msgid "Too many description requests were made. Please wait a minute and try again."
+msgstr ""
+"Foram feitas muitas solicitações de descrição. Aguarde um minuto e tente "
+"novamente."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:94
+msgid "The selected description source is not supported."
+msgstr "A fonte de descrição selecionada não é compatível."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:103
+msgid "No description could be suggested from the available context."
+msgstr "Não foi possível sugerir uma descrição com base no contexto disponível."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:137
+msgid "The description cannot be empty."
+msgstr "A descrição não pode ficar vazia."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:141
+msgid ""
+"This description changed after the suggestion was generated. Reload the "
+"term before applying it."
+msgstr ""
+"Esta descrição foi alterada após a geração da sugestão. Recarregue o termo "
+"antes de aplicá-la."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:155
+msgid "The term description was updated."
+msgstr "A descrição do termo foi atualizada."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:281
+#. translators: 1: term name, 2: one or two representative content titles.
+#, php-format
+msgid "%1$s brings together content including %2$s."
+msgstr "%1$s reúne conteúdo que inclui %2$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:288
+#. translators: 1: term name, 2: user-supplied context.
+#, php-format
+msgid "%1$s covers %2$s"
+msgstr "%1$s abrange %2$s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:295
+#. translators: 1: term name, 2: taxonomy label, 3: parent term name.
+#, php-format
+msgid "%1$s is a %2$s organized under %3$s."
+msgstr "%1$s é uma taxonomy %2$s organizada sob %3$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:303
+#. translators: 1: term name, 2: taxonomy label.
+#, php-format
+msgid "Content related to %1$s in the %2$s taxonomy."
+msgstr "Conteúdo relacionado a %1$s na taxonomy %2$s."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:317
+msgid "The selected AI Connector is not available."
+msgstr "O Conector de IA selecionado não está disponível."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:328
+msgid "The selected AI Connector cannot generate text."
+msgstr "O Conector de IA selecionado não pode gerar texto."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:346
+msgid "The configured OpenAI source does not have an API key."
+msgstr "A fonte OpenAI configurada não tem uma chave de API."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:405
+msgid "The OpenAI request failed."
+msgstr "A solicitação à OpenAI falhou."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:455
+msgid "The provider returned an empty description."
+msgstr "O provedor retornou uma descrição vazia."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:473
+msgid "Based on published content assigned directly to this term."
+msgstr "Com base no conteúdo publicado atribuído diretamente a este termo."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:476
+msgid "Based on the additional context you supplied."
+msgstr "Com base no contexto adicional que você forneceu."
+
+#: modules/taxopress-ai/classes/TaxoPressAiTermDescription.php:479
+msgid ""
+"Based only on the term and taxonomy because no assigned published content "
+"was found."
+msgstr ""
+"Com base apenas no termo e na taxonomy, pois nenhum conteúdo publicado "
+"atribuído foi encontrado."
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:139
+msgid "Suggest Terms"
+msgstr "Sugerir Termos"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:366
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:368
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:527
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:529
+#, php-format
+msgid "Select all %1s"
+msgstr "Selecionar todos %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:366
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:368
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:527
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:529
+#, php-format
+msgid "Deselect all %1s"
+msgstr "Desmarcar todos %1s"
+
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:385
+#: modules/taxopress-ai/classes/TaxoPressAiUtilities.php:542
+#, php-format
+msgid "Select %1s"
+msgstr "Selecionar %1s"
+
+#: modules/taxopress-ai/taxopress-ai.php:451
+#: modules/taxopress-ai/taxopress-ai.php:1661
+msgid "Label can't be empty."
+msgstr "O rótulo não pode estar vazio."
+
+#: modules/taxopress-ai/taxopress-ai.php:452
+msgid "Label can't exceed 30 characters."
+msgstr "O rótulo não pode exceder 30 caracteres."
+
+#: modules/taxopress-ai/taxopress-ai.php:453
+msgid "Unknown tab type."
+msgstr "Tipo de aba desconhecido."
+
+#: modules/taxopress-ai/taxopress-ai.php:454
+msgid "Error saving label."
+msgstr "Erro ao salvar o rótulo."
+
+#: modules/taxopress-ai/taxopress-ai.php:455
+msgid "The request could not be completed. Please try again."
+msgstr "A solicitação não pôde ser concluída. Por favor, tente novamente."
+
+#: modules/taxopress-ai/taxopress-ai.php:456
+msgid "Please choose a post to preview."
+msgstr "Por favor, escolha um post para visualizar."
+
+#: modules/taxopress-ai/taxopress-ai.php:472
+#: modules/taxopress-ai/taxopress-ai.php:473
+#: modules/taxopress-ai/taxopress-ai.php:505, fuzzy
+msgid "Metaboxes"
+msgstr "Metaboxes"
+
+#: modules/taxopress-ai/taxopress-ai.php:498
+msgid "Metabox Settings"
+msgstr "Configurações do Metabox"
+
+#: modules/taxopress-ai/taxopress-ai.php:499
+msgid "Metabox Access"
+msgstr "Acesso ao Metabox"
+
+#: modules/taxopress-ai/taxopress-ai.php:508
+msgid ""
+"This feature allows you to customize the metabox interface you see when "
+"adding terms to posts."
+msgstr ""
+"Este recurso permite que você personalize a interface do metabox que você "
+"vê ao adicionar termos a posts."
+
+#: modules/taxopress-ai/taxopress-ai.php:870
+#: modules/taxopress-ai/taxopress-ai.php:915
+#: modules/taxopress-ai/taxopress-ai.php:997
+#: views/admin/page-settings.php:55
+msgid "Save Changes"
+msgstr "Salvar Alterações"
+
+#: modules/taxopress-ai/taxopress-ai.php:986
+msgid "Select..."
+msgstr "Selecionar..."
+
+#: modules/taxopress-ai/taxopress-ai.php:1028
+msgid "Invalid request."
+msgstr "Solicitação inválida."
+
+#: modules/taxopress-ai/taxopress-ai.php:1070
+msgid "No terms in your WordPress database."
+msgstr "Nenhum termo na sua base de dados do WordPress."
+
+#: modules/taxopress-ai/taxopress-ai.php:1079
+msgid "There's no content to scan."
+msgstr "Não há conteúdo para escanear."
+
+#: modules/taxopress-ai/taxopress-ai.php:1086
+msgid "No results from your WordPress database."
+msgstr "Nenhum resultado da sua base de dados do WordPress."
+
+#: modules/taxopress-ai/taxopress-ai.php:1128
+msgid "There are no terms that are relevant to your content."
+msgstr "Não há termos relevantes para o seu conteúdo."
+
+#: modules/taxopress-ai/taxopress-ai.php:1177, fuzzy
+msgid "Tags"
+msgstr "Tags"
+
+#: modules/taxopress-ai/taxopress-ai.php:1209
+msgid "PublishPress Taxonomies"
+msgstr "Taxonomias do PublishPress"
+
+#: modules/taxopress-ai/taxopress-ai.php:1395
+#, php-format
+msgid ""
+"This user does not have access to manage any of this post attached "
+"taxonomies. Enable Metabox Access Taxonomies for this role in "
+"%1sPublishPress Taxonomies Settings%2s."
+msgstr ""
+"Este usuário não tem acesso para gerenciar nenhuma das taxonomias anexadas "
+"a este post. Habilite o Acesso ao Metabox de Taxonomias para este papel em "
+"%1sConfigurações de Taxonomias do PublishPress%2s."
+
+#: modules/taxopress-ai/taxopress-ai.php:1399
+msgid "No PublishPress Taxonomies Metabox features are enabled for this post type."
+msgstr ""
+"Nenhum recurso de Metabox de Taxonomias do PublishPress está habilitado "
+"para este tipo de post."
+
+#: modules/taxopress-ai/taxopress-ai.php:1423
+#. translators: %s: tab label
+#, php-format
+msgid "Rename tab: %s"
+msgstr "Renomear aba: %s"
+
+#: modules/taxopress-ai/taxopress-ai.php:1429
+msgid "Rename tab"
+msgstr "Renomear aba"
+
+#: modules/taxopress-ai/taxopress-ai.php:1431
+msgid "Save tab name"
+msgstr "Salvar nome da aba"
+
+#: modules/taxopress-ai/taxopress-ai.php:1432
+msgid "Save, You can also press Enter to save and escape to cancel"
+msgstr "Salvar, você também pode pressionar Enter para salvar e Esc para cancelar"
+
+#: modules/taxopress-ai/taxopress-ai.php:1472
+msgid "Search existing terms"
+msgstr "Pesquisar termos existentes"
+
+#: modules/taxopress-ai/taxopress-ai.php:1474
+msgid "Search Terms..."
+msgstr "Buscar termos..."
+
+#: modules/taxopress-ai/taxopress-ai.php:1493
+msgid "Create term"
+msgstr "Criar termo"
+
+#: modules/taxopress-ai/taxopress-ai.php:1495
+#: modules/taxopress-ai/taxopress-ai.php:1515
+msgid "Create Term"
+msgstr "Criar termo"
+
+#: modules/taxopress-ai/taxopress-ai.php:1498
+msgid "Taxonomy for new term"
+msgstr "Taxonomy do novo termo"
+
+#: modules/taxopress-ai/taxopress-ai.php:1534
+msgid "Order terms by"
+msgstr "Ordenar termos por"
+
+#: modules/taxopress-ai/taxopress-ai.php:1544
+msgid "Sort direction"
+msgstr "Direção da ordenação"
+
+#: modules/taxopress-ai/taxopress-ai.php:1558
+msgid "Maximum terms"
+msgstr "Termos máximos"
+
+#: modules/taxopress-ai/taxopress-ai.php:1577
+msgid ""
+"You do not have the required capabilities to manage any of this post "
+"attached taxonomies."
+msgstr ""
+"Você não tem as capacidades necessárias para gerenciar nenhuma das "
+"taxonomias anexadas a este post."
+
+#: modules/taxopress-ai/taxopress-ai.php:1664
+msgid "Label is too long."
+msgstr "O rótulo é muito longo."
+
+#: modules/taxopress-ai/taxopress-ai.php:1682
+msgid "The label could not be saved."
+msgstr "Não foi possível salvar o rótulo."
+
+#: modules/taxopress-ai/taxopress-ai.php:1691
+msgid "You can not edit this label."
+msgstr "Você não pode editar este rótulo."
+
+#: modules/taxopress-ai/taxopress-ai.php:1694
+msgid "Invalid nonce token."
+msgstr "Token nonce inválido."
+
+#: review-request/review.php:279
+#, php-format
+msgid ""
+"Hey, you've been using PublishPress Taxonomies for %s on your site. We hope "
+"the plugin has been useful. Please could you quickly leave a 5-star rating "
+"on WordPress.org? It really does help to keep PublishPress Taxonomies "
+"growing."
+msgstr ""
+"Ei, você tem usado as Taxonomias do PublishPress por %s no seu site. "
+"Esperamos que o plugin tenha sido útil. Você poderia rapidamente deixar uma "
+"avaliação de 5 estrelas no WordPress.org? Isso realmente ajuda a fazer as "
+"Taxonomias do PublishPress crescerem."
+
+#: review-request/review.php:288
+msgid "1 week"
+msgstr "1 semana"
+
+#: review-request/review.php:304
+msgid "3 months"
+msgstr "3 meses"
+
+#: review-request/review.php:369
+msgid "Click here to add your rating for PublishPress Taxonomies"
+msgstr "Clique aqui para adicionar sua classificação para PublishPress Taxonomies"
+
+#: review-request/review.php:371
+msgid "Maybe later"
+msgstr "Talvez mais tarde"
+
+#: review-request/review.php:373
+msgid "I already did"
+msgstr "Eu já fiz"
+
+#: simple-tags.php:58
+msgid ""
+"PublishPress Taxonomies Free requires PHP 8.2 or newer. The plugin cannot "
+"run until PHP is updated."
+msgstr ""
+"O PublishPress Taxonomies Free requer PHP 8.2 ou mais recente. O plugin não "
+"pode ser executado até que o PHP seja atualizado."
+
+#: simple-tags.php:68
+msgid ""
+"PublishPress Taxonomies Free requires WordPress 6.7 or newer. The plugin "
+"cannot run until WordPress is updated."
+msgstr ""
+"O PublishPress Taxonomies Free requer WordPress 6.7 ou mais recente. O "
+"plugin não pode ser executado até que o WordPress seja atualizado."
+
+#: simple-tags.php:143
+msgid "This plugin can be deleted."
+msgstr "Este plugin pode ser deletado."
+
+#: simple-tags.php:171
+msgid ""
+"PublishPress Taxonomies was not activated because PublishPress Taxonomies "
+"Pro is already active. Please keep only PublishPress Taxonomies Pro enabled."
+msgstr ""
+"PublishPress Taxonomies não foi ativado porque PublishPress Taxonomies Pro "
+"já está ativo. Por favor, mantenha apenas o PublishPress Taxonomies Pro "
+"ativado."
+
+#: views/admin/page-settings.php:6
+msgid "PublishPress Taxonomies: Options"
+msgstr "PublishPress Taxonomies: Opções"
+
+#: views/admin/page-settings.php:8
+msgid "Settings sections"
+msgstr "Seções de configurações"
+
+#: assets/js/admin.js:2763
+msgid "Changes saved!"
+msgstr "Alterações salvas!"
+
+#: assets/js/admin.js:2763
+msgid "Error: changes can't be saved."
+msgstr "Erro: não foi possível salvar as alterações."
+
+#: inc/terms-table.php:1662
+msgctxt "term name"
+msgid "Name"
+msgstr "Nome"
+
+#: inc/terms-table.php:1671
+msgctxt "term name"
+msgid "Taxonomy"
+msgstr "Taxonomy"
