@@ -1,0 +1,15 @@
+[submodule "wordpress-github-sync"]
+	path = wordpress-github-sync
+	url = https://github.com/embeddedartistry/wordpress-github-sync.git
+[submodule "ea-website-optimization"]
+	path = ea-website-optimization
+	url = git@github.com:phillipjohnston/wp-website-optimization.git
+	branch = main
+[submodule "ea-sitemaps"]
+	path = ea-sitemaps
+	url = git@github.com:phillipjohnston/wp-sitemaps.git
+	branch = main
+[submodule "ea-content-views"]
+	path = ea-content-views
+	url = git@github.com:phillipjohnston/wp-content-views.git
+	branch = main
