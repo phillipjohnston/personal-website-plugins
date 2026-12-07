@@ -17,3 +17,7 @@
 	path = options-for-twenty-seventeen-ea
 	url = git@github.com:phillipjohnston/options-for-twentyseventeen.git
 	branch = main
+[submodule "ea-jetpack-block-compat"]
+	path = ea-jetpack-block-compat
+	url = git@github.com:phillipjohnston/wp-jetpack-compat.git
+	branch = main
