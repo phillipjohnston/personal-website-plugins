@@ -13,3 +13,7 @@
 	path = ea-content-views
 	url = git@github.com:phillipjohnston/wp-content-views.git
 	branch = main
+[submodule "options-for-twenty-seventeen-ea"]
+	path = options-for-twenty-seventeen-ea
+	url = git@github.com:phillipjohnston/options-for-twentyseventeen.git
+	branch = main
