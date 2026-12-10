@@ -346,9 +346,12 @@
         }
         Array.prototype.forEach.call(document.querySelectorAll('[data-wpacu-manager-tab]'), function (link) {
             link.addEventListener('click', function (event) {
+                if (event.defaultPrevented || event.button !== 0 || event.ctrlKey
+                    || event.metaKey || event.shiftKey || event.altKey) { return; }
                 if (!allowNavigation()) { event.preventDefault(); }
             });
         });
+        listenPersistent(window, 'wpacu-workspace-stay', function () { leaving = false; });
         listenPersistent(window, 'beforeunload', function (event) {
             if (dirty && !leaving) {
                 event.preventDefault();

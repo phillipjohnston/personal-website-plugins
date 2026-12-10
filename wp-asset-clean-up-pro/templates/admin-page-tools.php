@@ -281,7 +281,7 @@ do_action('wpacu_admin_notices');
                     <?php
                 }
 
-                $storageStats = OptimizeCommon::getStorageStats();
+                $storageStats = OptimizeCommon::getStorageStats(true, true);
                 include __DIR__ . '/_admin-page-tools-storage.php';
             } else {
                 ?>

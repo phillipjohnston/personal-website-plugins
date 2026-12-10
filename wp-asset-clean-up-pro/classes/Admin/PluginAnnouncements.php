@@ -1,6 +1,8 @@
 <?php
 namespace WpAssetCleanUp\Admin;
 
+require_once __DIR__ . '/AnnouncementFeed.php';
+
 use WpAssetCleanUp\Menu;
 use WpAssetCleanUp\MiscArray;
 use WpAssetCleanUp\Settings;
@@ -14,39 +16,9 @@ class PluginAnnouncements
     const UPGRADE_LINK_MIN_TIME_REMAINING = 2 * HOUR_IN_SECONDS;
 
     /**
-     * Key used for transient storage.
-     * @var string
-     */
-    private $transientKey = 'pluginann_announcements';
-
-    /**
      * @var string
      */
     private $queryStringAction = 'pluginann_announcement_action';
-
-    /**
-     * How long to cache announcements (in seconds)
-     * Once the cache expires the feed will be refetched
-     *
-     * e.g. 12 hours
-     *
-     * @var int
-     */
-    private $transientTime = 12 * HOUR_IN_SECONDS;
-
-    /**
-     * How long to suppress repeated requests after a feed failure.
-     *
-     * @var int
-     */
-    private $failureTransientTime = 10 * MINUTE_IN_SECONDS;
-
-    /**
-     * Maximum number of feed entries sanitized during one request.
-     *
-     * @var int
-     */
-    private $maxAnnouncementsToProcess = 50;
 
     /**
      * Snooze duration for "Remind me later" feature (for the currently shown annoucement)
@@ -99,16 +71,6 @@ class PluginAnnouncements
     );
 
     /**
-     * Priority levels mapped to numerical values for sorting.
-     * @var array
-     */
-    private $priorityLevels = array(
-        'high'   => 3,
-        'medium' => 2,
-        'low'    => 1,
-    );
-
-    /**
      * "ajax" - It shows the notice in AJAX after page load
      * "regular" - It shows the notice instantly on page load
      *
@@ -131,6 +93,11 @@ class PluginAnnouncements
     private $bundledAnnouncement = array();
 
     /**
+     * @var array Whether the current site's remote banner feed was empty at the first render check.
+     */
+    private $emptyBannerFeedByBlog = array();
+
+    /**
      * @param bool $justBase | if true, it will return "plugin" instead of "plugin_lite" or "plugin_pro"
      *
      * @return string
@@ -151,22 +118,6 @@ class PluginAnnouncements
         }
 
         return $annPrefix;
-    }
-
-    /**
-     * @return string
-     */
-    private function getFeedUrl()
-    {
-        if (WPACU_PLUGIN_SLUG === 'wp-asset-clean-up') {
-            $feedUrl = 'https://drm6aghn7w1h8.cloudfront.net/_wpacu-lite-announcements.json';
-        } elseif (WPACU_PLUGIN_SLUG === 'wp-asset-clean-up-pro') {
-            $feedUrl = 'https://drm6aghn7w1h8.cloudfront.net/_wpacu-pro-announcements.json';
-        } else {
-            return ''; // something's funny
-        }
-
-        return $feedUrl;
     }
 
     /**
@@ -203,14 +154,6 @@ class PluginAnnouncements
             'wpacu_selected_tab_area'     => 'wpacu-setting-plugin-usage-settings',
             'wpacu_selected_sub_tab_area' => 'wpacu-plugin-usage-settings-announcements',
         ), admin_url('admin.php'));
-    }
-
-    /**
-     * @return array|string|string[]
-     */
-    private function getTransientKey()
-    {
-        return str_replace('pluginann', $this->getAnnPrefix(), $this->transientKey);
     }
 
     /**
@@ -339,21 +282,8 @@ class PluginAnnouncements
      */
     public static function isShowAnnouncementsEnabled($location = null)
     {
-        $preference = SettingsAdmin::getStoredAnnouncementPreference();
-        if ($preference === 'off') {
-            return false;
-        }
-
-        if ($preference === 'undecided' && ! apply_filters('wpacu_internal_announcements_enabled_by_default', false)) {
-            return false;
-        }
-
-        if ($location === null) {
-            return true;
-        }
-
-        $settingsAdmin = new SettingsAdmin();
-        return in_array($location, SettingsAdmin::getAnnouncementLocations($settingsAdmin->getOption('announcements')), true);
+        require_once __DIR__ . '/AnnouncementPreferences.php';
+        return AnnouncementPreferences::enabled(SettingsAdmin::getStoredAnnouncementPreference(), $location);
     }
 
     /**
@@ -365,27 +295,8 @@ class PluginAnnouncements
      */
     public static function getScreenLocation($screen)
     {
-        if ( ! isset($screen->base) ) {
-            return '';
-        }
-
-        if (in_array($screen->base, array('dashboard', 'plugins'), true)) {
-            return $screen->base;
-        }
-
-        $page = Menu::isPluginPage();
-        if ( ! $page ) {
-            return '';
-        }
-
-        if ($page === 'settings' && isset($_GET['wpacu_selected_sub_tab_area'])
-            && $_GET['wpacu_selected_sub_tab_area'] === 'wpacu-plugin-usage-settings-announcements') {
-            return '';
-        }
-
-        $suffix = '_page_' . WPACU_PLUGIN_ID . '_' . $page;
-
-        return substr($screen->base, -strlen($suffix)) === $suffix ? 'plugin_pages' : '';
+        require_once __DIR__ . '/AnnouncementPreferences.php';
+        return AnnouncementPreferences::screenLocation($screen);
     }
 
     /**
@@ -398,12 +309,32 @@ class PluginAnnouncements
     }
 
     /**
+     * @return bool Whether a remote banner could need a container on this screen.
+     */
+    private function shouldRenderFeedBanner()
+    {
+        if ( ! $this->_showOnCurrentAdminPage() ) {
+            return false;
+        }
+
+        $blogId = get_current_blog_id();
+
+        if ( ! isset($this->emptyBannerFeedByBlog[$blogId]) ) {
+            // A missing or malformed transient still needs the ordinary AJAX refresh.
+            $cacheKey = AnnouncementFeed::getCacheKey($this->getAnnPrefix());
+            $this->emptyBannerFeedByBlog[$blogId] = get_transient($cacheKey) === array();
+        }
+
+        return ! $this->emptyBannerFeedByBlog[$blogId];
+    }
+
+    /**
      * @return void
      */
     public function adminHead()
     {
         // Not relevant for this page
-        if ( empty($this->bundledAnnouncement) && ! $this->_showOnCurrentAdminPage() ) {
+        if ( empty($this->bundledAnnouncement) && ! $this->shouldRenderFeedBanner() ) {
             return;
         }
 
@@ -844,13 +775,26 @@ class PluginAnnouncements
      */
     public function getAnnouncementsFromTheFeed()
     {
-        // Check the site's announcement preference before accessing the cache or feed.
-        if ( ! self::isShowAnnouncementsEnabled() ) {
+        return $this->getEnabledAnnouncements(true);
+    }
+
+    /**
+     * @param bool $allowFetch
+     *
+     * @return array|null Allowed records, or null when an enabled feed is unavailable locally.
+     */
+    private function getEnabledAnnouncements($allowFetch)
+    {
+        require_once __DIR__ . '/AnnouncementPreferences.php';
+        $preference = SettingsAdmin::getStoredAnnouncementPreference();
+
+        if ( ! AnnouncementPreferences::enabled($preference) ) {
             return array();
         }
 
-        $announcements = $this->readAnnouncementFeed(true);
-        if (SettingsAdmin::getStoredAnnouncementPreference() === 'important') {
+        $announcements = $this->readAnnouncementFeed($allowFetch);
+
+        if ($announcements !== null && $preference === 'important') {
             return array_values(array_filter($announcements, function ($ann) {
                 return $ann['type'] === 'important';
             }));
@@ -882,16 +826,43 @@ class PluginAnnouncements
             if ( ! self::isShowAnnouncementsEnabled() || ! Menu::userCanAccessPlugin() ) {
                 return 0;
             }
-            $records = $this->readAnnouncementFeed(false);
+            $records = (array)$this->readAnnouncementFeed(false);
         } else {
             $records = $this->sanitizeAnnouncements($bundledRecords);
         }
 
+        return $this->firstOfferDiscount($records, 'discount_percentage', self::UPGRADE_LINK_MIN_TIME_REMAINING, $theme);
+    }
+
+    /**
+     * Read an explicit renewal offer, refreshing the edition's feed on a cache miss.
+     *
+     * @return int
+     */
+    public function getRenewalOfferDiscount()
+    {
+        if ( ! self::isShowAnnouncementsEnabled() || ! Menu::userCanAccessPlugin() ) {
+            return 0;
+        }
+
+        return $this->firstOfferDiscount($this->readAnnouncementFeed(true), 'discount_renewal_percentage', 0, '');
+    }
+
+    /**
+     * @param array $records Sanitized feed records in publisher order.
+     * @param string $percentageField The fixed discount for the current purchase type.
+     * @param int $minimumRemaining Seconds required before the inclusive campaign end.
+     * @param string $theme Optional campaign theme.
+     * @return int
+     */
+    private function firstOfferDiscount($records, $percentageField, $minimumRemaining, $theme)
+    {
         $now = current_time('timestamp', true);
+
         foreach ($records as $record) {
-            if ( $record['type'] !== 'offer' || empty($record['discount_percentage'])
-                || ($theme !== '' && ( ! isset($record['theme']) || $record['theme'] !== $theme ))
-                || $record['start_time_unix'] > $now || $record['end_time_unix'] - $now < self::UPGRADE_LINK_MIN_TIME_REMAINING ) {
+            if ( $record['type'] !== 'offer' || empty($record[$percentageField])
+                || $record['start_time_unix'] > $now || $record['end_time_unix'] - $now < $minimumRemaining
+                || ($theme !== '' && ( ! isset($record['theme']) || $record['theme'] !== $theme )) ) {
                 continue;
             }
 
@@ -899,56 +870,20 @@ class PluginAnnouncements
                 continue;
             }
 
-            return $record['discount_percentage'];
+            return $record[$percentageField];
         }
 
         return 0;
     }
 
     /**
-     * Resolve a fixed whole-number discount for an offer in either campaign source.
+     * Use the current markup policy, including any public allowlist changes on this controller.
      *
-     * @param array $record
-     *
-     * @return int
+     * @return AnnouncementFeed
      */
-    private function getOfferPercentage($record)
+    private function feed()
     {
-        foreach (array('discount_percentage', 'menu_discount_percent') as $key) {
-            if (isset($record[$key]) && is_int($record[$key]) && $record[$key] >= 1 && $record[$key] <= 100) {
-                return $record[$key];
-            }
-        }
-
-        $discount = 0;
-        foreach (array('link_label', 'title') as $key) {
-            if ( ! isset($record[$key]) || ! is_string($record[$key]) ) {
-                continue;
-            }
-            $text = html_entity_decode(wp_strip_all_tags($this->limitAnnouncementString($record[$key], 500)), ENT_QUOTES, 'UTF-8');
-            if ( ! preg_match_all('/\d+(?:[.,]\d+)?\s*%/u', $text, $matches) ) {
-                continue;
-            }
-            if (preg_match('/\b(?:up\s+to|at\s+least|as\s+much\s+as|from)\s+\d|%\s*(?:\+|or\s+(?:more|less))|\d\s*(?:[-–—]|to)\s*\d+(?:[.,]\d+)?\s*%/iu', $text)) {
-                return 0;
-            }
-            // A performance claim such as “50% faster” is not a price discount.
-            if ( ! preg_match('/\bsave\s+\d|%\s*(?:off|discount|savings|deal)\b|\b(?:discount|sale|offer|upgrade)\b.*\d\s*%[.!]?\s*$|^\s*\d+\s*%\s*$/iu', $text) ) {
-                continue;
-            }
-            foreach ($matches[0] as $percentage) {
-                if ( ! preg_match('/^([1-9]\d?|100)\s*%$/u', $percentage, $match) ) {
-                    return 0;
-                }
-                $value = (int)$match[1];
-                if ($discount && $discount !== $value) {
-                    return 0;
-                }
-                $discount = $value;
-            }
-        }
-
-        return $discount;
+        return new AnnouncementFeed($this->allowedTitleHtmlTags, $this->allowedMessageHtmlTags, $this->campaignThemes());
     }
 
     /**
@@ -957,92 +892,15 @@ class PluginAnnouncements
      *
      * @param bool $allowFetch Whether to request the feed on a cache miss.
      *
-     * @return array
+     * @return array|null A cache-only read returns null for a missing or unrecognized value.
      */
     private function readAnnouncementFeed($allowFetch)
     {
-        $announcements = get_transient( $this->getTransientKey() );
-
-        // Already in the cache? Make sure it's read correctly
-        if ( false !== $announcements ) {
-            // If something stored a malformed value (e.g. string), avoid fatal errors later
-            if ( is_array( $announcements ) ) {
-                return $this->sanitizeAnnouncements($announcements);
-            }
-
-            // Try to recover if it's JSON
-            if ( is_string( $announcements ) ) {
-                $maybeArrayFromJson = json_decode( $announcements, true );
-
-                if ( is_array( $maybeArrayFromJson ) && ! empty($maybeArrayFromJson) ) {
-                    return $this->sanitizeAnnouncements($maybeArrayFromJson);
-                }
-
-                // Try to recover if it's serialized
-                $maybeUnserialized = maybe_unserialize($announcements);
-
-                if ( is_array( $maybeUnserialized ) && ! empty( $maybeUnserialized ) ) {
-                    return $this->sanitizeAnnouncements($maybeUnserialized);
-                }
-            }
-
-            if ($allowFetch) {
-                delete_transient( $this->getTransientKey() );
-            }
-        }
-
         if ( ! $allowFetch ) {
-            return array();
+            return $this->feed()->readCachedAnnouncementFeed($this->getAnnPrefix());
         }
 
-        $fetchUrl = add_query_arg( $this->getAnnPrefix(), wp_rand(), $this->getFeedUrl() );
-
-        $response = wp_safe_remote_get( $fetchUrl, array(
-            'timeout'             => 8,
-            'limit_response_size' => 262144,
-            'headers' => array(
-                'User-Agent'    => 'WordPress-Plugin',
-                'Cache-Control' => 'no-cache',
-                'Pragma'        => 'no-cache',
-            ),
-        ) );
-
-        if ( is_wp_error( $response ) ) {
-            $this->cacheFeedFailure();
-            return array();
-        }
-
-        $responseCode = (int)wp_remote_retrieve_response_code($response);
-
-        if ($responseCode < 200 || $responseCode >= 300) {
-            $this->cacheFeedFailure();
-            return array();
-        }
-
-        $body          = wp_remote_retrieve_body( $response );
-        $announcements = json_decode( $body, true );
-
-        if (json_last_error() !== JSON_ERROR_NONE || ! is_array( $announcements )) {
-            $this->cacheFeedFailure();
-            return array();
-        }
-
-        $announcements = $this->sanitizeAnnouncements($announcements);
-
-        set_transient($this->getTransientKey(), $announcements, $this->transientTime);
-
-        return $announcements;
-    }
-
-    /**
-     * Cache an empty result briefly so an unavailable or invalid feed does not
-     * delay every eligible Dashboard request.
-     *
-     * @return void
-     */
-    private function cacheFeedFailure()
-    {
-        set_transient($this->getTransientKey(), array(), $this->failureTransientTime);
+        return $this->feed()->readAnnouncementFeed(true, $this->getAnnPrefix());
     }
 
     /**
@@ -1053,110 +911,7 @@ class PluginAnnouncements
      */
     private function sanitizeAnnouncements($announcements)
     {
-        if ( ! is_array($announcements) || empty($announcements)) {
-            return array();
-        }
-
-        $sanitizedAnnouncements = array();
-        $usedIds = array();
-
-        $announcements = array_slice($announcements, 0, $this->maxAnnouncementsToProcess);
-
-        foreach ($announcements as $ann) {
-            if ( ! is_array($ann) ) {
-                continue;
-            }
-
-            if ( ! isset($ann['id']) || ! is_scalar($ann['id'])) {
-                continue;
-            }
-
-            $id = $this->limitAnnouncementString(sanitize_text_field((string)$ann['id']), 191);
-            if ($id === '' || isset($usedIds[$id])) {
-                continue;
-            }
-
-            $startTime = isset($ann['start_date']) ? self::parseAnnouncementDate($ann['start_date']) : false;
-            $endTime   = isset($ann['end_date']) ? self::parseAnnouncementDate($ann['end_date']) : false;
-            if ($startTime === false || $endTime === false || $endTime < $startTime) {
-                continue;
-            }
-
-            $title = isset($ann['title']) && is_string($ann['title']) ? force_balance_tags(wp_kses($this->limitAnnouncementString($ann['title'], 500), $this->allowedTitleHtmlTags)) : '';
-            $message = isset($ann['message']) && is_string($ann['message']) ? force_balance_tags(wp_kses($this->limitAnnouncementString($ann['message'], 20000), $this->allowedMessageHtmlTags)) : '';
-            if (trim(wp_strip_all_tags($title)) === '' && trim(wp_strip_all_tags($message)) === '') {
-                continue;
-            }
-
-            $priority = isset($ann['priority']) && is_string($ann['priority']) ? strtolower(trim($ann['priority'])) : 'low';
-            $priority = isset($this->priorityLevels[$priority]) ? $priority : 'low';
-            $type     = isset($ann['type']) && in_array($ann['type'], array('important', 'offer'), true) ? $ann['type'] : 'general';
-            $sanitized = array(
-                'id' => $id,
-                'title' => $title,
-                'message' => $message,
-                'priority' => $priority,
-                'type' => $type,
-                'start_date' => gmdate('Y-m-d H:i:s', $startTime),
-                'end_date' => gmdate('Y-m-d H:i:s', $endTime),
-                'start_time_unix' => $startTime,
-                'end_time_unix' => $endTime,
-            );
-
-            if (isset($ann['menu_discount_percent']) && is_int($ann['menu_discount_percent'])
-                && $ann['menu_discount_percent'] >= 1 && $ann['menu_discount_percent'] <= 100) {
-                $sanitized['menu_discount_percent'] = $ann['menu_discount_percent'];
-            }
-            if ($type === 'offer') {
-                $discount = $this->getOfferPercentage($ann);
-                if ($discount > 0) {
-                    $sanitized['discount_percentage'] = $discount;
-                }
-            }
-
-            if (isset($ann['theme']) && is_string($ann['theme']) && array_key_exists($ann['theme'], $this->campaignThemes())) {
-                $sanitized['theme'] = $ann['theme'];
-            }
-
-            if (isset($ann['link']) && is_string($ann['link'])) {
-                $link = esc_url_raw($this->limitAnnouncementString(trim($ann['link']), 2048));
-                if ($link !== '') {
-                    $sanitized['link'] = $link;
-                }
-            }
-            if ( ! empty($sanitized['link']) && isset($ann['link_label']) && is_string($ann['link_label']) ) {
-                $sanitized['link_label'] = sanitize_text_field($this->limitAnnouncementString($ann['link_label'], 120));
-            }
-            if (array_key_exists('conditions', $ann)) {
-                if ( ! is_array($ann['conditions'])) {
-                    continue;
-                }
-
-                $operator = isset($ann['conditions']['operator']) && is_string($ann['conditions']['operator'])
-                    ? strtolower(trim($ann['conditions']['operator']))
-                    : '';
-                $rules = array();
-
-                if (in_array($operator, array('and', 'or'), true) && isset($ann['conditions']['rules']) && is_array($ann['conditions']['rules'])) {
-                    foreach ($ann['conditions']['rules'] as $ruleKey => $ruleValue) {
-                        if (is_string($ruleKey) && is_scalar($ruleValue) && is_numeric($ruleValue)) {
-                            $rules[sanitize_key($ruleKey)] = (int)$ruleValue;
-                        }
-                    }
-                }
-
-                if ( ! in_array($operator, array('and', 'or'), true) || empty($rules)) {
-                    continue;
-                }
-
-                $sanitized['conditions'] = array('operator' => $operator, 'rules' => $rules);
-            }
-
-            $usedIds[$id] = true;
-            $sanitizedAnnouncements[] = $sanitized;
-        }
-
-        return $sanitizedAnnouncements;
+        return $this->feed()->sanitizeAnnouncements($announcements);
     }
 
     /**
@@ -1168,16 +923,7 @@ class PluginAnnouncements
      */
     public static function parseAnnouncementDate($value)
     {
-        if ( ! is_string($value) || ! preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $value)) {
-            return false;
-        }
-        $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, new \DateTimeZone('UTC'));
-        return $date && $date->format('Y-m-d H:i:s') === $value ? $date->getTimestamp() : false;
-    }
-
-    private function limitAnnouncementString($value, $maxLength)
-    {
-        return function_exists('mb_substr') ? mb_substr($value, 0, $maxLength, 'UTF-8') : substr($value, 0, $maxLength);
+        return AnnouncementFeed::parseAnnouncementDate($value);
     }
 
     /**
@@ -1188,14 +934,29 @@ class PluginAnnouncements
      */
     public function isCurrentTimeBetweenAnyEnabledAnnouncementTime()
     {
-        if ( ! self::isShowAnnouncementsEnabled() ) {
-            return false;
-        }
+        return $this->hasCurrentAnnouncement($this->getAnnouncementsFromTheFeed());
+    }
 
+    /**
+     * Give an enabled campaign priority while the normal banner or history request warms the feed.
+     *
+     * @return bool
+     */
+    public function shouldDeferLowerPriorityNotice()
+    {
+        $announcements = $this->getEnabledAnnouncements(false);
+
+        return $announcements === null || $this->hasCurrentAnnouncement($announcements);
+    }
+
+    /**
+     * @param array $feedAnnouncements
+     *
+     * @return bool
+     */
+    private function hasCurrentAnnouncement($feedAnnouncements)
+    {
         $currentTime = current_time('timestamp', true);
-
-        // Get announcements
-        $feedAnnouncements = $this->getAnnouncementsFromTheFeed();
 
         foreach ( $feedAnnouncements as $ann ) {
             $startTime = isset($ann['start_time_unix']) ? (int)$ann['start_time_unix'] : 0;
@@ -1309,50 +1070,7 @@ class PluginAnnouncements
      */
     private function getShowableAnnouncements($announcements, &$includingSnoozed)
     {
-        $includingSnoozed = array();
-        if ( empty($announcements) ) {
-            return array();
-        }
-
-        $settingsAdmin = new SettingsAdmin();
-        $settings      = $settingsAdmin->getOption('announcements');
-        $now           = current_time('timestamp', true);
-        $byPriority    = array('high' => array(), 'medium' => array(), 'low' => array());
-
-        foreach ($announcements as $ann) {
-            $id = isset($ann['id']) ? (string)$ann['id'] : '';
-            if ($id === '' || (empty($ann['title']) && empty($ann['message'])) || ! empty($settings['list'][$id]['seen'])) {
-                continue;
-            }
-
-            if (isset($_COOKIE[self::getSnoozeCookieName($id)])) {
-                continue;
-            }
-
-            $start = isset($ann['start_time_unix']) ? (int)$ann['start_time_unix'] : 0;
-            $end   = isset($ann['end_time_unix']) ? (int)$ann['end_time_unix'] : 0;
-            if ($start <= 0 || $now < $start || $now > $end) {
-                continue;
-            }
-
-            $conditions = isset($ann['conditions']) ? $ann['conditions'] : array();
-            if ( ! self::isMatchForExtraConditions($conditions, Plugin::getPluginUsageData($conditions)) ) {
-                continue;
-            }
-
-            $snoozed = isset($settings['list'][$id]['snoozed']) ? (int)$settings['list'][$id]['snoozed'] : 0;
-            if ($snoozed > $now) {
-                $ann['snoozed']     = $snoozed;
-                $includingSnoozed[] = $ann;
-                continue;
-            }
-
-            $priority                = isset($ann['priority'], $byPriority[$ann['priority']]) ? $ann['priority'] : 'low';
-            $byPriority[$priority][] = $ann;
-            $includingSnoozed[]      = $ann;
-        }
-
-        return array_merge($byPriority['high'], $byPriority['medium'], $byPriority['low']);
+        return AnnouncementFeed::getShowableAnnouncements($announcements, $includingSnoozed, array(__CLASS__, 'getSnoozeCookieName'));
     }
 
     /**
@@ -1457,52 +1175,7 @@ class PluginAnnouncements
      */
     public static function isMatchForExtraConditions($conditions, $pluginUsageData)
     {
-        // No conditions means that the announcement has no additional usage
-        // restrictions. A present but malformed block is rejected below.
-        if (empty($conditions)) {
-            return true;
-        }
-
-        // Check if the condition format is valid
-        if ( ! isset($conditions['operator'], $conditions['rules']) || ! is_array($conditions['rules']) ) {
-            return false; // Invalid structure, return false
-        }
-
-        $operator         = $conditions['operator'];  // "and" or "or"
-        $rules            = $conditions['rules'];     // List of conditions
-
-        $conditionResults = array();                  // Array to store evaluation results
-
-        // Loop through each rule and evaluate it
-        foreach ( $rules as $key => $expectedValue ) {
-            // If the user data does not have this key, consider it a failed condition
-            if ( ! isset($pluginUsageData[$key]) ) {
-                if ($operator === 'and') {
-                    return false; // At least a condition failed, and the "and" operator is used, thus return false directly
-                }
-
-                $conditionResults[] = false;
-
-                continue; // Move to the next rule
-            }
-
-            $actualValue   = $pluginUsageData[$key]; // The value from the usage data
-            $actualValue   = is_numeric($actualValue)   ? (int) $actualValue   : $actualValue;
-
-            $expectedValue = is_numeric($expectedValue) ? (int) $expectedValue : $expectedValue;
-
-            // Evaluate the condition based on comparison
-            $conditionResults[] = $actualValue >= $expectedValue;
-        }
-
-        // Determine the final result based on the operator
-        if ($operator === 'and') {
-            return ! in_array(false, $conditionResults); // No `false` values → true
-        } elseif ($operator === 'or') {
-            return in_array(true, $conditionResults);    // At least one `true` → true
-        }
-
-        return false; // Default to false if operator is invalid
+        return AnnouncementFeed::isMatchForExtraConditions($conditions, $pluginUsageData);
     }
 
 
@@ -1613,7 +1286,7 @@ class PluginAnnouncements
         }
 
         // Not relevant for this page
-        if ( ! $this->_showOnCurrentAdminPage() ) {
+        if ( ! $this->shouldRenderFeedBanner() ) {
             return;
         }
 
@@ -1727,21 +1400,8 @@ class PluginAnnouncements
      */
     public function updateAnnouncementsSettings($settingName, $settingValue)
     {
-        $settingsAdminClass = new SettingsAdmin();
-
-        $currentAnnouncements = $settingsAdminClass->getOption('announcements') ?: array();
-
-        $currentAnnouncements['global'][$settingName] = $settingValue;
-
-        if ($settingName === 'enabled') {
-            $currentAnnouncements['global']['never_show_any'] = (int)$settingValue === 1 ? 0 : 1;
-        }
-
-        if ( empty($currentAnnouncements['global']['never_show_any']) ) {
-            unset($currentAnnouncements['global']['off_source']);
-        }
-
-        $settingsAdminClass->updateOption('announcements', MiscArray::filterList($currentAnnouncements));
+        require_once __DIR__ . '/AnnouncementPreferences.php';
+        AnnouncementPreferences::updateGlobal($settingName, $settingValue);
     }
 
     /**
@@ -1924,7 +1584,7 @@ class PluginAnnouncements
     public function displayJsFooter()
     {
         // Not relevant for this page
-        if ( ! empty($this->bundledAnnouncement) || ! $this->_showOnCurrentAdminPage() ) {
+        if ( ! empty($this->bundledAnnouncement) || ! $this->shouldRenderFeedBanner() ) {
             return;
         }
 
@@ -1962,8 +1622,9 @@ class PluginAnnouncements
                     border-color: transparent transparent #004567 transparent; /* Transparent sides, black bottom */
                 }
             </style>
+            <?php JqueryLoader::printReadyHelper(); ?>
             <script type="text/javascript">
-                jQuery(document).ready(function($) {
+                window.wpacuJqueryReady(function($) {
                     var ajaxUrl = '<?php echo admin_url('admin-ajax.php'); ?>',
                         nonce   = '<?php echo wp_create_nonce(Plugin::getConfig('id') . '_announcements_nonce'); ?>';
 

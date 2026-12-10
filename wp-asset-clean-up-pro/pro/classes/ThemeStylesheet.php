@@ -106,10 +106,18 @@ class ThemeStylesheet
         <?php
     }
 
-    /** @return void */
+    /**
+     * @return void
+     */
     public static function enqueue()
     {
-        if (wp_script_is(OwnAssets::$ownAssets['scripts']['script_core']['handle'], 'enqueued') || wp_script_is(OwnAssets::$ownAssets['scripts']['script_core']['handle'], 'done')) {
+        if ( ! isset(OwnAssets::$ownAssets['scripts']['script_core']) ) {
+            return;
+        }
+
+        $handle = OwnAssets::$ownAssets['scripts']['script_core']['handle'];
+
+        if (wp_script_is($handle, 'enqueued') || wp_script_is($handle, 'done')) {
             wp_enqueue_script('wpacu-theme-stylesheet-confirm', plugins_url(self::SCRIPT, WPACU_PLUGIN_FILE), array(), OwnAssets::assetVer(self::SCRIPT), true);
         }
     }

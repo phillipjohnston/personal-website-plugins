@@ -488,7 +488,7 @@ $hasAdditionalAccess = ($selectedRoleCount + $selectedUserCount) > 0;
     /*
      * [START] Access Control live summary
      */
-    ;(function ($) {
+    ;(window.wpacuJqueryReady || window.jQuery)(function ($) {
         'use strict';
 
         function wpacuInitAccessControlSummary() {
@@ -585,7 +585,7 @@ $hasAdditionalAccess = ($selectedRoleCount + $selectedUserCount) > 0;
         }
 
         $(wpacuInitAccessControlSummary);
-    })(jQuery);
+    });
     /*
      * [END] Access Control live summary
      */
@@ -593,7 +593,7 @@ $hasAdditionalAccess = ($selectedRoleCount + $selectedUserCount) > 0;
     /*
      * [START] Access Control dropdown layering and add confirmation
      */
-    ;(function ($) {
+    ;(window.wpacuJqueryReady || window.jQuery)(function ($) {
         'use strict';
 
         function wpacuInitAccessControlEnhancements() {
@@ -811,7 +811,7 @@ $hasAdditionalAccess = ($selectedRoleCount + $selectedUserCount) > 0;
         }
 
         $(wpacuInitAccessControlEnhancements);
-    })(jQuery);
+    });
     /*
      * [END] Access Control dropdown layering and add confirmation
      */

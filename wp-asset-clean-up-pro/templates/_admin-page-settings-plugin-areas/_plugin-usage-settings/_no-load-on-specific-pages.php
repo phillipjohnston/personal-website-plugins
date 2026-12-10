@@ -376,7 +376,7 @@ $featureDescriptions = array(
 </main>
 
 <script>
-(function ($) {
+(window.wpacuJqueryReady || window.jQuery)(function ($) {
     'use strict';
 
     if (typeof window.wpacuPageExclusionsUseEffects !== 'boolean') {
@@ -858,5 +858,5 @@ $featureDescriptions = array(
     setEffectsState();
     updateFullBypassCount();
     updateRuleList();
-}(window.jQuery));
+});
 </script>

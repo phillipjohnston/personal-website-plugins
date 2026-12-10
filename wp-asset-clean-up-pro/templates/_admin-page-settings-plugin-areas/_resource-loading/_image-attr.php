@@ -596,7 +596,7 @@ $hasSameSourceGroups = count($allSources) !== count(array_unique($allSources));
 <script>
     var wpacuPluginId = '<?php echo esc_js(WPACU_PLUGIN_ID); ?>';
 
-    jQuery(document).ready(function ($) {
+    (window.wpacuJqueryReady || window.jQuery)(function ($) {
         'use strict';
 
         var $wrap = $('#wpacu-image-attributes-rules');

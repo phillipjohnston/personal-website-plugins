@@ -7,8 +7,6 @@ use WpAssetCleanUp\FileSystem;
 use WpAssetCleanUp\Misc;
 use WpAssetCleanUp\OptimiseAssets;
 use WpAssetCleanUp\OptimiseAssets\OptimizeCommon;
-use WpAssetCleanUp\OptimiseAssets\OptimizeCss;
-use WpAssetCleanUp\OptimiseAssets\OptimizeJs;
 
 /**
  * Class Plugin
@@ -185,56 +183,48 @@ SQL;
 	    }
     }
 
-	/**
-	 * This is usually triggered when the plugin is deactivated
-	 * If the caching directory doesn't have any CSS/JS left, it will clear itself
-	 * The admin might want to clear all traces of the plugin
-	 * If the plugin is re-activated, the caching directory will be re-created automatically
-	 */
-	public static function removeCacheDirWithoutAssets()
+    /**
+     * On deactivation, remove cache scaffolding only after checking the whole site's cache.
+     * Cached HTML can still reference combined files or individual assets nested under item/.
+     *
+     * @return void
+     */
+    public static function removeCacheDirWithoutAssets()
     {
-	    $pathToCacheDir    = WP_CONTENT_DIR . OptimizeCommon::getRelPathPluginCacheDir();
+        $cacheDir = rtrim(WP_CONTENT_DIR . OptimizeCommon::getRelPathPluginCacheDir(), '/');
 
-	    if (! is_dir($pathToCacheDir)) {
-	        return;
+        if ( is_link($cacheDir) || ! is_dir($cacheDir) ) {
+            return;
         }
 
-	    $pathToCacheDirCss = WP_CONTENT_DIR . OptimizeCss::getRelPathCssCacheDir();
-	    $pathToCacheDirJs  = WP_CONTENT_DIR . OptimizeJs::getRelPathJsCacheDir();
+        $pathsToRemove = array();
 
-	    $allCssFiles = glob( $pathToCacheDirCss . '**/*.css' );
-	    $allJsFiles  = glob( $pathToCacheDirJs . '**/*.js' );
+        try {
+            $directory = new \RecursiveDirectoryIterator($cacheDir, \FilesystemIterator::SKIP_DOTS);
+            $entries   = new \RecursiveIteratorIterator($directory, \RecursiveIteratorIterator::CHILD_FIRST);
 
-	    // Only valid when there's no CSS or JS (not one single file) there
-	    if ( count( $allCssFiles ) === 0 && count( $allJsFiles ) === 0 ) {
-		    $dirItems = new \RecursiveDirectoryIterator( $pathToCacheDir );
-
-            $allItemDirs = array();
-
-		    $allDirs = array($pathToCacheDir);
-
-		    // First, remove the files
-		    foreach ( new \RecursiveIteratorIterator( $dirItems, \RecursiveIteratorIterator::SELF_FIRST,
-				    \RecursiveIteratorIterator::CATCH_GET_CHILD ) as $item) {
-		        if (is_dir($item)) {
-                    $allItemDirs[] = $item;
-		            $allDirs[] = $item;
-                } else {
-		            @unlink($item);
+            foreach ($entries as $entry) {
+                if ($entry->isLink() || ($entry->isFile() && in_array(strtolower($entry->getExtension()), array('css', 'js'), true))) {
+                    return;
                 }
-		    }
 
-            if ( ! empty($allItemDirs) ) {
-	            usort( $allDirs, static function( $a, $b ) {
-		            return strlen( $b ) - strlen( $a );
-	            } );
-
-	            // Then, remove the empty dirs in descending order (up to the root)
-	            foreach ($allDirs as $dir) {
-		            Misc::rmDir($dir);
-	            }
+                $pathsToRemove[] = $entry->getPathname();
             }
-	    }
+        } catch (\UnexpectedValueException $error) {
+            // An unreadable directory may contain published assets. Keep the cache intact.
+            return;
+        }
+
+        // Remove only entries we inspected, children before parents. Newly published files stay in place.
+        foreach ($pathsToRemove as $path) {
+            if (is_dir($path)) {
+                @rmdir($path);
+            } else {
+                @unlink($path);
+            }
+        }
+
+        @rmdir($cacheDir);
     }
 
 	/**

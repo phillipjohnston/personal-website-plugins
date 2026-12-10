@@ -79,7 +79,7 @@ $postTypesList = get_post_types(array('public'=>true));
                         <p><strong><?php esc_html_e('The edit-screen manager is hidden.', 'wp-asset-clean-up'); ?></strong> <?php esc_html_e('Enable it above to configure loading and post-type exclusions. The dedicated Dashboard manager remains available.', 'wp-asset-clean-up'); ?></p>
                     </div>
 <script>
-jQuery(function ($) {
+(window.wpacuJqueryReady || window.jQuery)(function ($) {
     $('#wpacu_plugins_manager_show_meta_box').on('change.wpacuPluginLocations', function () {
         window.wpacuAnimateSettingsPanel($('#wpacu-pm-editor-options'), this.checked);
         window.wpacuAnimateSettingsPanel($('#wpacu-pm-editor-hidden'), !this.checked);

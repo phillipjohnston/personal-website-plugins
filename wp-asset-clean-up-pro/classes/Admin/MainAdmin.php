@@ -281,8 +281,9 @@ class MainAdmin
 			return;
 		}
 		?>
+		<?php JqueryLoader::printReadyHelper(); ?>
 		<script type="text/javascript" >
-            jQuery(document).ready(function($) {
+            window.wpacuJqueryReady(function($) {
                 let wpacuDataToSend = {
                     'action': '<?php echo WPACU_PLUGIN_ID.'_fetch_active_plugins_icons'; ?>',
                     'wpacu_nonce': '<?php echo wp_create_nonce('wpacu_fetch_active_plugins_icons'); ?>'

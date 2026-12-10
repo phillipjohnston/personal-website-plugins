@@ -4,6 +4,7 @@
 namespace WpAssetCleanUp;
 
 use WpAssetCleanUp\Admin\SettingsAdmin;
+use WpAssetCleanUp\OptimiseAssets\CacheClearBatch;
 use WpAssetCleanUp\OptimiseAssets\OptimizeCommon;
 
 /**
@@ -1706,6 +1707,20 @@ SQL;
 	    if (! Menu::userCanAccessPlugin()) {
 	        echo 'Error: Not enough privileges to clear the cache.';
 	        exit();
+        }
+
+        if (isset($_POST['wpacu_batch']) && $_POST['wpacu_batch'] === '1') {
+            $job = isset($_POST['wpacu_job']) && is_string($_POST['wpacu_job']) ? $_POST['wpacu_job'] : '';
+            // Third-party cache hooks can print diagnostics. Keep the AJAX response valid JSON.
+            ob_start();
+            try {
+                $progress = CacheClearBatch::advance($job);
+            } catch (\RuntimeException $error) {
+                ob_end_clean();
+                wp_send_json_error($error->getMessage());
+            }
+            ob_end_clean();
+            wp_send_json_success($progress);
         }
 
 		OptimizeCommon::clearCache();

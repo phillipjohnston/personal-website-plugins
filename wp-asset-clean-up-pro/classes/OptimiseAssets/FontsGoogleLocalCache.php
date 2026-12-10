@@ -691,6 +691,18 @@ class FontsGoogleLocalCache
             $defaultUrl = content_url(OptimizeCommon::getRelPathPluginCacheDir() . 'google-fonts/');
         }
 
+        // Cron and CLI can see an HTTP request even when WordPress serves this site over HTTPS.
+        if (strncmp($defaultUrl, 'http://', 7) === 0) {
+            $home = wp_parse_url((string) get_option('home'));
+            $root = wp_parse_url($defaultUrl);
+
+            if (isset($home['scheme'], $home['host'], $root['host']) && $home['scheme'] === 'https'
+                && strcasecmp($home['host'], $root['host']) === 0
+                && (isset($home['port']) ? $home['port'] : null) === (isset($root['port']) ? $root['port'] : null)) {
+                $defaultUrl = set_url_scheme($defaultUrl, 'https');
+            }
+        }
+
         $url = apply_filters('wpacu_google_fonts_local_cache_root_url', $defaultUrl);
         return rtrim((string) $url, '/') . '/';
     }

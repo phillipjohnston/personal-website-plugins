@@ -71,12 +71,14 @@ if (! isset($wpacuMasterBox)) { return; }
         observer.observe(input, {attributes: true, attributeFilter: ['disabled', 'data-wpacu-master-ready']});
         if (spinner) { observer.observe(spinner, {attributes: true, attributeFilter: ['class']}); }
         // Plugins Manager can also be rendered without the shared loader.
-        if (isPluginsManager && window.jQuery) {
-            window.jQuery(document).on('ajaxComplete.wpacuMasterStatus', function (event, xhr, settings) {
-                var key = 'wpacu_setting_key=' + encodeURIComponent(input.getAttribute('data-wpacu-setting'));
-                if (typeof settings.data === 'string' && settings.data.split('&').indexOf(key) !== -1) {
-                    finishWhenReady();
-                }
+        if (isPluginsManager && (window.wpacuJqueryReady || window.jQuery)) {
+            (window.wpacuJqueryReady || window.jQuery)(function ($) {
+                $(document).on('ajaxComplete.wpacuMasterStatus', function (event, xhr, settings) {
+                    var key = 'wpacu_setting_key=' + encodeURIComponent(input.getAttribute('data-wpacu-setting'));
+                    if (typeof settings.data === 'string' && settings.data.split('&').indexOf(key) !== -1) {
+                        finishWhenReady();
+                    }
+                });
             });
         }
         button.addEventListener('click', function () {

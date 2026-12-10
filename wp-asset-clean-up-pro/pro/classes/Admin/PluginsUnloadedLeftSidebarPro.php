@@ -132,6 +132,7 @@ class PluginsUnloadedLeftSidebarPro
     public function adminFooter()
     {
         ?>
+        <?php \WpAssetCleanUp\Admin\JqueryLoader::printReadyHelper(); ?>
         <script>
             <?php
             if ($this->showOverlay) {
@@ -183,7 +184,7 @@ class PluginsUnloadedLeftSidebarPro
             }
             ?>
 
-            jQuery(document).ready(function($) {
+            window.wpacuJqueryReady(function($) {
                 var wpacuCurrentUrl = window.location.href;
 
                 if (wpacuCurrentUrl.includes('?')) {

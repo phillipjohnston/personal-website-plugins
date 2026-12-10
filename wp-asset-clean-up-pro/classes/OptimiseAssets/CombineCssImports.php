@@ -87,10 +87,20 @@ class CombineCssImports extends \MatthiasMullieWpacu\Minify\Minify
     {
         $offset  = 0;
         $prefix  = '';
-        $pattern = '~\G(\s*)@import\s+(?:url\(\s*(["\']?)([a-z0-9_./-]+\.css)\2\s*\)|(["\'])([a-z0-9_./-]+\.css)\4)\s*;~i';
+        $pattern = '~\G@import\s+(?:url\(\s*(["\']?)([a-z0-9_./-]+\.css)\1\s*\)|(["\'])([a-z0-9_./-]+\.css)\3)\s*;~i';
 
-        while (preg_match($pattern, $content, $match, 0, $offset)) {
-            $relative = isset($match[5]) ? $match[5] : $match[3];
+        while (true) {
+            // Comments may precede @import, e.g. the header of a child theme's style.css.
+            $start  = $offset;
+            $offset = self::skipWhitespaceAndComments($content, $offset);
+            if ( ! preg_match($pattern, $content, $match, 0, $offset) ) {
+                $offset = $start;
+                break;
+            }
+
+            $leading = substr($content, $start, $offset - $start);
+
+            $relative = isset($match[4]) ? $match[4] : $match[2];
             if ($source === '' || $relative[0] === '/') {
                 return false;
             }
@@ -101,7 +111,7 @@ class CombineCssImports extends \MatthiasMullieWpacu\Minify\Minify
                 return false;
             }
 
-            $child = $this->load($path);
+            $child = self::stripUtf8Charset($this->load($path));
             if (OptimizeCss::hasImportRule($child)) {
                 $child = $this->combineImports($path, $child, $parents + array($canonical => true));
                 if ($child === false) {
@@ -112,8 +122,7 @@ class CombineCssImports extends \MatthiasMullieWpacu\Minify\Minify
             if (stripos($child, '@namespace') !== false || stripos($child, '@charset') !== false) {
                 return false;
             }
-            $child   = $this->importFiles($path, $child);
-            $prefix .= $match[1] . $this->move($this->getPathConverter($path, $source), $child);
+            $prefix .= $leading . $this->relocateStylesheet($path, $source, $child);
             $offset += strlen($match[0]);
         }
 
@@ -122,6 +131,50 @@ class CombineCssImports extends \MatthiasMullieWpacu\Minify\Minify
             return false;
         }
         return $prefix . $rest;
+    }
+
+    /**
+     * A loop instead of a repeated regex group: PCRE without JIT (e.g. PHP 5.6)
+     * can run out of stack on a long run of whitespace and comments.
+     *
+     * @param string $css
+     * @param int $offset
+     *
+     * @return int The offset of the first byte that is neither whitespace nor inside a comment.
+     */
+    private static function skipWhitespaceAndComments($css, $offset)
+    {
+        $length = strlen($css);
+
+        while ($offset < $length) {
+            $offset += strspn($css, " \t\n\r\f", $offset);
+
+            if (substr($css, $offset, 2) !== '/*') {
+                break;
+            }
+
+            $end = strpos($css, '*/', $offset + 2);
+            if ($end === false) {
+                break;
+            }
+
+            $offset = $end + 2;
+        }
+
+        return $offset;
+    }
+
+    /**
+     * The combined file is UTF-8, so a leading UTF-8 @charset rule is redundant there.
+     * Any other character encoding still prevents the import from being combined.
+     *
+     * @param string $css
+     *
+     * @return string
+     */
+    private static function stripUtf8Charset($css)
+    {
+        return preg_replace('~^@charset\s+(["\'])utf-8\1\s*;~i', '', (string) $css, 1);
     }
 
 	/**
@@ -204,13 +257,58 @@ class CombineCssImports extends \MatthiasMullieWpacu\Minify\Minify
      */
     public function resolveStylesheet($source, $css, $target = null, $parents = array())
     {
-        $resolved = $this->combineImports($source, $css, $parents + array(realpath($source) => true));
+        // A UTF-8 BOM marks the start of the source file, not a token in the combined CSS.
+        $content = self::stripUtf8Charset(strncmp($css, "\xEF\xBB\xBF", 3) === 0 ? substr($css, 3) : $css);
+        $resolved = $this->combineImports($source, $content, $parents + array(realpath($source) => true));
         if ($resolved === false) {
             return $css;
         }
 
-        $resolved = $this->importFiles($source, $resolved);
-        return $this->move($this->getPathConverter($source, $target ?: $source), $resolved);
+        return $this->relocateStylesheet($source, $target ?: $source, $resolved);
+    }
+
+    /**
+     * Embed and rebase references in CSS while copying comment bytes verbatim.
+     *
+     * @param string $source
+     * @param string $target
+     * @param string $css
+     *
+     * @return string
+     */
+    private function relocateStylesheet($source, $target, $css)
+    {
+        $hasUrlOrImport = stripos($css, 'url(') !== false || stripos($css, '@import') !== false;
+
+        if ( ! $hasUrlOrImport && $source === $target ) {
+            return $css;
+        }
+
+        $converter = $this->getPathConverter($source, $target);
+
+        if ($source !== $target) {
+            $css = CssUrlRewriter::rewriteRelativeImageSetStrings($css, static function ($url) use ($converter, $source) {
+                $pathLength = strcspn($url, '?#');
+                $path       = $pathLength ? substr($url, 0, $pathLength) : basename($source);
+                return $converter->convert($path) . substr($url, $pathLength);
+            });
+        }
+
+        if ( ! $hasUrlOrImport ) {
+            return $css;
+        }
+
+        $result = '';
+
+        foreach (CssUrlRewriter::splitComments($css) as $isComment => $part) {
+            if ( ! $isComment && (stripos($part, 'url(') !== false || stripos($part, '@import') !== false)) {
+                $part = $this->move($converter, $this->importFiles($source, $part));
+            }
+
+            $result .= $part;
+        }
+
+        return $result;
     }
 
 	/**

@@ -5,7 +5,7 @@
     if (window.frameElement && window.frameElement.id === 'wpacu-frontend-manager-frame') {
         // A mapped public domain can differ from site_url(). Use the actual
         // parent's origin and query string for collection and form submission.
-        var pageUrl = window.parent.location.href.split('#')[0];
+        var pageUrl = (window.frameElement.dataset.wpacuWorkspaceUrl || window.parent.location.href).split('#')[0];
         window.wpacu_object.frontend_manager_url = pageUrl;
         window.wpacu_object.page_url = pageUrl;
         document.querySelector('base').href = pageUrl;
@@ -90,8 +90,11 @@
                         updateStatus();
                     }
                     assetsForm.addEventListener('submit', function () { leaving = true; });
+                    window.addEventListener('wpacu-workspace-stay', function () { leaving = false; });
                     Array.prototype.forEach.call(document.querySelectorAll('[data-wpacu-manager-tab]'), function (tab) {
                         tab.addEventListener('click', function (event) {
+                            if (event.defaultPrevented || event.button !== 0 || event.ctrlKey
+                                || event.metaKey || event.shiftKey || event.altKey) { return; }
                             if (hasChanges() && !window.confirm(window.wpacu_object.frontend_unsaved_changes)) {
                                 event.preventDefault();
                             } else { leaving = true; }
@@ -104,6 +107,11 @@
                 document.addEventListener('click', function (event) {
                     var link = event.target.closest ? event.target.closest('a[href]') : null;
                     if (!link || event.defaultPrevented) {
+                        return;
+                    }
+                    var switchTab = window.frameElement.parentNode.wpacuSwitchWorkspace;
+                    if (switchTab && link.hasAttribute('data-wpacu-manager-tab')) {
+                        switchTab(event);
                         return;
                     }
                     var href = link.getAttribute('href');
@@ -165,6 +173,141 @@
                 pageObserver.observe(section);
             });
         }
+
+        // Switch the editor in this frame and leave the theme document at its current scroll position.
+        var savedEntry = history.state && history.state.wpacuWorkspace;
+        var workspaceIndex = savedEntry ? savedEntry.index : 0;
+        var pendingTab = null;
+        var restoringEntry = null;
+        function historyEntry(url, workspace, index) {
+            return Object.assign({}, window.history.state, {
+                wpacuWorkspace: {url: url, workspace: workspace, index: index}
+            });
+        }
+        function switchTab(event) {
+            var tab = event.target.closest && event.target.closest('a[data-wpacu-manager-tab]');
+            if (!tab || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || !window.fetch || !window.AbortController || !window.crypto || !frame.hasAttribute('srcdoc')) { return; }
+            var destination = new URL(restoringEntry ? restoringEntry.url : tab.href);
+            if (destination.origin !== location.origin || destination.pathname !== location.pathname) { return; }
+            event.preventDefault();
+            if (pendingTab) { return; }
+            var oldTab = frame.contentDocument.querySelector('[data-wpacu-manager-tab][aria-current="page"]');
+            if (!oldTab) { location.assign(destination.href); return; }
+            var entry = restoringEntry;
+            var focusTab = event.detail === 0 && !entry;
+            var workspace = tab.getAttribute('data-wpacu-manager-tab');
+            var initialUrl = location.href;
+            var index = workspaceIndex;
+            var ticket = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (n) {
+                return ('0' + n.toString(16)).slice(-2);
+            }).join('');
+            var request = new AbortController();
+            pendingTab = request;
+            oldTab.removeAttribute('aria-busy');
+            tab.setAttribute('aria-busy', 'true');
+            request.signal.addEventListener('abort', function () { tab.removeAttribute('aria-busy'); });
+            frame.setAttribute('aria-busy', 'true');
+            frame.inert = true;
+            fetch(destination.href, {credentials: 'same-origin', cache: 'no-store', mode: 'same-origin', signal: request.signal,
+                headers: {'X-WPACU-Workspace-Request': ticket}
+            }).then(function (response) {
+                // A fresh document policy (for example a per-request CSP nonce) needs native navigation.
+                if (!response.ok || response.redirected || response.headers.has('Content-Security-Policy')) {
+                    throw new Error('Use page navigation');
+                }
+                return response.text();
+            }).then(function (html) {
+                if (request.signal.aborted) { return; }
+                var page = document.createElement('template');
+                page.innerHTML = html;
+                var incoming = page.content.querySelector('[data-wpacu-frontend-frame-host] > iframe[data-wpacu-workspace-request="' + ticket + '"]');
+                if (!incoming || !incoming.hasAttribute('srcdoc') || page.content.querySelector('meta[http-equiv="Content-Security-Policy" i]')) {
+                    throw new Error('Manager unavailable');
+                }
+                // A fresh iframe avoids a second (nested) session-history entry for the srcdoc change.
+                var next = frame.cloneNode(false);
+                next.title = incoming.title;
+                next.dataset.wpacuWorkspaceUrl = destination.href;
+                next.srcdoc = incoming.getAttribute('srcdoc');
+                // Keep the clicked tab and its spinner painted while the new editor loads its own assets.
+                var previous = frame;
+                var frameId = previous.id;
+                previous.removeAttribute('id');
+                host.style.setProperty('position', 'relative', 'important');
+                next.style.setProperty('position', 'absolute', 'important');
+                next.style.setProperty('inset', '0 auto auto 0', 'important');
+                next.style.setProperty('visibility', 'hidden', 'important');
+                function discardNext() {
+                    next.remove();
+                    previous.id = frameId;
+                    host.style.removeProperty('position');
+                }
+                request.signal.addEventListener('abort', discardNext, {once: true});
+                return new Promise(function (resolve) {
+                    next.addEventListener('load', resolve, {once: true});
+                    host.appendChild(next);
+                }).then(function () {
+                    if (request.signal.aborted) { return; }
+                    request.signal.removeEventListener('abort', discardNext);
+                    if (!entry) {
+                        history.replaceState(historyEntry(initialUrl, oldTab.dataset.wpacuManagerTab, index), '', initialUrl);
+                        history.pushState(historyEntry(destination.href, workspace, index + 1), '', destination.href);
+                    }
+                    workspaceIndex = entry ? entry.index : index + 1;
+                    var shortcut = document.querySelector('#wp-admin-bar-assetcleanup-optimize-page a');
+                    var newShortcut = page.content.querySelector('#wp-admin-bar-assetcleanup-optimize-page a');
+                    if (shortcut && newShortcut) { shortcut.setAttribute('href', newShortcut.getAttribute('href')); }
+                    frame = next;
+                    next.inert = false;
+                    next.removeAttribute('aria-busy');
+                    delete next.dataset.wpacuWorkspaceUrl;
+                    next.style.removeProperty('position');
+                    next.style.removeProperty('inset');
+                    next.style.removeProperty('visibility');
+                    host.style.removeProperty('position');
+                    previous.remove();
+                    pendingTab = null;
+                    next.addEventListener('load', observeFrame);
+                    observeFrame();
+                    if (focusTab) {
+                        var active = next.contentDocument.querySelector('[data-wpacu-manager-tab][aria-current="page"]');
+                        if (active) { active.focus({preventScroll: true}); }
+                    }
+                });
+            }).catch(function () {
+                if (request.signal.aborted) { return; }
+                pendingTab = null;
+                tab.removeAttribute('aria-busy');
+                frame.inert = false;
+                frame.removeAttribute('aria-busy');
+                if (entry) { location.reload(); }
+                else { location.assign(destination.href); }
+            });
+        }
+        host.wpacuSwitchWorkspace = switchTab;
+        window.addEventListener('popstate', function (event) {
+            var entry = event.state && event.state.wpacuWorkspace;
+            // History can return to the still-visible editor before the other tab finishes loading.
+            if (pendingTab) {
+                pendingTab.abort();
+                pendingTab = null;
+                frame.inert = false;
+                frame.removeAttribute('aria-busy');
+                frame.contentWindow.dispatchEvent(new Event('wpacu-workspace-stay'));
+            }
+            if (!entry || entry.index === workspaceIndex) { return; }
+            var tabs = frame.contentDocument.querySelectorAll('[data-wpacu-manager-tab]');
+            var tab = Array.prototype.find.call(tabs, function (link) {
+                return link.dataset.wpacuManagerTab === entry.workspace;
+            });
+            if (!tab) { location.reload(); return; }
+            // Run the same editor confirmation as a click before replacing an unsaved form.
+            restoringEntry = entry;
+            tab.click();
+            restoringEntry = null;
+            if (!pendingTab) { history.go(workspaceIndex - entry.index); }
+        });
 
         var resizeObserver;
         var scheduled = false;

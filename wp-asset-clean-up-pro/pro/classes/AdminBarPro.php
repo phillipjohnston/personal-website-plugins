@@ -38,6 +38,10 @@ class AdminBarPro
      */
     public static function addExtraInlineCss()
     {
+        if (is_admin() && ! self::getFilteredPlugins()) {
+            return;
+        }
+
         ?>
         <style <?php echo Misc::getStyleTypeAttribute(); ?> data-wpacu-own-inline-style="true">
         /* ===========================================================

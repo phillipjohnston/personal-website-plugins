@@ -237,7 +237,10 @@ class MainPro
 		add_filter('wpacu_filter_scripts_list_unload',         array($this, 'filterAssets'));
 		add_filter('wpacu_filter_scripts_list_load_exception', array($this, 'filterAssets'));
 
-		add_filter('wpacu_object_data',                        array(__CLASS__, 'wpacuObjectData'));
+        // The Dashboard term editor registers this callback when it displays the manager.
+        if ( ! is_admin() ) {
+            add_filter('wpacu_object_data', array(__CLASS__, 'wpacuObjectData'));
+        }
 
 		if (wpacuIsDefinedConstant('WPACU_ALLOW_ONLY_UNLOAD_RULES')) {
 		    return; // stop here, do not do any alteration to the LINK/SCRIPT tags as only the unloading rules are allowed
@@ -962,23 +965,10 @@ class MainPro
      */
     public static function isTaxonomyEditPage()
     {
-        static $isTaxonomyEditPage;
+        $screen = \get_current_screen();
 
-        if ($isTaxonomyEditPage !== null) {
-            return $isTaxonomyEditPage;
-        }
-
-        $isTaxonomyEditPage = false;
-        $currentScreen       = \get_current_screen();
-
-        if ( $currentScreen &&
-             ! empty($currentScreen->taxonomy) &&
-             strpos($currentScreen->id, 'edit') !== false
-        ) {
-            $isTaxonomyEditPage = true;
-        }
-
-        return $isTaxonomyEditPage;
+        // The list and the term editor share a screen ID. Only the editor renders the manager.
+        return $screen && $screen->base === 'term' && ! empty($screen->taxonomy);
     }
 
     /**

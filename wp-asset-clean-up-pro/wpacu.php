@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Asset CleanUp Pro: Page Speed Booster
  * Plugin URI: https://www.gabelivan.com/items/wp-asset-cleanup-pro/
- * Version: 1.2.8.9
+ * Version: 1.2.9.0
  * Requires at least: 4.7
  * Requires PHP: 5.6
  * Description: Prevent Chosen Scripts & Styles from loading to reduce HTTP Requests and get faster page load | Add "async" & "defer" attributes to loaded JS | Combine/Minify CSS/JS files
@@ -20,7 +20,7 @@ if ( ! defined('ABSPATH') ) {
 define('WPACU_PRO_NO_LITE_NEEDED',  true); // LITE parent plugin does not need to be active anymore (since 1.0.3)
 // [/wpacu_pro]
 
-define('WPACU_PRO_PLUGIN_VERSION', '1.2.8.9');
+define('WPACU_PRO_PLUGIN_VERSION', '1.2.9.0');
 
 // Make sure the Lite constant is defined in case other plugins (such as Oxygen Builder) use it
 if ( ! defined('WPACU_PLUGIN_VERSION') ) {
@@ -56,6 +56,9 @@ if ( ! defined('WPACU_PLUGIN_ID') ) {
 if ( ! defined('WPACU_PLUGIN_SLUG') ) {
     define( 'WPACU_PLUGIN_SLUG', 'wp-asset-clean-up-pro' ); // useful to detect which functions to trigger (e.g. JS files)
 }
+if ( ! defined('WPACU_ANNOUNCEMENTS_FEED_URL') ) {
+    define('WPACU_ANNOUNCEMENTS_FEED_URL', 'https://drm6aghn7w1h8.cloudfront.net/_wpacu-pro-announcements.json');
+}
 
 if ( ! defined('WPACU_PLUGIN_FILE') ) {
     define('WPACU_PLUGIN_FILE', __FILE__);
@@ -88,6 +91,50 @@ if (! defined('WPACU_EARLY_TRIGGERS_CALLED')) {
 }
 
 // [wpacu_pro]
+// Core can display a cached notice before the licensed updater starts, including on reduced bootstraps.
+$wpacuFilterReleaseOffers = static function ($updates) {
+    if ( ! isset($updates->response) && ! isset($updates->no_update) ) {
+        return $updates;
+    }
+
+    if ( ! class_exists('WpAssetCleanUpPro\PackageIdentityPro', false) ) {
+        $packageIdentityFile = __DIR__ . '/pro/classes/PackageIdentityPro.php';
+
+        // A downgrade (e.g. "wp plugin install --force") can replace these files before core refreshes
+        // the update data in the same request. The older release then filters its own offers.
+        if ( ! is_file($packageIdentityFile) ) {
+            return $updates;
+        }
+
+        require_once $packageIdentityFile;
+    }
+
+    return \WpAssetCleanUpPro\PackageIdentityPro::filterUpdates($updates);
+};
+add_filter('pre_site_transient_update_plugins',     $wpacuFilterReleaseOffers, PHP_INT_MAX);
+add_filter('site_transient_update_plugins',         $wpacuFilterReleaseOffers, PHP_INT_MAX);
+add_filter('pre_set_site_transient_update_plugins', $wpacuFilterReleaseOffers, PHP_INT_MAX);
+unset($wpacuFilterReleaseOffers);
+
+// WordPress can install a cached update during admin-ajax.php while the normal Pro bootstrap is disabled.
+add_filter('upgrader_package_options', static function ($options) {
+    if (isset($options['hook_extra']['plugin']) && $options['hook_extra']['plugin'] === WPACU_PLUGIN_BASE) {
+        require_once __DIR__ . '/pro/classes/Admin/RollbackPro.php';
+
+        $offer = \WpAssetCleanUpPro\PackageIdentityPro::currentOffer();
+
+        // Earlier WordPress releases omit the plugin context from upgrader_pre_download.
+        if ( ! $offer || ! isset($offer->package, $options['package']) || $options['package'] !== $offer->package ) {
+            $options['package'] = '';
+        }
+
+        add_filter('upgrader_pre_download', array('WpAssetCleanUpPro\\Admin\\RollbackPro', 'deferUpdateDeactivation'), 10, 4);
+        add_filter('upgrader_source_selection', array('WpAssetCleanUpPro\\Admin\\RollbackPro', 'validateUpdatePackage'), PHP_INT_MAX, 4);
+    }
+
+    return $options;
+});
+
 // Keep Plugins Manager request-context maps fresh even on write requests
 // where Asset CleanUp intentionally stops loading later (for example Gutenberg REST saves).
 $wpacuRequestMethod = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string)$_SERVER['REQUEST_METHOD']) : '';

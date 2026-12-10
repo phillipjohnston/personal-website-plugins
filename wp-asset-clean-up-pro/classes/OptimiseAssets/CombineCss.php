@@ -49,9 +49,9 @@ class CombineCss
             }
         }
 
-        $registeredInlineSignature = sha1('combine-tag-identity-v1' . wp_json_encode($registeredInline));
+        $registeredInlineSignature = sha1('css-tag-occurrences-v2' . wp_json_encode($registeredInline));
         // Older indices may have moved attached inline CSS without removing its real tag.
-        $documentSignature = sha1('css-import-order-url-v3' . $registeredInlineSignature . OptimizeCommon::getCombineDocumentSignature($htmlSource));
+        $documentSignature = sha1('css-import-order-url-v4' . $registeredInlineSignature . OptimizeCommon::getCombineDocumentSignature($htmlSource));
 
 		if (isset($_GET['wpacu_no_cache']) || wpacuIsDefinedConstant('WPACU_NO_CACHE')) {
 			$skipCache = true;
@@ -107,7 +107,7 @@ class CombineCss
                     }
                 }
             }
-            $sourceSignature = sha1('css-import-order-url-v3' . $registeredInlineSignature . wp_json_encode(array_keys($preserveInlineHandles)) . OptimizeCommon::getCombineSourceSignature($domTag, 'css', $sourceHashes, $inertSources, $sourceFiles));
+            $sourceSignature = sha1('css-import-order-url-v4' . $registeredInlineSignature . wp_json_encode(array_keys($preserveInlineHandles)) . OptimizeCommon::getCombineSourceSignature($domTag, 'css', $sourceHashes, $inertSources, $sourceFiles));
             if (! OptimizeCommon::combineCacheMatchesSource($storageJsonContents, $sourceSignature)) {
                 $storageJsonContents = array();
             }
@@ -130,9 +130,7 @@ class CombineCss
 			$storageJsonContents = array();
 
 			foreach (array('head', 'body') as $docLocationTag) {
-				$combinedUriPathsGroup = $localAssetsPathsGroup = $linkHrefsGroup = array();
-				$localAssetsExtraGroup = array();
-                $tagKeysByHref = array();
+                $groups = array();
 				$groupMedia = array();
 				$groupIndex = 0;
 				$previousMedia = null;
@@ -267,48 +265,31 @@ class CombineCss
 								$styleExtra = $wpacuRegisteredStyles[$linkAttributes['data-wpacu-style-handle']]->extra;
 							}
 
-							$sourceRelPath = OptimizeCommon::getSourceRelPath($href);
-
-							$alreadyAddedSourceRelPath = isset($combinedUriPathsGroup[$groupKey]) && in_array($sourceRelPath, $combinedUriPathsGroup[$groupKey]);
-							if (! $alreadyAddedSourceRelPath) {
-								$combinedUriPathsGroup[$groupKey][] = $sourceRelPath;
-							}
-
-							$localAssetsPathsGroup[$groupKey][$href] = $localAssetPath;
-                            $tagKeysByHref[$groupKey][$href][] = $tagKey;
-
-							$alreadyAddedHref = isset($linkHrefsGroup[$groupKey]) && in_array($href, $linkHrefsGroup[$groupKey]);
-							if (! $alreadyAddedHref) {
-								$linkHrefsGroup[$groupKey][] = $href;
-							}
-
-							$localAssetsExtraGroup[$groupKey][$href] = $styleExtra;
+                            // Each eligible link occupies its own position in the cascade, even if two handles share a URL.
+                            $groups[$groupKey][] = array(
+                                'href'    => $href,
+                                'path'    => $localAssetPath,
+                                'extra'   => $styleExtra,
+                                'tag_key' => $tagKey
+                            );
 						}
 					}
 				}
 
-				// No Link Tags or only one tag in the combined group? Do not proceed with any combining
-				if ( empty( $combinedUriPathsGroup ) ) {
-					continue;
-				}
+                foreach ($groups as $groupKey => $members) {
+                    $linkHrefs = array_column($members, 'href');
 
-				foreach ($combinedUriPathsGroup as $groupKey => $combinedUriPaths) {
-					$mediaValue = $groupMedia[$groupKey];
-					// There have to be at least two CSS files to create a combined CSS file
-					if (count($combinedUriPaths) < 2) {
-						continue;
-					}
+                    if (count(array_unique($linkHrefs)) < 2) {
+                        continue;
+                    }
 
-					$localAssetsPaths = $localAssetsPathsGroup[$groupKey];
-					$linkHrefs = $linkHrefsGroup[$groupKey];
-					$localAssetsExtra = array_filter($localAssetsExtraGroup[$groupKey]);
-
-					$maybeDoCssCombine = self::maybeDoCssCombine(
-						$localAssetsPaths,
-						$linkHrefs,
-						$localAssetsExtra,
-						$docLocationTag
-					);
+                    $mediaValue        = $groupMedia[$groupKey];
+                    $maybeDoCssCombine = self::maybeDoCssCombine(
+                        array_column($members, 'path'),
+                        $linkHrefs,
+                        array_column($members, 'extra'),
+                        $docLocationTag
+                    );
 
 					// Local path to combined CSS file
 					$localFinalCssFile = $maybeDoCssCombine['local_final_css_file'];
@@ -316,28 +297,21 @@ class CombineCss
 					// URI (e.g. /wp-content/cache/asset-cleanup/[file-name-here.css]) to the combined CSS file
 					$uriToFinalCssFile = $maybeDoCssCombine['uri_final_css_file'];
 
-					// Any link hrefs removed, perhaps if the file wasn't combined?
-					$linkHrefs = $maybeDoCssCombine['link_hrefs'];
+                    if (is_file($localFinalCssFile)) {
+                        $tagKeys   = array();
+                        $linkHrefs = array();
 
-					if (is_file($localFinalCssFile)) {
-                        $tagKeys = array();
-                        foreach ($linkHrefs as $originalIndexKey => $href) {
-                            $indexKey = $originalIndexKey; // default
+                        foreach ($members as $position => $member) {
+                            $href     = $member['href'];
+                            $indexKey = $position;
 
                             if (strpos($href, OptimizeCommon::getRelPathPluginCacheDir()) === false) {
-                                $localFilePath = OptimizeCommon::getLocalAssetPath($href, 'css');
-
-                                // Unique Mark: SHA1 of the file contents + a unique ID (in rare cases when a different file has the same content)
-                                $indexKey      = OptimizeCommon::getCombineFileHash($localFilePath, $sourceHashes) . '_'. uniqid('', true);
+                                // The hash validates the file. The position distinguishes repeated content.
+                                $indexKey = OptimizeCommon::getCombineFileHash($member['path'], $sourceHashes) . '_' . $position;
                             }
 
-                            // CSS generation deduplicates identical URLs. Preserve repeated live stylesheets.
-                            $keysForHref = $tagKeysByHref[$groupKey][$href];
-                            $tagKeys[$indexKey] = count($keysForHref) === 1 ? $keysForHref[0] : '';
-                            $href = str_replace('{site_url}', '', OptimizeCommon::getSourceRelPath($href, true));
-
-                            unset($linkHrefs[$originalIndexKey]);
-                            $linkHrefs[$indexKey] = $href;
+                            $tagKeys[$indexKey]   = $member['tag_key'];
+                            $linkHrefs[$indexKey] = str_replace('{site_url}', '', OptimizeCommon::getSourceRelPath($href, true));
                         }
 
                         $storageJsonContents[$docLocationTag][$groupKey] = array(
@@ -636,7 +610,10 @@ HTML;
 		// Change $finalCombinedCssContent as paths to fonts and images that are relative (e.g. ../, ../../) have to be updated + other optimization changes
 			$uriToFinalCssFile = $localFinalCssFile = $finalCombinedCssContent = '';
 
-			foreach ($localAssetsPaths as $assetHref => $localAssetsPath) {
+			foreach ($localAssetsPaths as $assetKey => $localAssetsPath) {
+                // The HTML pass supplies ordered occurrences. Direct callers can still key paths and extras by URL.
+                $assetHref = is_int($assetKey) ? $linkHrefs[$assetKey] : $assetKey;
+
 				if ($cssContent = trim(FileSystem::fileGetContents($localAssetsPath, 'combine_css_imports'))) {
 					$pathToAssetDir = OptimizeCommon::getPathToAssetDir($assetHref);
 
@@ -656,7 +633,7 @@ HTML;
 
 					$finalCombinedCssContent .= OptimizeCss::maybeFixCssContent($cssContent, $pathToAssetDir . '/') . "\n";
 
-					$finalCombinedCssContent = self::appendToCombineCss($localAssetsExtra, $assetHref, $pathToAssetDir, $finalCombinedCssContent);
+					$finalCombinedCssContent = self::appendToCombineCss($localAssetsExtra, $assetKey, $pathToAssetDir, $finalCombinedCssContent);
 				}
 			}
 

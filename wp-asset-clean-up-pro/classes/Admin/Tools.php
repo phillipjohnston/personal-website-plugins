@@ -94,6 +94,35 @@ class Tools
 	public function init()
     {
 	    add_action('admin_init', array($this, 'onAdminInit'), 1);
+        add_action('wp_ajax_' . WPACU_PLUGIN_ID . '_storage_files', array($this, 'ajaxStorageFiles'));
+    }
+
+    /**
+     * Return a page of filenames for the Storage screen.
+     *
+     * @return void
+     */
+    public function ajaxStorageFiles()
+    {
+        if ( ! Menu::userCanAccessPlugin() || ! check_ajax_referer('wpacu_storage_files', 'nonce', false) ) {
+            wp_send_json_error(null, 403);
+        }
+
+        $directory = isset($_POST['directory']) && is_string($_POST['directory']) ? wp_unslash($_POST['directory']) : null;
+        $page      = isset($_POST['file_page']) && is_string($_POST['file_page']) ? (int)$_POST['file_page'] : 1;
+        $data      = OptimizeCommon::getStorageDirectoryPage($directory, $page);
+
+        if ($data === false) {
+            wp_send_json_error(null, 404);
+        }
+
+        $data['countLabel'] = sprintf(_n('(%s file)', '(%s files)', $data['total'], 'wp-asset-clean-up'), number_format_i18n($data['total']));
+        $data['rangeLabel'] = sprintf(
+            __('%1$s–%2$s of %3$s', 'wp-asset-clean-up'),
+            number_format_i18n($data['start']), number_format_i18n($data['end']), number_format_i18n($data['total'])
+        );
+
+        wp_send_json_success($data);
     }
 
     /**
@@ -546,7 +575,7 @@ class Tools
 
 	    $return .= "\n" . '# '.WPACU_PLUGIN_TITLE.': CSS/JS Cache Storage'. "\n";
 
-	    $storageStats = OptimizeCommon::getStorageStats(false);
+	    $storageStats = OptimizeCommon::getStorageStats(false, true);
 
 	    if (isset($storageStats['total_size'], $storageStats['total_files'])) {
 		    $return .= 'Total cached files: '.$storageStats['total_files'].' ('.$storageStats['total_size'].') of which '.$storageStats['total_files_assets'].' are CSS/JS assets ('.$storageStats['total_size_assets'].')';

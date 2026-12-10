@@ -174,8 +174,12 @@ class OptimizeCommon
             $nonceField = isset($_POST[self::CLEAR_CACHE_NONCE_FIELD]) ? self::CLEAR_CACHE_NONCE_FIELD : '_wpnonce';
             check_admin_referer('assetcleanup_clear_assets_cache', $nonceField);
 
-			set_transient(WPACU_PLUGIN_ID . '_clear_assets_cache_via_link', true);
 			self::clearCache();
+
+            // Cache Enabler has already received its purge hook. Only Autoptimize needs the browser.
+            if (wpacuIsPluginActive('autoptimize/autoptimize.php') && assetCleanUpClearAutoptimizeCache()) {
+                set_transient(WPACU_PLUGIN_ID . '_clear_assets_cache_via_link', 'autoptimize', 10 * MINUTE_IN_SECONDS);
+            }
 
 			if ( ! empty($_POST['wpacu_dash_area']) ) {
 				set_transient(WPACU_PLUGIN_ID . '_cache_just_cleared_via_link_dash_area', true);
@@ -1230,39 +1234,98 @@ class OptimizeCommon
 		return true;
 	}
 
-	/**
-	 * @param $isFile
-	 * @param $localAssetPath
-	 * @param $assetHandle
-	 * @param $fileVer
-	 *
-	 * @return string
-	 */
-	public static function generateUniqueNameForCachedAsset($isFile, $localAssetPath, $assetHandle, $fileVer)
-	{
-		if ($isFile) {
-			$relPathToFileFiltered = str_replace(Misc::getWpRootDirPathBasedOnPath($localAssetPath), '', $localAssetPath);
+    /**
+     * Build the relative cache name for one individually optimized CSS or JavaScript asset.
+     * The caller places it under css/item/ or js/item/ and adds the final .css or .js extension.
+     * In these examples HASH is the SHA-1 of the optimized content passed in as $fileVer.
+     *
+     * Source path (standard WordPress layout) -> cache path after css/item/ or js/item/
+     * wp-content/plugins/woocommerce/assets/css/woocommerce.css -> p/woocommerce/assets/css/woocommerce-vHASH.css
+     * wp-content/themes/savoy/style.css                         -> t/savoy/style-vHASH.css
+     * wp-includes/js/jquery/jquery.min.js                       -> i/js/jquery/jquery-min-vHASH.js
+     * wp-admin/css/common.css                                   -> a/css/common-vHASH.css
+     * wp-content/mu-plugins/tools/banner.css                    -> mu/tools/banner-vHASH.css
+     * wp-content/uploads/elementor/css/post-42.css              -> u/elementor/css/post-42-vHASH.css
+     * wp-content/custom/app.css                                 -> c/custom/app-vHASH.css
+     * assets/app.js (relative to the WordPress root)            -> s/assets/app-vHASH.js
+     * /outside/custom/banner.css                                -> l/fa5dcce5c21a/banner-vHASH.css
+     *
+     * For external paths, the 12 hex digits identify the source directory by its SHA-1.
+     * Plugin and theme directory names below the short prefix remain visible in the URL.
+     *
+     * @param bool $isFile Whether the source is a local file.
+     * @param string|false $localAssetPath Local source path, when available.
+     * @param string $assetHandle WordPress handle used for non-file sources.
+     * @param string $fileVer Content hash supplied by the optimizer.
+     *
+     * @return string Relative cache name without the final extension.
+     */
+    public static function generateUniqueNameForCachedAsset($isFile, $localAssetPath, $assetHandle, $fileVer)
+    {
+        if ( ! $isFile ) {
+            return sanitize_title($assetHandle) . '-v' . $fileVer;
+        }
 
-			// Some people might use plugins to hide the fact that they are using WordPress
-			// Strip such information from the cached asset names as it's irrelevant for the visitor anyway
-			// if the cached file name loaded in the browser contain references to WordPress
-			foreach (array('wp-content/plugins', 'wp-content/themes', 'wp-', 'wordpress') as $toStripFromFileName) {
-				$relPathToFileFiltered = str_replace( $toStripFromFileName, '', $relPathToFileFiltered );
-			}
+        // Match specific directories before their content and site roots.
+        $path  = wp_normalize_path($localAssetPath);
+        $roots = array(
+            'mu' => WPMU_PLUGIN_DIR,
+            'p'  => WP_PLUGIN_DIR,
+            't'  => WP_CONTENT_DIR . '/themes',
+            'u'  => WP_CONTENT_DIR . '/uploads',
+            'i'  => ABSPATH . WPINC,
+            'a'  => ABSPATH . 'wp-admin',
+            'c'  => WP_CONTENT_DIR,
+            's'  => ABSPATH
+        );
 
-			$relPathToFileFiltered = ltrim($relPathToFileFiltered, '/');
+        // An external filesystem location must never become part of a public cache URL.
+        $relative = 'l/' . substr(sha1(dirname($path)), 0, 12) . '/' . basename($path);
 
-			$sanitizedRelPathToFileFiltered = str_replace('/', '__', $relPathToFileFiltered);
-			$sanitizedRelPathToFileFiltered = sanitize_title($sanitizedRelPathToFileFiltered);
-			$uniqueOptimizedAssetName = $sanitizedRelPathToFileFiltered;
-		} else {
-			$uniqueOptimizedAssetName = sanitize_title( $assetHandle );
-		}
+        foreach ($roots as $origin => $root) {
+            $prefix = rtrim(wp_normalize_path($root), '/') . '/';
 
-		$uniqueOptimizedAssetName .= '-v' . $fileVer;
+            if ( strpos($path, $prefix) === 0 && ! preg_match('~(?:^|/)\.{1,2}(?:/|$)~', $path) ) {
+                $relative = $origin . '/' . substr($path, strlen($prefix));
+                break;
+            }
+        }
 
-		return $uniqueOptimizedAssetName;
-	}
+        $parts   = explode('/', $relative);
+        $stem    = pathinfo(array_pop($parts), PATHINFO_FILENAME);
+        $parts[] = $stem;
+
+        foreach ($parts as $index => $part) {
+            // Cache components are URL-safe and cannot introduce another extension or directory.
+            $slug = trim(preg_replace('/[^a-zA-Z0-9_-]+/', '-', $part), '-');
+
+            if ($slug === '' || strlen($slug) > 160) {
+                $slug = substr($slug, 0, 140) . '-' . substr(sha1($part), 0, 12);
+            }
+            $parts[$index] = $slug;
+        }
+
+        return implode('/', $parts) . '-v' . $fileVer;
+    }
+
+    /**
+     * Allow cleanup to prune empty source directories from both cache layouts.
+     *
+     * @param string $relative Directory relative to the site's cache root.
+     * @return bool
+     */
+    public static function isMirroredAssetDirectory($relative)
+    {
+        $parts = explode('/', $relative, 4);
+
+        return isset($parts[2]) && ($parts[0] === 'css' || $parts[0] === 'js')
+            && $parts[1] === self::$optimizedSingleFilesDir
+            && in_array($parts[2], array(
+                'p', 'mu', 't', 'u', 'i', 'a', 'c', 's', 'l',
+                // Earlier versions wrote these directory names under item/.
+                'plugins', 'mu-plugins', 'themes', 'uploads', 'content', 'site', 'local'
+            ), true);
+    }
 
 	/**
 	 * @param $href
@@ -1848,6 +1911,158 @@ class OptimizeCommon
         return preg_replace('/[?#].*$/', '', self::getSourceRelPath($url, true));
     }
 
+    /**
+     * Validate the decoded spelling, but keep the original spelling on disk so existing cache keys still match.
+     */
+    private static function isStoragePathComponent($part)
+    {
+        if ( ! is_string($part) || $part === '' ) {
+            return false;
+        }
+
+        $decoded = rawurldecode($part);
+
+        if ($decoded === '.' || $decoded === '..' || strpbrk($decoded, "/\\") !== false
+            || preg_match('/[\x00-\x1f\x7f]/', $decoded)) {
+            return false;
+        }
+
+        // Windows also treats trailing dots/spaces, device names and alternate streams specially.
+        return DIRECTORY_SEPARATOR !== '\\' || ! preg_match('/[<>:"|?*]|[. ]$|^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i', $decoded);
+    }
+
+    /**
+     * Per-page records use the host from WordPress and the original URL path, including any site subdirectory.
+     */
+    private static function pageStorageParts($path)
+    {
+        $host = parse_url(site_url(), PHP_URL_HOST);
+
+        if ( ! self::isStoragePathComponent($host) || ! is_string($path) || substr($path, 0, 1) !== '/' ) {
+            return false;
+        }
+
+        $parts = array($host);
+
+        foreach (explode('/', $path) as $part) {
+            if ($part === '') {
+                continue;
+            }
+
+            if ( ! self::isStoragePathComponent($part) ) {
+                return false;
+            }
+
+            $parts[] = $part;
+        }
+
+        return $parts;
+    }
+
+    private static function currentPageStorageParts()
+    {
+        $uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
+        $path = explode('?', $uri, 2);
+        $parts = self::pageStorageParts($path[0]);
+
+        if ($parts === false) {
+            return false;
+        }
+
+        if (is_404() || is_date() || MainFront::isHomePage()) {
+            return array($parts[0]);
+        }
+
+        $page = get_query_var('paged');
+
+        if ($page && (is_archive() || MainFront::isSingularPage())) {
+            $base = isset($GLOBALS['wp_rewrite']->pagination_base) ? $GLOBALS['wp_rewrite']->pagination_base : 'page';
+            $unpagedPath = str_replace('/'.$base.'/'.$page.'/', '', $path[0]);
+
+            return self::pageStorageParts($unpagedPath === '' ? '/' : $unpagedPath);
+        }
+
+        return $parts;
+    }
+
+    /**
+     * Walk only physical directories below the configured cache root. Check each component before mkdir
+     * so that a missing subdirectory under a symbolic link cannot be created outside the cache.
+     */
+    private static function storageDirectory($parts, $create = false)
+    {
+        $siteDirectory = basename(self::getRelPathPluginCacheDir());
+
+        if ($parts === false || ! self::isStoragePathComponent($siteDirectory)) {
+            return false;
+        }
+
+        $base = rtrim(WP_CONTENT_DIR . self::getRelPathPluginCacheDir(false), '/');
+
+        if ($create && ! is_dir($base) && ! @mkdir($base, FS_CHMOD_DIR, true) && ! is_dir($base)) {
+            return false;
+        }
+
+        $dir = realpath($base);
+
+        if ($dir === false) {
+            return false;
+        }
+
+        array_unshift($parts, $siteDirectory, '_storage');
+
+        foreach ($parts as $part) {
+            $dir .= DIRECTORY_SEPARATOR . $part;
+
+            if (is_link($dir)) {
+                return false;
+            }
+
+            if ( ! is_dir($dir) ) {
+                if ( ! $create || ( ! @mkdir($dir, FS_CHMOD_DIR) && ! is_dir($dir) ) ) {
+                    return false;
+                }
+            }
+
+            // Also catch a Windows junction before using it as a parent for the next component.
+            if (DIRECTORY_SEPARATOR === '\\' && realpath($dir) !== $dir) {
+                return false;
+            }
+        }
+
+        return realpath($dir) === $dir ? $dir : false;
+    }
+
+    private static function storageFilePath($name, $type, $create = false)
+    {
+        if ( ! is_string($name) ) {
+            return false;
+        }
+
+        if ($type === 'combine') {
+            $parts = self::currentPageStorageParts();
+            $name = self::filterStorageFileName($name);
+        } elseif ($type === 'item' && self::isStoragePathComponent(self::$optimizedSingleFilesDir)) {
+            $parts = array(self::$optimizedSingleFilesDir);
+        } else {
+            return false;
+        }
+
+        if ( ! self::isStoragePathComponent($name) || ! in_array(strrchr($name, '.'), array('.json', '.txt'), true) ) {
+            return false;
+        }
+
+        $dir = self::storageDirectory($parts, $create);
+
+        if ($dir === false) {
+            return false;
+        }
+
+        $file = $dir . DIRECTORY_SEPARATOR . $name;
+
+        return is_link($file) || ($create && file_exists($file) && ! is_file($file)) ? false : $file;
+    }
+
 	/**
 	 * @param $jsonStorageFile
 	 * @param $relPathAssetCacheDir
@@ -1858,43 +2073,15 @@ class OptimizeCommon
 	 */
 	public static function getAssetCachedData($jsonStorageFile, $relPathAssetCacheDir, $assetType, $forType = 'combine')
 	{
-		if ($forType === 'combine') {
-			// Only clean request URIs allowed
-			if (strpos($_SERVER['REQUEST_URI'], '?') !== false) {
-				list($requestUri) = explode('?', $_SERVER['REQUEST_URI']);
-			} else {
-				$requestUri = $_SERVER['REQUEST_URI'];
-			}
+        if (dirname($relPathAssetCacheDir) !== rtrim(self::getRelPathPluginCacheDir(), '/')) {
+            return array();
+        }
 
-			$requestUriPart = $requestUri;
+        $assetsFile = self::storageFilePath($jsonStorageFile, $forType);
 
-			// Same results for Homepage (any pagination), 404 Not Found & Date archive pages
-			// The JSON files will get stored in the root directory of the targeted website
-			if ($requestUri === '/' || is_404() || is_date() || MainFront::isHomePage()) {
-				$requestUriPart = '';
-			}
-
-			// Treat the pagination pages the same as the main page (same it's done for the unloading rules)
-			if (($currentPageNo = get_query_var('paged')) && (is_archive() || MainFront::isSingularPage())) {
-				$paginationBase = isset($GLOBALS['wp_rewrite']->pagination_base) ? $GLOBALS['wp_rewrite']->pagination_base : 'page';
-				$requestUriPart = str_replace('/'.$paginationBase.'/'.$currentPageNo.'/', '', $requestUriPart);
-			}
-
-			$dirToFilename = WP_CONTENT_DIR . dirname($relPathAssetCacheDir) . '/_storage/'
-			                 . parse_url(site_url(), PHP_URL_HOST) .
-			                 $requestUriPart . '/';
-
-			$dirToFilename = str_replace('//', '/', $dirToFilename);
-
-			$assetsFile = $dirToFilename . self::filterStorageFileName($jsonStorageFile);
-		} elseif ($forType === 'item') {
-			$dirToFilename = WP_CONTENT_DIR . dirname($relPathAssetCacheDir) . '/_storage/'.self::$optimizedSingleFilesDir.'/';
-			$assetsFile = $dirToFilename . $jsonStorageFile;
-		}
-
-		if ( ! isset($assetsFile) || ! is_file($assetsFile) ) {
-			return array();
-		}
+        if ($assetsFile === false || ! is_file($assetsFile)) {
+            return array();
+        }
 
 		if ($assetType === 'css' || $assetType === 'js') {
 			$cachedAssetsFileExpiresIn = self::$cachedAssetFileExpiresIn;
@@ -1952,68 +2139,14 @@ class OptimizeCommon
 	 */
 	public static function setAssetCachedData($jsonStorageFile, $relPathAssetCacheDir, $list, $forType = 'combine')
 	{
-		// Combine CSS/JS JSON Storage
-		if ($forType === 'combine') {
-			// Only clean request URIs allowed
-			if (strpos($_SERVER['REQUEST_URI'], '?') !== false) {
-				list($requestUri) = explode('?', $_SERVER['REQUEST_URI']);
-			} else {
-				$requestUri = $_SERVER['REQUEST_URI'];
-			}
+        if (dirname($relPathAssetCacheDir) !== rtrim(self::getRelPathPluginCacheDir(), '/')) {
+            return;
+        }
 
-			$requestUriPart = $requestUri;
+        $assetsFile = self::storageFilePath($jsonStorageFile, $forType, true);
 
-			// Same results for Homepage (any pagination), 404 Not Found & Date archive pages
-			if ($requestUri === '/' || is_404() || is_date() || MainFront::isHomePage()) {
-				$requestUriPart = '';
-			}
-
-			// Treat the pagination pages the same as the main page (same it's done for the unloading rules)
-			if (($currentPage = get_query_var('paged')) && (is_archive() || MainFront::isSingularPage())) {
-				$paginationBase = isset($GLOBALS['wp_rewrite']->pagination_base) ? $GLOBALS['wp_rewrite']->pagination_base : 'page';
-				$requestUriPart = str_replace('/'.$paginationBase.'/'.$currentPage.'/', '', $requestUriPart);
-			}
-
-			$dirToFilename = WP_CONTENT_DIR . dirname($relPathAssetCacheDir) . '/_storage/'
-			                 . parse_url(site_url(), PHP_URL_HOST) .
-			                 $requestUriPart . '/';
-
-			$dirToFilename = str_replace('//', '/', $dirToFilename);
-
-			if (! is_dir($dirToFilename)) {
-				$makeFileDir = @mkdir($dirToFilename, FS_CHMOD_DIR, true);
-
-				if (! $makeFileDir) {
-					return;
-				}
-			}
-
-			$assetsFile = $dirToFilename . self::filterStorageFileName($jsonStorageFile);
-
-			// CSS/JS JSON FILE DATA
-			$assetsValue = $list;
-		}
-
-		// Optimize single CSS/JS item JSON Storage
-		if ($forType === 'item') {
-			$dirToFilename = WP_CONTENT_DIR . dirname($relPathAssetCacheDir) . '/_storage/'.self::$optimizedSingleFilesDir.'/';
-
-			$dirToFilename = str_replace('//', '/', $dirToFilename);
-
-			if (! is_dir($dirToFilename)) {
-				$makeFileDir = @mkdir($dirToFilename, FS_CHMOD_DIR, true);
-
-				if (! $makeFileDir) {
-					return;
-				}
-			}
-
-			$assetsFile = $dirToFilename . $jsonStorageFile;
-			$assetsValue = $list;
-		}
-
-        if (isset($assetsFile, $assetsValue)) {
-            FileSystem::filePutContents($assetsFile, $assetsValue);
+        if ($assetsFile !== false) {
+            FileSystem::filePutContents($assetsFile, $list);
         }
 	}
 
@@ -2024,49 +2157,17 @@ class OptimizeCommon
 	 */
 	public static function clearAssetCachedData($jsonStorageFile)
 	{
-		if (strpos($jsonStorageFile, '-combined') !== false) {
-			/*
-	        * #1: Combined CSS/JS JSON
-	        */
-			// Only clean request URIs allowed
-			if (strpos($_SERVER['REQUEST_URI'], '?') !== false) {
-				list($requestUri) = explode('?', $_SERVER['REQUEST_URI']);
-			} else {
-				$requestUri = $_SERVER['REQUEST_URI'];
-			}
+        if (strpos($jsonStorageFile, '-combined') !== false) {
+            $type = 'combine';
+        } elseif (strpos($jsonStorageFile, '_optimize_') !== false) {
+            $type = 'item';
+        } else {
+            return;
+        }
 
-			$requestUriPart = $requestUri;
+        $assetsFile = self::storageFilePath($jsonStorageFile, $type);
 
-			// Same results for Homepage (any pagination), 404 Not Found & Date archive pages
-			if ($requestUri === '/' || is_404() || is_date() || MainFront::isHomePage()) {
-				$requestUriPart = '';
-			}
-
-			// Treat the pagination pages the same as the main page (same it's done for the unloading rules)
-			if (($currentPage = get_query_var('paged')) && (is_archive() || MainFront::isSingularPage())) {
-				$paginationBase = isset($GLOBALS['wp_rewrite']->pagination_base) ? $GLOBALS['wp_rewrite']->pagination_base : 'page';
-				$requestUriPart = str_replace('/'.$paginationBase.'/'.$currentPage.'/', '', $requestUriPart);
-			}
-
-			$dirToFilename = WP_CONTENT_DIR . self::getRelPathPluginCacheDir() . '_storage/'
-			                 . parse_url(site_url(), PHP_URL_HOST) .
-			                 $requestUriPart;
-
-			// If it doesn't have "/" at the end, append it (it will prevent double forward slashes)
-			if (substr($dirToFilename, - 1) !== '/') {
-				$dirToFilename .= '/';
-			}
-
-			$assetsFile = $dirToFilename . self::filterStorageFileName($jsonStorageFile);
-		} elseif (strpos($jsonStorageFile, '_optimize_') !== false) {
-			/*
-			 * #2: Optimized CSS/JS JSON
-			 */
-			$dirToFilename = WP_CONTENT_DIR . self::getRelPathPluginCacheDir() . '_storage/'.self::$optimizedSingleFilesDir.'/';
-			$assetsFile = $dirToFilename . $jsonStorageFile;
-		}
-
-        if ( ! isset($assetsFile) ) {
+        if ($assetsFile === false) {
             return;
         }
 
@@ -2084,7 +2185,7 @@ class OptimizeCommon
 	 *
 	 * @param bool $redirectAfter
      *
-     * @noinspection NestedAssignmentsUsageInspection
+     * @return void
      */
 	public static function clearCache($redirectAfter = false)
 	{
@@ -2095,159 +2196,89 @@ class OptimizeCommon
 		// Any actions before clearing the cache?
 		do_action('wpacu_clear_cache_before');
 
-		// No settings available? Must be triggered very early before 'init' action hook; Get the settings!
-		if ( ! isset(Main::instance()->settings['clear_cached_files_after']) ) {
-			$wpacuSettingsClass = new Settings();
-			Main::instance()->settings = $wpacuSettingsClass->getAll();
-		}
-
 		$isUriRequest = isset($_GET['wpacu_clear_cache_print']);
 		$isAjaxCallOrUriRequest = (isset($_REQUEST['action']) && $_REQUEST['action'] === WPACU_PLUGIN_ID . '_clear_cache' && is_admin()) || $isUriRequest;
 
         $clearedOutput = array();
+        $clearedCount  = 0;
+        list($assetCutoff, $inlineCutoff) = self::cacheClearCutoffs();
 
-        /*
-		 * STEP 1: Clear all JSON/TEXT & all assets (.css & .js) files older than $clearFilesOlderThan days
-		 * Clear any transients from the database and the disk
-		 */
-		$skipFiles       = array('index.php', '.htaccess');
-		$fileExtToRemove = array('.txt', '.json', '.css', '.js');
+        $cacheDir   = WP_CONTENT_DIR . self::getRelPathPluginCacheDir();
+        $storageDir = $cacheDir . '_storage';
+        $siteHost   = (string) parse_url(site_url(), PHP_URL_HOST);
+        $sitePath   = (string) parse_url(site_url(), PHP_URL_PATH);
+        $siteDir    = rtrim($storageDir . '/' . $siteHost . $sitePath, '/');
 
-		$clearFilesOlderThanXDays = (int)Main::instance()->settings['clear_cached_files_after']; // days
+        // Other per-URL storage trees only contain metadata that we should clear.
+        $targetedDirs = array(
+            $cacheDir . 'css'       => '.css',
+            $cacheDir . 'js'        => '.js',
+            $storageDir . '/item'   => '',
+            $siteDir . '/category'  => '',
+            $siteDir . '/author'    => '',
+            $siteDir . '/tag'       => ''
+        );
 
-		$assetCleanUpCacheDir = WP_CONTENT_DIR . self::getRelPathPluginCacheDir();
-		$storageDir           = $assetCleanUpCacheDir . '_storage';
+        $cacheRoot = realpath($cacheDir);
+        foreach ($targetedDirs as $dir => $assetExt) {
+            $resolvedDir = realpath($dir);
+            if ($cacheRoot === false || $resolvedDir === false || strpos($resolvedDir, $cacheRoot . DIRECTORY_SEPARATOR) !== 0) {
+                continue;
+            }
 
-		/*
-		 * Targeted directories:
-		 *
-		 * $storageDir.'/item/'
-		 * $assetCleanUpCacheDir.'/css/'
-		 * $assetCleanUpCacheDir.'/js/'
-		 *
-		 * SKIP anything else from $storageDir apart from "item"
-		 * If a lot of posts are on the website and combine CSS/JS it could lead to memory errors (to be cleared later on)
-		 */
+            $inlineDir = $dir . '/' . self::$optimizedSingleFilesDir . '/inline';
 
-		$userIdDirs = array();
+            foreach (self::cacheDirectoryEntries($dir) as $path) {
+                if (is_dir($path)) {
+                    // Only prune directories previously eligible for removal.
+                    if ($assetExt !== '' && strpos($path, $dir . '/logged-in/') !== 0
+                        && ! self::isMirroredAssetDirectory(substr($path, strlen($cacheDir)))) {
+                        continue;
+                    }
+                    if ( ! Misc::removeEmptyDirectory($path) ) {
+                        continue;
+                    }
+                    $description = $assetExt === '' ? 'storage file cleared and its directory' : 'empty cache directory';
+                } else {
+                    $ext       = strrchr(basename($path), '.');
+                    $isStorage = $ext === '.txt' || $ext === '.json';
+                    if ( ! $isStorage && $ext !== '.css' && $ext !== '.js' ) {
+                        continue;
+                    }
+                    if ( ! is_file($path) ) {
+                        continue;
+                    }
+                    if ( ! $isStorage ) {
+                        // Inline copies expire independently of the external asset retention setting.
+                        $cutoff = $ext === $assetExt && dirname($path) === $inlineDir
+                            ? max($assetCutoff, $inlineCutoff) : $assetCutoff;
+                        $mtime = @filemtime($path);
+                        if ($mtime === false || $mtime >= $cutoff) {
+                            continue;
+                        }
+                    }
+                    if ( ! @unlink($path) ) {
+                        continue;
+                    }
+                    $description = $isStorage ? 'storage file' : 'cached asset file';
+                }
 
-		if ( is_dir($assetCleanUpCacheDir) ) {
-			$storageEmptyDirs = $allClearableAssets = array();
+                if ($isAjaxCallOrUriRequest) {
+                    ++$clearedCount;
+                    if ($clearedCount <= 100) {
+                        $clearedOutput[] = $path . ' (' . $description . ')';
+                    }
+                }
+            }
 
-			$siteHost = (string)parse_url(site_url(), PHP_URL_HOST);
-			$siteUri  = (string)parse_url(site_url(), PHP_URL_PATH);
+            Misc::removeEmptyDirectory($dir);
+        }
 
-			$relPathToPossibleDir = $storageDir.'/'.$siteHost . $siteUri;
+        if (is_dir($cacheDir)) {
+            wpacuDefineConstant('WPACU_SITE_URL_HOST', $siteHost);
+            self::rmNonEmptyItemsStorageDir($storageDir);
+        }
 
-			$targetedDirs = array(
-				$storageDir . '/item/',
-
-				$assetCleanUpCacheDir . 'css/',
-				$assetCleanUpCacheDir . 'js/',
-
-				// Possible common directories with fewer files
-				$relPathToPossibleDir . '/category/',
-				$relPathToPossibleDir . '/author/',
-				$relPathToPossibleDir . '/tag/'
-			);
-
-			foreach ( $targetedDirs as $targetedDir ) {
-				$targetedDir = rtrim(str_replace('//', '/', $targetedDir), '/'); // clean it
-
-				if ( ! is_dir($targetedDir) ) { continue; }
-
-				$dirItems = new \RecursiveDirectoryIterator( $targetedDir, \RecursiveDirectoryIterator::SKIP_DOTS );
-
-				foreach (
-					new \RecursiveIteratorIterator(
-						$dirItems,
-						\RecursiveIteratorIterator::SELF_FIRST,
-						\RecursiveIteratorIterator::CATCH_GET_CHILD
-					) as $item
-				) {
-					$fileBaseName = trim( strrchr( $item, '/' ), '/' );
-					$fileExt      = strrchr( $fileBaseName, '.' );
-
-					if ( is_file( $item ) &&
-                         ( $fileMtime = filemtime($item) ) &&
-                         in_array( $fileExt, $fileExtToRemove ) &&
-                         ( ! in_array( $fileBaseName, $skipFiles ) ) ) {
-						$isStorageFile = ( $fileExt === '.txt' || $fileExt === '.json' );
-						$isAssetFile   = in_array( $fileExt, array( '.css', '.js' ) );
-
-						// Remove all JSONs & .css & .js (depending on other things as well) ONLY if they are older than $clearFilesOlderThanXDays days (at least one day)
-						$clearOlderThanInSeconds = self::$cachedAssetFileExpiresIn; // minimum
-
-						if ($clearFilesOlderThanXDays > 0) {
-							$clearOlderThanInSeconds = (86400 * $clearFilesOlderThanXDays); // 1 day = 86400 seconds
-						}
-
-						// Condition to delete the cached CSS/JS file: It's older than $clearOlderThanInSeconds since its content was modified
-						// $clearFilesOlderThanXDays is taken from
-						// "Settings" -> "Plugin Usage Preferences" -> "Clear cached CSS/JS files older than (x) days"
-						$isAssetFileToClear = ( $isAssetFile &&
-					                          ( strtotime( '-' . $clearOlderThanInSeconds . ' seconds' ) > $fileMtime ) );
-
-						if ( $isStorageFile || $isAssetFileToClear ) {
-							if ( $isStorageFile ) {
-								// Clear the text files as new ones will be generated
-								@unlink($item);
-
-								// [clear output]
-								if ($isAjaxCallOrUriRequest && ! is_file($item)) { $clearedOutput[] = $item. ' (storage file)'; }
-								// [/clear output]
-							}
-
-							if ( $isAssetFileToClear ) {
-								$allClearableAssets[] = $item;
-							}
-						}
-					} elseif ( is_dir( $item ) && ( strpos( $item, '/css/logged-in/' ) !== false || strpos( $item, '/js/logged-in/' ) !== false ) ) {
-						$userIdDirs[] = $item;
-					} elseif ( ($item !== $storageDir) && strpos( $item, $storageDir ) !== false ) {
-						$storageEmptyDirs[] = $item;
-					}
-				}
-
-				Misc::rmDir($targetedDir); // if it's empty, remove it
-			}
-
-            wpacuDefineConstant( 'WPACU_SITE_URL_HOST', parse_url(site_url(), PHP_URL_HOST) );
-
-			// Clear all .txt files separately from the storage directory as it will be rebuilt
-			self::rmNonEmptyItemsStorageDir($storageDir);
-
-			// Finally clear the assets
-			foreach ($allClearableAssets as $assetFile) {
-				@unlink($assetFile);
-                /* [clear output] */if ($isAjaxCallOrUriRequest && ! is_file($assetFile)) { $clearedOutput[] = $assetFile. ' (cached asset file)'; }/* [/clear output] */
-			}
-
-			foreach (array_reverse($storageEmptyDirs) as $storageEmptyDir) {
-				Misc::rmDir($storageEmptyDir);
-				/* [clear output] */if ($isAjaxCallOrUriRequest && ! is_dir($storageEmptyDir)) { $clearedOutput[] = $storageEmptyDir. ' (storage file cleared and its directory)'; }/* [/clear output] */
-			}
-
-			// Remove empty dirs from /css/logged-in/ and /js/logged-in/
-			if (! empty($userIdDirs)) {
-				foreach ($userIdDirs as $userIdDir) {
-					Misc::rmDir($userIdDir); // it needs to be empty, otherwise, it will not be removed
-					/* [clear output] */if ($isAjaxCallOrUriRequest && ! is_dir($userIdDir)) { $clearedOutput[] = $userIdDir. ' (user empty directory)'; }/* [/clear output] */
-				}
-			}
-		}
-
-		self::clearAllCacheOldLegacyDirs();
-		self::clearAllCacheInlineContentFromTagsNonStatic();
-
-		/*
-		 * STEP 2: Remove all transients related to the Minify CSS/JS files feature
-		 */
-		$toolsClass = new Tools();
-		$toolsClass->clearAllCacheTransients();
-
-		// Make sure all the caching files/folders are there in case the plugin was upgraded
-		Plugin::createCacheFoldersFiles(array('css', 'js'));
 
 		if ($isAjaxCallOrUriRequest) {
 			if (! empty($clearedOutput)) {
@@ -2260,8 +2291,63 @@ class OptimizeCommon
 				}
 			}
 
+            if ($clearedCount > count($clearedOutput)) {
+                echo ($clearedCount - count($clearedOutput)) . " additional entries cleared.\n";
+            }
+		}
+
+        self::finishCacheCleanup($isAjaxCallOrUriRequest);
+
+		if ($isUriRequest) {
+			exit();
+		}
+
+		if ($redirectAfter && wp_get_referer()) {
+            if (isset($_GET['wpacu_dash_area']) && is_admin()) {
+	            // it will be used later (after the admin reaches the redirected page)
+                // to show the admin notice that the cache was cleared
+	            set_transient( WPACU_PLUGIN_ID . '_cache_just_cleared_via_link_dash_area', true );
             }
 
+			wp_safe_redirect(add_query_arg(array('wpacu_cache_cleared' => 1), wp_get_referer()));
+			exit();
+		}
+	}
+
+    /**
+     * Snapshot the two retention windows when a cleanup starts.
+     */
+    public static function cacheClearCutoffs()
+    {
+		// No settings available? Must be triggered very early before 'init' action hook; Get the settings!
+		if ( ! isset(Main::instance()->settings['clear_cached_files_after']) ) {
+			$wpacuSettingsClass = new Settings();
+			Main::instance()->settings = $wpacuSettingsClass->getAll();
+		}
+
+        $days = (int) Main::instance()->settings['clear_cached_files_after'];
+        $now  = time();
+        return array(
+            $now - ($days > 0 ? 86400 * $days : self::$cachedAssetFileExpiresIn),
+            $now - self::$cachedAssetFileExpiresIn
+        );
+    }
+
+    /**
+     * Finalize both synchronous and batched clears after the filesystem pass.
+     */
+    public static function finishCacheCleanup($isAjaxCallOrUriRequest = false)
+    {
+        self::clearAllCacheOldLegacyDirs();
+
+		/*
+		 * STEP 2: Remove all transients related to the Minify CSS/JS files feature
+		 */
+		$toolsClass = new Tools();
+		$toolsClass->clearAllCacheTransients();
+
+		// Make sure all the caching files/folders are there in case the plugin was upgraded
+		Plugin::createCacheFoldersFiles(array('css', 'js'));
         set_transient(WPACU_PLUGIN_ID . '_last_clear_cache', time());
 
 		// Any actions after clearing the cache?
@@ -2279,22 +2365,7 @@ class OptimizeCommon
 		}
 
 		// [END - Clear cache for other plugins if they are enabled]
-
-		if ($isUriRequest) {
-			exit();
-		}
-
-		if ($redirectAfter && wp_get_referer()) {
-            if (isset($_GET['wpacu_dash_area']) && is_admin()) {
-	            // it will be used later (after the admin reaches the redirected page)
-                // to show the admin notice that the cache was cleared
-	            set_transient( WPACU_PLUGIN_ID . '_cache_just_cleared_via_link_dash_area', true );
-            }
-
-			wp_safe_redirect(add_query_arg(array('wpacu_cache_cleared' => 1), wp_get_referer()));
-			exit();
-		}
-	}
+    }
 
 	/**
      * This link is available in the top admin bar and the top right side of the plugin's pages
@@ -2330,30 +2401,25 @@ class OptimizeCommon
 	 */
 	public static function clearAllCacheInlineContentFromTagsNonStatic()
 	{
-		foreach (array('.css', '.js') as $assetExt) {
-			$assetTypeDir = ($assetExt === '.css') ? OptimizeCss::getRelPathCssCacheDir() : OptimizeJs::getRelPathJsCacheDir();
+        $cutoff = time() - self::$cachedAssetFileExpiresIn;
+        $dirs   = array(
+            '.css' => OptimizeCss::getRelPathCssCacheDir(),
+            '.js'  => OptimizeJs::getRelPathJsCacheDir()
+        );
 
-			$assetsInlineTagsContentDir = WP_CONTENT_DIR . $assetTypeDir . self::$optimizedSingleFilesDir . '/inline/';
+        foreach ($dirs as $ext => $dir) {
+            $inlineDir = WP_CONTENT_DIR . $dir . self::$optimizedSingleFilesDir . '/inline';
+            foreach (self::cacheDirectoryEntries($inlineDir, false) as $path) {
+                if (strrchr(basename($path), '.') !== $ext || ! is_file($path)) {
+                    continue;
+                }
 
-			if ( is_dir( $assetsInlineTagsContentDir ) ) {
-				$assetInlineTagsContentDirFiles = scandir( $assetsInlineTagsContentDir );
-
-				foreach ( $assetInlineTagsContentDirFiles as $assetFile ) {
-					if ( strpos( $assetFile, $assetExt ) === false ) {
-						continue;
-					}
-
-					$fullPathToFile = $assetsInlineTagsContentDir . $assetFile;
-
-					$isExpired = ( ( time() - self::$cachedAssetFileExpiresIn ) > filemtime( $fullPathToFile ) );
-
-					if ( $isExpired ) {
-						@unlink( $fullPathToFile );
-					}
-				}
-
-				}
-		}
+                $mtime = @filemtime($path);
+                if ($mtime !== false && $mtime < $cutoff) {
+                    @unlink($path);
+                }
+            }
+        }
 	}
 
 	/**
@@ -2361,10 +2427,11 @@ class OptimizeCommon
 	 */
 	public static function clearAllCacheOldLegacyDirs()
 	{
-		if (is_dir(WP_CONTENT_DIR . OptimizeCss::getRelPathCssCacheDir() .'min')) { Misc::rmDir( WP_CONTENT_DIR . OptimizeCss::getRelPathCssCacheDir() .'min' ); }
-		if (is_dir(WP_CONTENT_DIR . OptimizeJs::getRelPathJsCacheDir()   .'min')) { Misc::rmDir( WP_CONTENT_DIR . OptimizeJs::getRelPathJsCacheDir()   .'min' ); }
-		if (is_dir(WP_CONTENT_DIR . OptimizeCss::getRelPathCssCacheDir() .'one')) { Misc::rmDir( WP_CONTENT_DIR . OptimizeCss::getRelPathCssCacheDir() .'one' ); }
-		if (is_dir(WP_CONTENT_DIR . OptimizeJs::getRelPathJsCacheDir()   .'one')) { Misc::rmDir( WP_CONTENT_DIR . OptimizeJs::getRelPathJsCacheDir()   .'one' ); }
+        foreach (array(OptimizeCss::getRelPathCssCacheDir(), OptimizeJs::getRelPathJsCacheDir()) as $dir) {
+            foreach (array('min', 'one') as $legacy) {
+                Misc::removeEmptyDirectory(WP_CONTENT_DIR . $dir . $legacy);
+            }
+        }
 	}
 
 	/**
@@ -2444,17 +2511,19 @@ class OptimizeCommon
 
 	/**
 	 * @param bool $includeHtmlTags
+	 * @param bool $directoryTotalsOnly Collect size and count per directory instead of individual sizes.
 	 *
 	 * @return array
      * @noinspection NestedAssignmentsUsageInspection
      */
-	public static function getStorageStats($includeHtmlTags = true)
+	public static function getStorageStats($includeHtmlTags = true, $directoryTotalsOnly = false)
 	{
 		$assetCleanUpCacheDir = WP_CONTENT_DIR . self::getRelPathPluginCacheDir();
 
 		if (is_dir($assetCleanUpCacheDir)) {
 			$dirItems = new \RecursiveDirectoryIterator($assetCleanUpCacheDir, \RecursiveDirectoryIterator::SKIP_DOTS);
 			$fileDirs = $fileDirsWithCssJs = array();
+            $fileCounts = array();
 
 			// All files
 			$totalFiles = 0;
@@ -2465,20 +2534,24 @@ class OptimizeCommon
 			$totalFilesAssets = 0;
 
 			foreach (new \RecursiveIteratorIterator($dirItems, \RecursiveIteratorIterator::SELF_FIRST, \RecursiveIteratorIterator::CATCH_GET_CHILD) as $item) {
-				$fileBaseName = trim(strrchr($item, '/'), '/');
-				$fileExt = strrchr($fileBaseName, '.');
+				$fileExt = strrchr($item->getFilename(), '.');
 
 				if ($item->isFile()) {
 					$fileSize = $item->getSize();
 
-					$fileDir = trim(dirname($item));
-					$fileDirs[$fileDir][] = $fileSize;
+					$fileDir = $item->getPath();
+                    if ($directoryTotalsOnly) {
+                        $fileDirs[$fileDir] = isset($fileDirs[$fileDir]) ? $fileDirs[$fileDir] + $fileSize : $fileSize;
+                        $fileCounts[$fileDir] = isset($fileCounts[$fileDir]) ? $fileCounts[$fileDir] + 1 : 1;
+                    } else {
+                        $fileDirs[$fileDir][] = $fileSize;
+                    }
 
 					$totalSize += $fileSize;
 					$totalFiles ++;
 
 					if (in_array($fileExt, array('.css', '.js'))) {
-						$fileDirsWithCssJs[] = $fileDir;
+						$fileDirsWithCssJs[$fileDir] = true;
 						$totalSizeAssets += $fileSize;
 						$totalFilesAssets ++;
 					}
@@ -2494,13 +2567,97 @@ class OptimizeCommon
 				'total_size_assets'  => MiscAdmin::formatBytes($totalSizeAssets, 2, '', $includeHtmlTags),
 				'total_files_assets' => $totalFilesAssets,
 
-				'dirs_files_sizes'   => $fileDirs,
-				'dirs_css_js'        => array_unique($fileDirsWithCssJs)
-			);
+				($directoryTotalsOnly ? 'dir_size_totals' : 'dirs_files_sizes') => $fileDirs,
+				'dirs_css_js'        => array_keys($fileDirsWithCssJs)
+			) + ($directoryTotalsOnly ? array('dir_file_counts' => $fileCounts) : array());
 		}
 
 		return array();
 	}
+
+
+    /**
+     * List direct files in filesystem order, retaining at most one page of names.
+     *
+     * @param string $relative Directory relative to this site's configured cache root.
+     * @param int $page One-based page number.
+     *
+     * @return array|false
+     */
+    public static function getStorageDirectoryPage($relative, $page)
+    {
+        if ( ! is_string($relative) || strpos($relative, "\0") !== false || strpos($relative, '\\') !== false ) {
+            return false;
+        }
+
+        $root = realpath(WP_CONTENT_DIR . self::getRelPathPluginCacheDir());
+
+        if ($root === false) {
+            return false;
+        }
+
+        $directory = $root;
+
+        if ($relative !== '') {
+            foreach (explode('/', $relative) as $component) {
+                if ($component === '' || $component === '.' || $component === '..') {
+                    return false;
+                }
+
+                $directory .= DIRECTORY_SEPARATOR . $component;
+            }
+        }
+
+        // Resolve every component before opening it, including any symlink or junction.
+        if (realpath($directory) !== $directory || ! is_dir($directory)) {
+            return false;
+        }
+
+        $handle = @opendir($directory);
+
+        if ($handle === false) {
+            return false;
+        }
+
+        $pageSize = 50;
+        $page     = max(1, (int)$page);
+        $total    = 0;
+        $lastPage = 1;
+        $files    = array();
+
+        try {
+            while (($name = readdir($handle)) !== false) {
+                if ($name === '.' || $name === '..' || ! is_file($directory . DIRECTORY_SEPARATOR . $name)) {
+                    continue;
+                }
+
+                $lastPage = 1 + (int)floor($total / $pageSize);
+
+                // If files disappeared since the last click, return the last available page.
+                if ($lastPage <= $page) {
+                    if ($total % $pageSize === 0) {
+                        $files = array();
+                    }
+
+                    $files[] = wp_check_invalid_utf8($name, true);
+                }
+
+                ++$total;
+            }
+        } finally {
+            closedir($handle);
+        }
+
+        $page = min($page, $lastPage);
+
+        return array(
+            'files' => $files,
+            'total' => $total,
+            'page'  => $page,
+            'start' => $total ? ($page - 1) * $pageSize + 1 : 0,
+            'end'   => min($page * $pageSize, $total)
+        );
+    }
 
 	/**
 	 * Prevent clear cache function in the following situations
@@ -2833,10 +2990,9 @@ class OptimizeCommon
 
 		// Stored in the "Disk": Local record
 		if ($fromLocation === 'disk') {
-			$dirToFilename = WP_CONTENT_DIR . self::getRelPathPluginCacheDir() . '_storage/'.self::$optimizedSingleFilesDir.'/';
-			$assetsFile = $dirToFilename . $transient.'.txt';
+            $assetsFile = self::storageFilePath($transient . '.txt', 'item');
 
-			if (is_file($assetsFile)) {
+            if ($assetsFile !== false && is_file($assetsFile)) {
 				$contents = trim( FileSystem::fileGetContents( $assetsFile ) );
 
                 if ($contents === 'no_alter') {
@@ -3023,25 +3179,10 @@ class OptimizeCommon
             return;
         }
 
-		$requestUriPath = (string) wp_parse_url($postPermalink, PHP_URL_PATH);
-        $requestUriPath = '/' . ltrim($requestUriPath, '/');
+        $path = wp_parse_url($postPermalink, PHP_URL_PATH);
+        $dirToFilename = self::storageDirectory(self::pageStorageParts($path === null ? '/' : $path));
 
-        $host = (string) wp_parse_url(site_url(), PHP_URL_HOST);
-
-        $baseDir = WP_CONTENT_DIR . self::getRelPathPluginCacheDir() . '/_storage/' . $host . '/';
-
-        $dirToFilename = $baseDir . ltrim($requestUriPath, '/');
-
-        // Normalize + ensure trailing slash for concatenation
-        $baseDir       = wp_normalize_path(trailingslashit($baseDir));
-        $dirToFilename = wp_normalize_path(trailingslashit($dirToFilename));
-
-        // Ensure we're still inside base dir
-        if (strpos($dirToFilename, $baseDir) !== 0) {
-            return;
-        }
-
-        if (is_dir($dirToFilename)) {
+        if ($dirToFilename !== false) {
             $clearOlderThanInSeconds = self::$cachedAssetFileExpiresIn;
 
             if ( ! isset(Main::instance()->settings['clear_cached_files_after']) ) {
@@ -3063,9 +3204,9 @@ class OptimizeCommon
 						continue;
 					}
 
-					$pathToFile = $dirToFilename . $wpacuFile;
+					$pathToFile = $dirToFilename . DIRECTORY_SEPARATOR . $wpacuFile;
 
-					if (strrchr($wpacuFile, '.') === '.json' && is_file($pathToFile)) {
+					if (strrchr($wpacuFile, '.') === '.json' && ! is_link($pathToFile) && is_file($pathToFile)) {
 						if ($checkTiming) {
 							$isExpired = ( strtotime( '-' . $clearOlderThanInSeconds . ' seconds' ) > filemtime($pathToFile) );
 
@@ -3075,7 +3216,7 @@ class OptimizeCommon
 							}
 						}
 
-						@unlink($dirToFilename . $wpacuFile);
+						@unlink($pathToFile);
 					}
 				}
 
@@ -3084,26 +3225,70 @@ class OptimizeCommon
 		}
 	}
 
-	/**
-	 * @param $targetDir
-     * @noinspection PhpUndefinedConstantInspection
-     * */
-	public static function rmNonEmptyItemsStorageDir($targetDir)
-	{
-		$dirFiles = glob($targetDir . '/*');
+    /**
+     * Yield children before their directory so empty folders can be removed immediately.
+     * Each recursion level holds one directory handle, regardless of the number of files.
+     *
+     * @param string $dir
+     * @param bool $recursive
+     * @param bool $skipHidden Match the storage sweep's original glob('*') behavior.
+     *
+     * @return \Generator
+     */
+    private static function cacheDirectoryEntries($dir, $recursive = true, $skipHidden = false)
+    {
+        $handle = is_link($dir) || ! is_dir($dir) ? false : @opendir($dir);
 
-		foreach ($dirFiles as $targetFile) {
-			if (is_dir($targetFile)) {
-				self::rmNonEmptyItemsStorageDir($targetFile);
-			} elseif(in_array(strrchr($targetFile, '.'), array('.txt', '.json'), true)) {
-				@unlink($targetFile);
-			}
-		}
+        if ($handle === false) {
+            return;
+        }
 
-		if (defined('WPACU_SITE_URL_HOST') && strpos($targetDir, WPACU_SITE_URL_HOST) !== false) {
-			Misc::rmDir($targetDir);
-		}
-	}
+        try {
+            while (($name = readdir($handle)) !== false) {
+                if ($name === '.' || $name === '..' || ($skipHidden && $name[0] === '.')) {
+                    continue;
+                }
+
+                $path = $dir . '/' . $name;
+                if (is_link($path)) {
+                    continue;
+                }
+
+                if ($recursive && is_dir($path)) {
+                    foreach (self::cacheDirectoryEntries($path, true, $skipHidden) as $child) {
+                        yield $child;
+                    }
+                }
+                yield $path;
+            }
+        } finally {
+            closedir($handle);
+        }
+    }
+
+    /**
+     * Remove storage metadata while preserving assets and hidden entries.
+     *
+     * @param string $targetDir
+     *
+     * @return void
+     */
+    public static function rmNonEmptyItemsStorageDir($targetDir)
+    {
+        foreach (self::cacheDirectoryEntries($targetDir, true, true) as $path) {
+            if (is_dir($path)) {
+                if (defined('WPACU_SITE_URL_HOST') && strpos($path, WPACU_SITE_URL_HOST) !== false) {
+                    Misc::removeEmptyDirectory($path);
+                }
+            } elseif (in_array(strrchr(basename($path), '.'), array('.txt', '.json'), true) && is_file($path)) {
+                @unlink($path);
+            }
+        }
+
+        if (defined('WPACU_SITE_URL_HOST') && strpos($targetDir, WPACU_SITE_URL_HOST) !== false) {
+            Misc::removeEmptyDirectory($targetDir);
+        }
+    }
 
 	/**
 	 * @param $assetContentSha1

@@ -544,6 +544,10 @@ class MainAdminPro
         $current_screen = \get_current_screen();
 
         if ($current_screen->base === 'term' && isset($current_screen->taxonomy) && $current_screen->taxonomy !== '') {
+            if (Main::instance()->settings['dashboard_show']) {
+                add_filter('wpacu_object_data', array(MainPro::class, 'wpacuObjectData'));
+            }
+
             add_action('admin_head', static function() {
                 // Make the CSS/JS List larger
                 ?>

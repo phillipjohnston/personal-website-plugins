@@ -189,6 +189,11 @@ class MinifyJs
                 continue;
             }
 
+            // Tracking scripts can include new event IDs on each page render.
+            if (isset($attributes['data-no-optimize']) && $attributes['data-no-optimize'] === '1') {
+                continue;
+            }
+
             // Preserve this pass's classic text/javascript eligibility. Other
             // executable types may have their fonts rewritten by the earlier
             // selective font pass, without opting them into this minifier.

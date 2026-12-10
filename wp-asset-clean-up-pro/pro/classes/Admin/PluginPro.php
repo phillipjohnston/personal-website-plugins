@@ -145,8 +145,9 @@ class PluginPro
             }
 		</style>
 
+		<?php \WpAssetCleanUp\Admin\JqueryLoader::printReadyHelper(); ?>
 		<script type="text/javascript">
-            jQuery(document).ready(function($) {
+            window.wpacuJqueryReady(function($) {
                 // Append the right class to the plugin row so the CSS above would take effect
                 $('input[value="wp-asset-clean-up-pro/wpacu.php"]').parent().next().addClass('wp-asset-clean-up-pro');
             });
@@ -176,8 +177,9 @@ class PluginPro
 		$wpacuProDataPlugin = WPACU_PLUGIN_BASE;
 		$wpacuProDataPluginBase = substr(strrchr(WPACU_PLUGIN_BASE, '/'), 1);
 		?>
+		<?php \WpAssetCleanUp\Admin\JqueryLoader::printReadyHelper(); ?>
 		<script type="text/javascript">
-            jQuery(document).ready( function($) {
+            window.wpacuJqueryReady(function($) {
                 $(document).ajaxComplete(function(event, xhr, settings) {
                     var $wpacuTryAltPluginUpdateElement = $('#wpacu-try-alt-plugin-update'),
                         $wpacuPluginUpdateFailedElement = $('tr.plugin-update-tr[data-plugin="<?php echo esc_js($wpacuProDataPlugin); ?>"]')
@@ -323,15 +325,7 @@ SVG;
 
 	    if ($licenseStatus !== 'valid') {
 		    if ($licenseStatus === 'expired') {
-                $renewalLinkDefault = 'https://www.gabelivan.com/customer-dashboard/license-update/';
-			    $renewalLink = get_option(WPACU_PLUGIN_ID . '_pro_license_renewal_link');
-
-                // If there is no renewal link, or it's not valid, use the default one
-                if ( ! ( $renewalLink && (strpos($renewalLink, 'wpacu_str_one=') !== false && strpos($renewalLink, 'wpacu_str_two=') !== false) ) ) {
-                    $renewalLink = $renewalLinkDefault;
-                }
-
-			    $links['renew_license'] = '<a data-wpacu-renewal-link="true" target="_blank" href="'.$renewalLink.'" style="font-weight: bold; color: green; position: relative; padding-left: 23px;">'.$renewExpiredLicense.' Renew license, save 15%</a><div style="margin-top: 2px;"><small style="color: green; font-style: italic; font-weight: 400;">An active license allows you to get the latest updates &amp; bug fixes from the Dashboard</small></div>';
+                $links['renew_license'] = '<a data-wpacu-renewal-link="true" target="_blank" href="'.esc_url(LicensePro::storedRenewalLink()).'" style="font-weight: bold; color: green; position: relative; padding-left: 23px;">'.$renewExpiredLicense.' '.esc_html(LicensePro::renewalLabel()).'</a><div style="margin-top: 2px;"><small style="color: green; font-style: italic; font-weight: 400;">An active license allows you to get the latest updates &amp; bug fixes from the Dashboard</small></div>';
 		    } elseif($licenseStatus === 'disabled') {
 			    $links['disabled_license'] = '<div style="margin-top: 2px;"><small style="color: #32373c; font-style: italic; font-weight: 400;">It looks like the license has been disabled. It usually happens when a refund has been issued.</small><br /><small style="color: #32373c; font-style: italic; font-weight: 400;"> If you believe this is a mistake and the license should be active, <a target="_blank" href="https://www.gabelivan.com/contact/">please write a support ticket</a>.</small></div>';
 		    } else {

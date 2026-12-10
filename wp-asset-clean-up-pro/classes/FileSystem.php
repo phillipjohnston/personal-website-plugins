@@ -49,7 +49,13 @@ class FileSystem
      */
     public static function fileGetContents($localPathToFile, $alter = '', &$hadImports = false)
     {
-        $content    = self::fileJustGetContents($localPathToFile);
+        $content = self::fileJustGetContents($localPathToFile);
+
+        // Inside a combined file, a UTF-8 BOM is no longer at the start and hides the next CSS rule.
+        if ($alter === 'combine_css_imports' && is_string($content) && strncmp($content, "\xEF\xBB\xBF", 3) === 0) {
+            $content = substr($content, 3);
+        }
+
         $hadImports = $alter === 'combine_css_imports' && is_string($content) && OptimizeCss::hasImportRule($content);
 
         if ($hadImports) {
@@ -74,6 +80,52 @@ class FileSystem
 
 		return self::init()->get_contents($localPathToFile);
 	}
+
+    /**
+     * Publish an individual optimized file only after the complete asset is ready to serve.
+     */
+    public static function writeOptimizedAsset($itemDirectory, $filename, $contents)
+    {
+        $parts = explode('/', $filename);
+        $name  = array_pop($parts);
+        if ( ! preg_match('~^[^/\\\\\x00]+\.(?:css|js)$~D', $name) || is_link(dirname($itemDirectory)) || is_link($itemDirectory) ) {
+            return false;
+        }
+
+        $directory = $itemDirectory;
+        if ( ! is_dir($directory) && ! wp_mkdir_p($directory) && ! is_dir($directory) ) {
+            return false;
+        }
+        foreach ($parts as $part) {
+            if ( ! preg_match('~^[a-zA-Z0-9_-]+$~D', $part) ) {
+                return false;
+            }
+            $directory .= '/' . $part;
+            if ( is_link($directory) || ( ! is_dir($directory) && ! @mkdir($directory, FS_CHMOD_DIR) && ! is_dir($directory) ) ) {
+                return false;
+            }
+        }
+
+        $temporary = @tempnam($directory, '.wpacu-');
+        if ($temporary === false) {
+            return false;
+        }
+        $target = $directory . '/' . $name;
+        try {
+            if (realpath(dirname($temporary)) !== realpath($directory) || is_link($target)) {
+                return false;
+            }
+            $written = self::filePutContents($temporary, $contents);
+            if ( ! $written || (is_int($written) && $written !== strlen($contents)) || ! @chmod($temporary, FS_CHMOD_FILE) ) {
+                return false;
+            }
+            return @rename($temporary, $target);
+        } finally {
+            if (is_file($temporary)) {
+                @unlink($temporary);
+            }
+        }
+    }
 
 	/**
 	 * @param $localPathToFile

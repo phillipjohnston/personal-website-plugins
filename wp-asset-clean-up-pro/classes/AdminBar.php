@@ -1,8 +1,6 @@
 <?php
 namespace WpAssetCleanUp;
 
-use WpAssetCleanUp\OptimiseAssets\OptimizeCommon;
-
 /**
  * Class AdminBar
  * @package WpAssetCleanUp
@@ -109,15 +107,17 @@ JS;
     }
 
 	/**
-	 *
+	 * @return void
 	 */
 	public function inlineCode()
 	{
+        $showRuleDetails = ! is_admin() || apply_filters('wpacu_internal_admin_bar_any_unloaded_items', false);
 		if (! is_admin()) {
 			include __DIR__ . '/../templates/admin-bar-paused-optimizations.php';
 		}
 		?>
 		<style <?php echo Misc::getStyleTypeAttribute(); ?> data-wpacu-own-inline-style="true">
+            <?php if ($showRuleDetails) { ?>
             #wpadminbar #wp-admin-bar-assetcleanup-inactive-unload-rules {
                 position: relative;
                 border-top: 1px solid #d63638;
@@ -213,6 +213,8 @@ JS;
                 overflow-x: visible !important;
             }
 
+            <?php } ?>
+
             #wp-admin-bar-assetcleanup-parent span.dashicons {
                 width: 15px;
                 height: 15px;
@@ -283,54 +285,31 @@ JS;
                 box-sizing: border-box;
             }
 
-            #wpadminbar #wp-admin-bar-assetcleanup-clear-css-js-files-cache > .ab-item {
-                padding: 0;
-            }
-
-            #wpadminbar #wp-admin-bar-assetcleanup-clear-css-js-files-cache button.ab-item {
-                width: 100%;
-                margin: 0;
-                padding: 0 10px;
-                border: 0;
-                box-sizing: border-box;
-                background: transparent;
-                color: inherit;
-                text-align: left;
-                cursor: pointer;
-            }
-
-            #wpadminbar #wp-admin-bar-assetcleanup-clear-css-js-files-cache button.ab-item:hover,
-            #wpadminbar #wp-admin-bar-assetcleanup-clear-css-js-files-cache button.ab-item:focus {
-                color: #72aee6;
-            }
 		</style>
 
         <?php
         ?>
 
-        <?php do_action('wpacu_internal_admin_bar_inline_code_after_css'); ?>
+        <?php
+        do_action('wpacu_internal_admin_bar_inline_code_after_css', $showRuleDetails);
+
+        if ( ! $showRuleDetails ) {
+            return;
+        }
+
+        Admin\JqueryLoader::printReadyHelper();
+        ?>
 
         <script <?php echo Misc::getScriptTypeAttribute(); ?> data-wpacu-own-inline-script="true">
             document.addEventListener('DOMContentLoaded', function () {
-                if ( ! window.jQuery ) {
-                    return;
+                // Make it easier to go through the menu and sub-menu
+                var rootSelector = '#wp-admin-bar-assetcleanup-parent';
+                var root = document.querySelector(rootSelector);
+                if (root && root.querySelector('.ab-sub-wrapper .menupop')) {
+                    window.wpacuJqueryReady(initSubmenus);
                 }
 
-                // Make it easier to go through the menu and sub-menu
-                (function ($) {
-                    var rootSelector = '#wp-admin-bar-assetcleanup-parent';
-                    var root = document.querySelector(rootSelector);
-
-                    // No menu? Stop here!
-                    if ( ! root ) {
-                        return;
-                    }
-
-                    // No extra levels? Stop here!
-                    if ( ! root.querySelector('.ab-sub-wrapper .menupop') ) {
-                        return;
-                    }
-
+                function initSubmenus($) {
                     var closeTimer = null;
 
                     function openPath(menu) {
@@ -465,7 +444,7 @@ JS;
                         openPath(menu);
                     }, true);
 
-                    })(jQuery);
+                    }
 
                 // [START] Move unload info tooltip to left if the space is limited on the right
                 var tooltipItems = document.querySelectorAll(
@@ -569,10 +548,16 @@ JS;
 	}
 
     /**
+     * @param bool $showRuleDetails
+     *
      * @return void
      */
-    public function addExtraInlineCss()
+    public function addExtraInlineCss($showRuleDetails = true)
     {
+        if ( ! $showRuleDetails ) {
+            return;
+        }
+
         ?>
         <style <?php echo Misc::getStyleTypeAttribute(); ?> data-wpacu-own-inline-style="true">
         <?php if ( ! is_admin() ) { ?>
@@ -580,10 +565,10 @@ JS;
             display: flex;
             align-items: center;
             gap: 6px;
-            background: #253a3e;
-            color: #d5eeeb;
+            background: #154247;
+            color: #e2f6f7;
             font-weight: 600;
-            box-shadow: inset 0 -1px #499b94;
+            box-shadow: inset 0 -1px #008f9d;
         }
 
         #wpadminbar #wp-admin-bar-assetcleanup-optimize-page .dashicons-performance,
@@ -593,18 +578,18 @@ JS;
             font-family: dashicons;
             font-size: 17px;
             line-height: 20px;
-            color: #8fd2c8;
+            color: #8edce3;
         }
 
         #wpadminbar #wp-admin-bar-assetcleanup-optimize-page:hover > .ab-item,
         #wpadminbar #wp-admin-bar-assetcleanup-optimize-page > .ab-item:focus {
-            background: #304b50;
+            background: #15565e;
             color: #fff;
-            box-shadow: inset 0 -1px #a1dfd3;
+            box-shadow: inset 0 -1px #8edce3;
         }
 
         #wpadminbar #wp-admin-bar-assetcleanup-optimize-page > .ab-item:focus-visible {
-            outline: 2px solid #a1dfd3;
+            outline: 2px solid #8edce3;
             outline-offset: -2px;
         }
         <?php } ?>
@@ -973,21 +958,12 @@ JS;
 			'href'   => esc_url(admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_settings'))
 		));
 
-        // The cache manager handles this click via AJAX; keep the form as a fallback.
-        // A real POST form also works when JavaScript is disabled or cannot initialize.
-        $clearCacheForm = '<form method="post" action="' . esc_url(OptimizeCommon::generateClearCachingUrl()) . '">'
-            . '<input type="hidden" name="action" value="assetcleanup_clear_assets_cache" />'
-            . '<input type="hidden" name="wpacu_dash_area" value="' . (is_admin() ? '1' : '') . '" />'
-            . OptimizeCommon::getClearCacheNonceField('wpacu_admin_bar_clear_cache_nonce')
-            . '<button type="submit" class="ab-item wpacu-clear-cache-link">'
-            . esc_html__('Clear CSS/JS Files Cache', 'wp-asset-clean-up')
-            . '</button></form>';
-
+        // Keep cache form fields off third-party screens. Quick Actions provides the native POST fallback.
 		$wp_admin_bar->add_menu(array(
 			'parent' => 'assetcleanup-parent',
 			'id'     => 'assetcleanup-clear-css-js-files-cache',
-			'title'  => $clearCacheForm,
-			'href'   => false
+			'title'  => esc_html__('Clear CSS/JS Files Cache', 'wp-asset-clean-up'),
+			'href'   => admin_url('admin.php?page=' . WPACU_PLUGIN_ID . '_settings') . '#wpacu-quick-actions'
 		));
 
 		// Only trigger in the front-end view

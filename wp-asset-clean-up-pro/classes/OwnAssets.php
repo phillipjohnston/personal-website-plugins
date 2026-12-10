@@ -21,6 +21,11 @@ class OwnAssets
 	 */
 	public static $ownAssets = array('styles' => array(), 'scripts' => array());
 
+    /**
+     * @var bool Load the cache controls on the first toolbar submission.
+     */
+    private $lazyToolbarCache = false;
+
 	/**
 	 *
 	 */
@@ -188,7 +193,7 @@ class OwnAssets
         );
 
         $chosenScriptInline = <<<JS
-jQuery(document).ready(function($) {
+(window.wpacuJqueryReady || window.jQuery)(function($) {
     if (typeof window.wpacuInitChosen !== 'function') {
         return;
     }
@@ -303,10 +308,18 @@ JS;
 	 */
 	public function init()
     {
-        add_filter('wpacu_internal_object_data', array($this, 'objectData'));
+        if (isset($_GET['page']) && $_GET['page'] === WPACU_PLUGIN_ID . '_assets_manager') {
+            add_filter('wpacu_internal_object_data', array($this, 'objectData'));
+        }
 
         add_action('admin_enqueue_scripts',      array($this, 'stylesAndScriptsForAdmin'));
         add_action('wp_enqueue_scripts',         array($this, 'stylesAndScriptsForPublic'));
+
+        // The block editor also runs wp_print_scripts while building its private iframe.
+        $headHook   = is_admin() ? 'admin_print_scripts' : 'wp_print_scripts';
+        $footerHook = is_admin() ? 'admin_print_footer_scripts' : 'wp_print_footer_scripts';
+        add_action($headHook,   array(Admin\JqueryLoader::class, 'printForQueuedScripts'), is_admin() ? 19 : PHP_INT_MAX);
+        add_action($footerHook, array(Admin\JqueryLoader::class, 'printForQueuedScripts'), 9);
 
         // Query strings for debugging purpuses: 'wpacu_unload_own_style_assets', 'wpacu_unload_own_script_assets'
         // e.g. wpacu_unload_own_style_assets=handle | wpacu_unload_own_script_assets=handle1,handle2
@@ -400,17 +413,114 @@ JS;
     }
 
     /**
+     * Load the cache manager on the first toolbar click.
+     *
+     * @return void
+     */
+    private function printToolbarCacheLoader()
+    {
+        $style  = self::$ownAssets['styles']['style_cache_manager'];
+        $script = self::$ownAssets['scripts']['script_cache_manager'];
+        $urls   = array();
+
+        foreach (array('style' => $style, 'script' => $script) as $type => $asset) {
+            $url         = add_query_arg('ver', self::assetVer($asset['rel_path']), plugins_url($asset['rel_path'], WPACU_PLUGIN_FILE));
+            $urls[$type] = html_entity_decode(apply_filters($type . '_loader_src', $url, $asset['handle']), ENT_QUOTES, 'UTF-8');
+        }
+
+        $jsonFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+        $urlsJson  = wp_json_encode($urls, $jsonFlags);
+        $dataJson  = wp_json_encode(self::getAdminCacheData(), $jsonFlags);
+
+        if ( ! $urlsJson || ! $dataJson ) {
+            return;
+        }
+
+        $loader = <<<JS
+(function () {
+    var pending = false;
+    var nonce = document.currentScript && document.currentScript.nonce;
+    function start(event) {
+        var link = event.target.closest && event.target.closest('#wp-admin-bar-assetcleanup-clear-css-js-files-cache > a');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) { return; }
+        var spinner = document.getElementById('wpacu-toolbar-cache-spinner');
+        if (!spinner || !spinner.content || !window.Promise || event.defaultPrevented) { return; }
+        event.preventDefault();
+        if (pending) { return; }
+        pending = true;
+        link.setAttribute('aria-busy', 'true');
+        var urls = $urlsJson;
+        var finished = false;
+        var timeout = setTimeout(openQuickActions, 15000);
+        function load(tag, attributes) {
+            return new Promise(function (resolve, reject) {
+                var element = document.createElement(tag);
+                element.onload = resolve;
+                element.onerror = reject;
+                if (nonce) { element.nonce = nonce; }
+                Object.keys(attributes).forEach(function (name) { element.setAttribute(name, attributes[name]); });
+                document.head.appendChild(element);
+            });
+        }
+        function openQuickActions() {
+            if (finished) { return; }
+            finished = true;
+            clearTimeout(timeout);
+            document.removeEventListener('click', start);
+            link.removeAttribute('aria-busy');
+            window.location.assign(link.href);
+        }
+        function resume() {
+            if (finished) { return; }
+            clearTimeout(timeout);
+            if (!window.wpacuCacheManager) { openQuickActions(); return; }
+            finished = true;
+            document.removeEventListener('click', start);
+            link.removeAttribute('aria-busy');
+            document.body.appendChild(spinner.content);
+            link.click();
+        }
+        window.wpacu_object = $dataJson;
+        Promise.all([load('link', {rel: 'stylesheet', href: urls.style}), load('script', {src: urls.script})])
+            .then(function () {
+                if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', resume); }
+                else { resume(); }
+            }).catch(openQuickActions);
+    }
+    document.addEventListener('click', start);
+}());
+JS;
+        echo self::getInlineScriptTag($loader, array('id' => 'wpacu-toolbar-cache-loader'));
+    }
+
+    /**
      * Cache feedback for the toolbar in both the front end and wp-admin.
+     *
+     * @return void
      */
     public function inlineCommonCodeFooter()
     {
-        if (Main::isPluginClearCacheLinkAccessible()) {
-            global $wp_scripts;
+        $cacheScript = self::$ownAssets['scripts']['script_cache_manager']['handle'];
+        $enqueued    = wp_script_is($cacheScript, 'enqueued');
 
-            if ( ! in_array(self::$ownAssets['scripts']['script_cache_manager']['handle'], array_keys($wp_scripts->registered)) ) {
-                return;
-            }
-            ?>
+        // A footer extension may have queued a dependent script since the head was printed.
+        if ($this->lazyToolbarCache && $enqueued) {
+            $this->lazyToolbarCache = false;
+            wp_enqueue_style(self::$ownAssets['styles']['style_cache_manager']['handle']);
+        }
+
+        if ($this->lazyToolbarCache) {
+            $this->printToolbarCacheLoader();
+        } elseif ( ( ! $enqueued && ! wp_script_is($cacheScript, 'done') )
+            || ( ! is_admin() && ! Main::isPluginClearCacheLinkAccessible() ) ) {
+            return;
+        }
+
+        // A template keeps the spinner image inert until the user requests the cache manager.
+        if ($this->lazyToolbarCache) {
+            echo '<template id="wpacu-toolbar-cache-spinner">';
+        }
+        ?>
             <div id="wpacu-main-loading-spinner" class="wpacu_hide">
                 <div id="wpacu-main-loading-spinner-content">
                     <div>
@@ -427,13 +537,23 @@ JS;
                     </div>
                 </div>
             </div>
-            <?php
+            <dialog id="wpacu-cache-clear-error" aria-labelledby="wpacu-cache-clear-error-title">
+                <h2 id="wpacu-cache-clear-error-title"><?php esc_html_e('Cache cleanup interrupted', 'wp-asset-clean-up'); ?></h2>
+                <p data-error-detail></p>
+                <button type="button" class="button" data-error-close><?php esc_html_e('Close', 'wp-asset-clean-up'); ?></button>
+                <button type="button" class="button" data-error-action
+                        data-toolbar-label="<?php esc_attr_e('Open Quick Actions', 'wp-asset-clean-up'); ?>"
+                        data-form-label="<?php esc_attr_e('Use standard cache clear', 'wp-asset-clean-up'); ?>"></button>
+            </dialog>
+        <?php
+        if ($this->lazyToolbarCache) {
+            echo '</template>';
         }
     }
 
 	/**
-	 *
-	 */
+     * @return void
+     */
 	public function inlineAdminHeadCode()
 	{
 		?>
@@ -481,6 +601,12 @@ JS;
             }
         </style>
 
+        <?php
+        // The area spinner is used by the Settings and manager page templates.
+        if ( ! Menu::isPluginPage() ) {
+            return;
+        }
+        ?>
         <script>
         (function (window, document) {
             'use strict';
@@ -1002,7 +1128,7 @@ JS;
                     var hashFromUrl = location.href.substr(location.href.indexOf('#'));
                     //wpacuTabOpenSettingsArea(event, hashFromUrl.substring(1));
                     //console.log(hashFromUrl);
-                    jQuery('a[href="'+ hashFromUrl +'"]').trigger('click');
+                    window.wpacuJqueryReady(function ($) { $('a[href="'+ hashFromUrl +'"]').trigger('click'); });
                     //console.log(hashFromUrl.substring(1));
                 }
             </script>
@@ -1050,7 +1176,7 @@ JS;
     }
 
     /**
-     *
+     * @return void
      */
     public function stylesAndScriptsForAdmin()
     {
@@ -1058,9 +1184,56 @@ JS;
 			return;
 		}
 
-        $this->_enqueueAdminStyles();
-		$this->_enqueueAdminScripts();
+        $loadCore = self::shouldLoadCoreAssets();
+        $script   = self::$ownAssets['scripts']['script_cache_manager'];
+
+        wp_register_script($script['handle'], plugins_url($script['rel_path'], WPACU_PLUGIN_FILE), array(), self::assetVer($script['rel_path']));
+
+        if ( ! $loadCore ) {
+            $style = self::$ownAssets['styles']['style_cache_manager'];
+            wp_register_style($style['handle'], plugins_url($style['rel_path'], WPACU_PLUGIN_FILE), array(), self::assetVer($style['rel_path']));
+        }
+
+        // Extensions can consume or customize the complete object on their own admin screens.
+        if ($loadCore || has_filter('wpacu_object_data') || has_filter('wpacu_internal_object_data')) {
+            $data = self::generateObjectData();
+        } else {
+            $actions = self::getCacheActions();
+
+            if ( ! $actions['clear_cache_via_ajax'] && ! $actions['clear_other_caches'] ) {
+                // With AJAX disabled, the toolbar link opens the Quick Actions form.
+                $this->lazyToolbarCache = Main::isPluginClearCacheLinkAccessible()
+                    && apply_filters('wpacu_admin_toolbar_cache_ajax', true);
+                add_filter('print_scripts_array', array($this, 'localizeCacheScriptDependency'));
+                return;
+            }
+
+            $data = self::getAdminCacheData($actions);
+        }
+
+        $this->_enqueueAdminStyles($loadCore);
+        $this->_enqueueAdminScripts($loadCore, self::applyInternalFilterWithFallback('wpacu_internal_object_data', 'wpacu_object_data', $data));
 	}
+
+    /**
+     * An admin extension can explicitly depend on the cache script and its original data.
+     *
+     * @param array $handles
+     * @return array
+     */
+    public function localizeCacheScriptDependency($handles)
+    {
+        $handle = self::$ownAssets['scripts']['script_cache_manager']['handle'];
+
+        if (in_array($handle, $handles, true)) {
+            remove_filter('print_scripts_array', array($this, __FUNCTION__));
+            $this->lazyToolbarCache = false;
+            wp_enqueue_style(self::$ownAssets['styles']['style_cache_manager']['handle']);
+            wp_localize_script($handle, 'wpacu_object', self::applyInternalFilterWithFallback('wpacu_internal_object_data', 'wpacu_object_data', self::generateObjectData()));
+        }
+
+        return $handles;
+    }
 
 	/**
 	 *
@@ -1093,18 +1266,15 @@ JS;
     }
 
 	/**
-	 *
-	 */
-	private function _enqueueAdminStyles()
+     * @param bool $loadCore
+     *
+     * @return void
+     */
+	private function _enqueueAdminStyles($loadCore)
     {
-        if ( ! self::shouldLoadCoreAssets()) {
+        if ( ! $loadCore ) {
             // The toolbar cache manager also needs feedback outside the plugin's own pages.
-            wp_enqueue_style(
-                self::$ownAssets['styles']['style_cache_manager']['handle'],
-                plugins_url(self::$ownAssets['styles']['style_cache_manager']['rel_path'], WPACU_PLUGIN_FILE),
-                array(),
-                self::assetVer(self::$ownAssets['styles']['style_cache_manager']['rel_path'])
-            );
+            wp_enqueue_style(self::$ownAssets['styles']['style_cache_manager']['handle']);
             return;
         }
 
@@ -1114,6 +1284,11 @@ JS;
             array(),
             self::assetVer(self::$ownAssets['styles']['style_core']['rel_path'])
         );
+
+        // A cross-document admin transition can block clicks on Quick Actions when scripting is disabled.
+        if (Misc::getVar('get', 'page') === WPACU_PLUGIN_ID . '_settings') {
+            wp_add_inline_style('wp-view-transitions-admin', '@media (scripting: none) { @view-transition { navigation: none; } }');
+        }
 
         if (in_array(Misc::getVar('get', 'page'), array(WPACU_PLUGIN_ID . '_assets_manager', WPACU_PLUGIN_ID . '_plugins_manager'), true)) {
             $selectsSuffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || isset($_GET['wpacu_debug']) ? '' : '.min';
@@ -1144,28 +1319,22 @@ JS;
     }
 
 	/**
-	 *
-     * @noinspection NestedAssignmentsUsageInspection
+     * @param bool $loadCore
+     * @param array $data
+     *
+     * @return void
      */
-	private function _enqueueAdminScripts()
+	private function _enqueueAdminScripts($loadCore, $data)
     {
-        // Cache Manager will always load if any of the plugin's assets have to load
-        wp_register_script(
-            self::$ownAssets['scripts']['script_cache_manager']['handle'],
-            plugins_url(self::$ownAssets['scripts']['script_cache_manager']['rel_path'], WPACU_PLUGIN_FILE),
-            array(),
-            self::assetVer(self::$ownAssets['scripts']['script_cache_manager']['rel_path'])
-        );
-
         wp_localize_script(
             self::$ownAssets['scripts']['script_cache_manager']['handle'],
             'wpacu_object',
-            self::applyInternalFilterWithFallback('wpacu_internal_object_data', 'wpacu_object_data', self::generateObjectData())
+            $data
         );
 
         wp_enqueue_script(self::$ownAssets['scripts']['script_cache_manager']['handle']);
 
-        if ( ! self::shouldLoadCoreAssets() ) {
+        if ( ! $loadCore ) {
             // Only load everything below in specific pages (e.g. own plugin page, edit post page with CSS/JS manager shown, .etc)
             return;
         }
@@ -1333,7 +1502,7 @@ JS;
 			);
 
 			$tooltipsterScriptInline = <<<JS
-jQuery(document).ready(function($) { $('.wpacu-tooltip').tooltipster({ contentCloning: true, delay: 0 }); });
+(window.wpacuJqueryReady || window.jQuery)(function($) { $('.wpacu-tooltip').tooltipster({ contentCloning: true, delay: 0 }); });
 JS;
 			wp_add_inline_script(self::$ownAssets['scripts']['tooltipster']['handle'], $tooltipsterScriptInline);
 			// [End] Tooltipster Script
@@ -1345,6 +1514,7 @@ JS;
         if (isset($_GET['page'], $_GET['wpacu_sub_page']) &&
             $_GET['page'] === WPACU_PLUGIN_ID . '_assets_manager' &&
             $_GET['wpacu_sub_page'] === 'manage_critical_css') {
+            Admin\JqueryLoader::includeConsumer('wp-theme-plugin-editor');
             wp_enqueue_script( 'wp-theme-plugin-editor' );
             wp_enqueue_style( 'wp-codemirror' );
 
@@ -1378,7 +1548,7 @@ JS;
             wp_localize_script( 'jquery', 'wpacu_cm_settings', $cm_settings );
 
             $wpacuCodeMirrorInlineScript = <<<JS
-jQuery(document).ready(function($) {
+(window.wpacuJqueryReady || window.jQuery)(function($) {
   // Editable CSS
   var \$wpacuCssEditorTextarea = $('#wpacu-css-editor-textarea'),
       wpacuEditor = false;
@@ -1575,26 +1745,7 @@ CSS;
 
         if (is_admin()) {
             // Dashboard View
-            if (self::checkForFetchUrlInDashboardView()) {
-                // e.g. edit category page (where the CSS/JS manager is loading)
-                $pageUrl = self::getFetchUrlDashboardView($postId);
-
-                if ($pageUrl && Misc::isHttpsSecure()) {
-                    $pageUrl = str_replace('http://', 'https://', $pageUrl);
-                }
-            } else {
-                // The cache is cleared most likely outside the CSS/JS manager
-                // e.g. after a theme switch
-                $pageUrl = home_url('/'); // get the public homepage URL, which can differ from the WordPress installation URL
-
-                // In a multilingual setup, the public homepage can include a language directory
-                // (e.g. /en/). Avoid preloading the unprefixed URL as it can redirect indefinitely.
-                $localizedHomeUrl = apply_filters('wpml_home_url', $pageUrl);
-
-                if (is_string($localizedHomeUrl) && esc_url_raw($localizedHomeUrl) !== '') {
-                    $pageUrl = $localizedHomeUrl;
-                }
-            }
+            $pageUrl = self::getAdminPreloadUrl($postId);
 
             // Get the current hostname from the current URL request
             $currentHost          = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
@@ -1731,10 +1882,6 @@ HTML;
                 $wpacuObjectData['wpacu_taxonomy'] = sanitize_text_field($_GET['wpacu_taxonomy']);
             }
 
-            if (get_transient(WPACU_PLUGIN_ID.'_clear_assets_cache')) {
-                $wpacuObjectData['clear_cache'] = true;
-                delete_transient(WPACU_PLUGIN_ID.'_clear_assets_cache');
-            }
         }
 
         $wpacuObjectData['source_load_error_msg'] = __('The source might not be reachable', 'wp-asset-clean-up');
@@ -1746,43 +1893,7 @@ HTML;
             $wpacuObjectData['wpacu_ajax_get_post_type_terms_nonce'] = wp_create_nonce('wpacu_ajax_get_post_type_terms_nonce');
         }
 
-        // After homepage/post/page is saved and the page is reloaded, clear the cache
-        // Cache clearing default values
-        $wpacuObjectData['clear_cache_via_ajax'] = $wpacuObjectData['clear_other_caches'] = false; // default
-
-        /*
-         * [Start] Trigger plugin cache and other plugins'/system caches
-         */
-        if (self::clearCacheViaAjax()) {
-            // Instruct the script to trigger clearing the cache via AJAX
-            $wpacuObjectData['clear_cache_via_ajax'] = true;
-        }
-        /*
-         * [End] Trigger plugin cache and other plugins'/system caches
-         */
-
-        /*
-         * [Start] Trigger ONLY other plugins'/system caches
-         */
-        // When click the "Clear CSS/JS Files Cache" link within the Dashboard (e.g. toolbar or quick action areas)
-        // Cache was already cleared; Do not clear it again (save resources); Clear other caches
-        // Make sure the referrer (it needs to have one) is the same URI as the currently loaded one (without any extra parameters)
-        $wpacuClearOtherCaches = false;
-        $wpacuReferrer         = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
-
-        if ($wpacuReferrer) {
-            list(,$wpacuUriFromReferrer ) = explode('//' . parse_url($wpacuReferrer, PHP_URL_HOST), $wpacuReferrer);
-            $wpacuRequestUri              = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-            $wpacuClearOtherCaches        = ($wpacuUriFromReferrer === $wpacuRequestUri);
-        }
-
-        if ($wpacuClearOtherCaches && get_transient(WPACU_PLUGIN_ID . '_clear_assets_cache_via_link')) {
-            delete_transient(WPACU_PLUGIN_ID . '_clear_assets_cache_via_link');
-            $wpacuObjectData['clear_other_caches'] = true;
-        }
-        /*
-         * [End] Trigger ONLY other plugins'/system caches
-         */
+        $wpacuObjectData = array_merge($wpacuObjectData, self::getCacheActions());
 
         $wpacuObjectData['redirected_fetch_title'] = __('The selected page redirects to a different URL.', 'wp-asset-clean-up');
         $wpacuObjectData['redirected_fetch_message'] = __('Asset CleanUp stopped the fetch because the destination may load a different set of CSS/JS files.', 'wp-asset-clean-up');
@@ -1816,6 +1927,113 @@ HTML;
             );
         }
 
+        $wpacuObjectData = self::cacheIntegrationData($wpacuObjectData);
+        $wpacuObjectData = self::wpacuObjectSecurityNonces($wpacuObjectData);
+        $wpacuObjectData = self::wpacuObjectDataFetchErrors($wpacuObjectData);
+        $wpacuObjectData = self::wpacuObjectDataConfirmsAlertsMsg($wpacuObjectData);
+
+        return $wpacuObjectData;
+    }
+
+    /**
+     * @param int $postId
+     *
+     * @return string
+     */
+    private static function getAdminPreloadUrl($postId)
+    {
+        if (self::checkForFetchUrlInDashboardView()) {
+            // e.g. edit category page (where the CSS/JS manager is loading)
+            $pageUrl = self::getFetchUrlDashboardView($postId);
+
+            if ($pageUrl && Misc::isHttpsSecure()) {
+                $pageUrl = str_replace('http://', 'https://', $pageUrl);
+            }
+        } else {
+            // The cache is cleared most likely outside the CSS/JS manager
+            // e.g. after a theme switch
+            $pageUrl = home_url('/'); // get the public homepage URL, which can differ from the WordPress installation URL
+
+            // In a multilingual setup, the public homepage can include a language directory
+            // (e.g. /en/). Avoid preloading the unprefixed URL as it can redirect indefinitely.
+            $localizedHomeUrl = apply_filters('wpml_home_url', $pageUrl);
+
+            if (is_string($localizedHomeUrl) && esc_url_raw($localizedHomeUrl) !== '') {
+                $pageUrl = $localizedHomeUrl;
+            }
+        }
+
+        return $pageUrl;
+    }
+
+    /**
+     * Consume one-shot cache signals only on a page that can run the cache manager.
+     *
+     * @return array
+     */
+    private static function getCacheActions()
+    {
+        $actions = array(
+            'clear_cache_via_ajax' => self::clearCacheViaAjax(),
+            'clear_other_caches'   => false
+        );
+
+        $themeChangeKey = WPACU_PLUGIN_ID . '_clear_assets_cache';
+
+        if (is_admin() && get_transient($themeChangeKey) && delete_transient($themeChangeKey)) {
+            $actions['clear_cache']          = true;
+            $actions['clear_cache_via_ajax'] = true;
+        }
+
+        $referrer = isset($_SERVER['HTTP_REFERER']) ? wp_parse_url($_SERVER['HTTP_REFERER']) : false;
+        $sameUri  = isset($referrer['path'], $_SERVER['REQUEST_URI'])
+            && $referrer['path'] . (isset($referrer['query']) ? '?' . $referrer['query'] : '') === $_SERVER['REQUEST_URI'];
+
+        $viaLinkKey = WPACU_PLUGIN_ID . '_clear_assets_cache_via_link';
+        $afterPost  = isset($_GET['wpacu_cache_cleared']) && $_GET['wpacu_cache_cleared'] === '1';
+
+        if ($sameUri || $afterPost) {
+            $pending = get_transient($viaLinkKey);
+
+            // Older forms stored a boolean for both integrations. A new POST has already purged Cache Enabler.
+            if ($pending && ($pending !== 'autoptimize' || $afterPost) && delete_transient($viaLinkKey)) {
+                $actions['clear_other_caches'] = true;
+
+                if ($pending === 'autoptimize') {
+                    $actions['cache_enabler_already_cleared'] = true;
+                }
+            }
+        }
+
+        return $actions;
+    }
+
+    /**
+     * @param array $data
+     *
+     * @return array
+     */
+    private static function getAdminCacheData($data = array())
+    {
+        $postId = isset($_GET['post']) ? (int) $_GET['post'] : 0;
+
+        $data['page_url']                     = self::getAdminPreloadUrl($postId);
+        $data['plugin_prefix']                = WPACU_PLUGIN_ID;
+        $data['plugin_title']                 = WPACU_PLUGIN_TITLE;
+        $data['ajax_url']                     = admin_url('admin-ajax.php');
+        $data['wpacu_ajax_clear_cache_nonce'] = wp_create_nonce('wpacu_ajax_clear_cache_nonce');
+        $data['wpacu_ajax_preload_url_nonce'] = wp_create_nonce('wpacu_ajax_preload_url_nonce');
+
+        return self::cacheProgressMessages(self::cacheIntegrationData($data));
+    }
+
+    /**
+     * @param array $wpacuObjectData
+     *
+     * @return array
+     */
+    private static function cacheIntegrationData($wpacuObjectData)
+    {
         /*
          * Whether to clear Autoptimize Cache or not (if the plugin is enabled)
          */
@@ -1838,9 +2056,29 @@ HTML;
             }
         }
 
-        $wpacuObjectData = self::wpacuObjectSecurityNonces($wpacuObjectData);
-        $wpacuObjectData = self::wpacuObjectDataFetchErrors($wpacuObjectData);
-        $wpacuObjectData = self::wpacuObjectDataConfirmsAlertsMsg($wpacuObjectData);
+        return $wpacuObjectData;
+    }
+
+    /**
+     * @param array $wpacuObjectData
+     *
+     * @return array
+     */
+    private static function cacheProgressMessages($wpacuObjectData)
+    {
+        $wpacuObjectData['cache_scan_message'] = __('Scanning cache files… %s checked', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_progress'] = __('Clearing cache… %1$s%% (%2$s of %3$s files processed)', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_result'] = __('Files deleted: %s.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_failed'] = __('Failures: %s.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_retry'] = __('Asset CleanUp could not confirm that cleanup finished. Some cache files may already have been cleared.', 'wp-asset-clean-up');
+        /* translators: %s is an HTTP status code, such as 502. */
+        $wpacuObjectData['cache_clear_http_error'] = __('The server returned HTTP %s. Some cache files may already have been cleared.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_toolbar_help'] = __('Open Quick Actions to try the standard cache clear.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_form_help'] = __('Choose “Use standard cache clear” to try again.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_toolbar_confirm'] = __('Open Quick Actions to try the standard cache clear?', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_form_confirm'] = __('Try the standard cache clear?', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_clear_lock_timeout'] = __('Asset CleanUp could not acquire the cache cleanup lock after 30 seconds.', 'wp-asset-clean-up');
+        $wpacuObjectData['cache_cleared_message'] = __('Cache cleared.', 'wp-asset-clean-up');
 
         return $wpacuObjectData;
     }
@@ -2001,8 +2239,6 @@ CSS;
     public static function shouldLoadCoreAssets()
     {
         if (is_admin()) {
-            // Only related to the front-end view
-
             /*
              * Load it on any plugin page
              */
@@ -2020,12 +2256,21 @@ CSS;
              */
             global $pagenow;
 
+            if ($isManageInTheDashboardEnabledOnEditPostOrTaxonomy && in_array($pagenow, array('post.php', 'term.php'), true)) {
+                $isManageInTheDashboardEnabledOnEditPostOrTaxonomy = AssetsManager::currentUserCanViewAssetsList();
+            }
+
             $isEditPostTaxAreaWithCssJsManagerEnabled = ($pagenow === 'post.php' && Misc::getVar('get', 'post')
                                                          && Misc::getVar('get', 'action') === 'edit')
                                                         && $isManageInTheDashboardEnabledOnEditPostOrTaxonomy;
 
             if ($isEditPostTaxAreaWithCssJsManagerEnabled) {
-                return true;
+                $metaBoxes = new MetaBoxes();
+                $postType  = $metaBoxes->showMetaBoxes(get_post_type((int) $_GET['post']));
+
+                if ( ! empty($postType->public) ) {
+                    return true;
+                }
             }
 
             if ( (bool) apply_filters(
@@ -2155,6 +2400,10 @@ CSS;
 	 */
 	public function ownAssetLoaderTag($tag, $handle)
     {
+        if (strpos($handle, WPACU_PLUGIN_ID . '-') !== 0 && strpos($handle, 'wpacu-') !== 0) {
+            return $tag;
+        }
+
         // "data-wpacu-skip": Prevent any asset alteration by any option set in "Settings"
         if (in_array($handle, self::getOwnAssetsHandles('styles'))) {
             $tag = str_replace(' href=', ' data-wpacu-skip href=', $tag);
@@ -2309,7 +2558,7 @@ HTML;
      */
     public static function wpacuObjectDataConfirmsAlertsMsg($wpacuObjectData)
     {
-        $wpacuObjectData['cache_cleared_message'] = __('Cache cleared.', 'wp-asset-clean-up');
+        $wpacuObjectData = self::cacheProgressMessages($wpacuObjectData);
 
         $wpacuObjectData['jquery_migration_disable_confirm_msg'] =
             __('Make sure to properly test your website if you unload the jQuery migration library.', 'wp-asset-clean-up')."\n\n".

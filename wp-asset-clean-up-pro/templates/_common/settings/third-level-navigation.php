@@ -96,6 +96,6 @@
         window.addEventListener('hashchange', function () { openHash(window.location.hash, true); });
         syncLocation(); openHash(initialHash, true);
     }
-    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+    (window.wpacuJqueryReady || window.jQuery)(init);
 }());
 </script>

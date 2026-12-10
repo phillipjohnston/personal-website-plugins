@@ -138,7 +138,10 @@
         } else { cards.appendChild(card(panel.dataset.current, current)); }
     }
     function ready() {
-        current = measured();
+        // Switching editors keeps the same top-level page load and its original measurements.
+        var snapshot = host.wpacuFrontendPageMeasurement;
+        current = snapshot && snapshot.scope === scope ? snapshot.current : measured();
+        host.wpacuFrontendPageMeasurement = {scope: scope, current: current};
         var entry = read(), receipt = new URL(host.location.href).searchParams.get('wpacu_compare_save');
         if (entry && entry.token && entry.token === receipt && entry.before.time < current.time) {
             pair = {scope:scope, before:entry.before, after:current}; write(pair);

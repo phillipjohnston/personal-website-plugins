@@ -26,7 +26,8 @@ class MinifyCss
 		)
 	{
         // The bundled minifier hoists imports and loses conditional clauses.
-        if (OptimizeCss::hasImportRule($cssContent)) {
+        // It also hoists "@import" text found inside comments, e.g. in a license block.
+        if (stripos($cssContent, '@import') !== false || OptimizeCss::hasImportRule($cssContent)) {
             return $cssContent;
         }
 

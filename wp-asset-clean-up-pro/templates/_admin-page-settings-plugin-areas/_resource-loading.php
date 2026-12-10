@@ -176,7 +176,7 @@ $data[$settingKey.'_image_lazy_load_rules'] = ResourceLoadingAdmin::getImageLazy
 </div>
 
 <script type="text/javascript">
-(function ($) {
+(window.wpacuJqueryReady || window.jQuery)(function ($) {
     'use strict';
 
     var selectors = [
@@ -362,5 +362,5 @@ $data[$settingKey.'_image_lazy_load_rules'] = ResourceLoadingAdmin::getImageLazy
     });
 
     $(function () { updateResourceLoadingState(); syncStrategyCards(); });
-})(jQuery);
+});
 </script>

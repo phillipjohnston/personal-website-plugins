@@ -774,18 +774,20 @@ $advancedStatusText = $advancedActiveCount > 0
                         });
                     });
 
-                    if (window.jQuery) {
-                        window.jQuery(root).on('wpacuModernProtocolDetected.wpacuOptimizeCssStatus', function () {
-                            syncAdvanced();
-                        });
-                        [minifyInput, inlineInput, combineInput, dynamicInput].forEach(function (input) {
-                            if (input) {
-                                window.jQuery(input).on('tick.wpacuOptimizeCssStatus', function () {
-                                    syncMinify();
-                                    syncAdvanced();
-                                    syncAdvancedMenu();
-                                });
-                            }
+                    if (window.wpacuJqueryReady || window.jQuery) {
+                        (window.wpacuJqueryReady || window.jQuery)(function ($) {
+                            $(root).on('wpacuModernProtocolDetected.wpacuOptimizeCssStatus', function () {
+                                syncAdvanced();
+                            });
+                            [minifyInput, inlineInput, combineInput, dynamicInput].forEach(function (input) {
+                                if (input) {
+                                    $(input).on('tick.wpacuOptimizeCssStatus', function () {
+                                        syncMinify();
+                                        syncAdvanced();
+                                        syncAdvancedMenu();
+                                    });
+                                }
+                            });
                         });
                     }
 

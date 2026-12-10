@@ -104,6 +104,17 @@ class LicenseInfoPro
         $priceId = isset($data->price_id) ? self::nonNegativeInteger($data->price_id) : null;
 
         if ($priceId === null) {
+            if ($data->license === 'expired' && isset($data->expires)) {
+                $expiration = LicensePro::expirationTimestamp($data->expires);
+
+                if ($expiration !== false) {
+                    $info             = self::getInfo();
+                    $info['key_hash'] = hash('sha256', trim($licenseKey));
+                    $info['expires']  = gmdate('Y-m-d H:i:s', $expiration);
+                    update_option(self::OPTION_KEY, $info, false);
+                }
+            }
+
             return;
         }
 
@@ -119,9 +130,12 @@ class LicenseInfoPro
             'key_hash'     => hash('sha256', trim($licenseKey)),
         );
 
-        if (isset($data->expires) && is_string($data->expires)
-            && ($data->expires === 'lifetime' || preg_match('/^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}:\d{2})?$/D', $data->expires))) {
-            $info['expires'] = $data->expires;
+        if (isset($data->expires)) {
+            if ($data->expires === 'lifetime') {
+                $info['expires'] = 'lifetime';
+            } elseif (LicensePro::expirationTimestamp($data->expires) !== false) {
+                $info['expires'] = $data->expires;
+            }
         }
 
         update_option(self::OPTION_KEY, $info, false);

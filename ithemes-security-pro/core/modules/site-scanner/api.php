@@ -92,6 +92,8 @@ class ITSEC_Site_Scanner_API {
 	/**
 	 * Scan the main site.
 	 *
+	 * @since 9.0.12 Re-registers when the stored registration does not match the current site URL.
+	 *
 	 * @param array $pid
 	 *
 	 * @return array
@@ -101,8 +103,8 @@ class ITSEC_Site_Scanner_API {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 
-		if ( ! ITSEC_Core::is_licensed() && ! self::has_registered_site_key() ) {
-			$registered = self::register_site();
+		if ( ! ITSEC_Core::is_licensed() ) {
+			$registered = self::maybe_register_site( get_main_site_id(), $pid );
 
 			if ( is_wp_error( $registered ) ) {
 				return [ 'cached' => false, 'response' => $registered ];
@@ -136,18 +138,18 @@ class ITSEC_Site_Scanner_API {
 	/**
 	 * Scan a sub site.
 	 *
+	 * @since 9.0.12 Re-registers when the stored registration does not match the current site URL.
+	 *
 	 * @param array $pid     The process id for logging.
 	 * @param int   $site_id The site ID to scan.
 	 *
 	 * @return array
 	 */
 	private static function scan_sub_site( array $pid, int $site_id ) {
-		if ( ! self::has_registered_site_key( $site_id ) ) {
-			$registered = self::register_site( $site_id );
+		$registered = self::maybe_register_site( $site_id, $pid );
 
-			if ( is_wp_error( $registered ) ) {
-				return [ 'cached' => false, 'response' => $registered ];
-			}
+		if ( is_wp_error( $registered ) ) {
+			return [ 'cached' => false, 'response' => $registered ];
 		}
 
 		return self::make_request( $site_id, 'api/scan', 'POST', [], [
@@ -155,6 +157,48 @@ class ITSEC_Site_Scanner_API {
 				'url' => self::clean_url( get_home_url( $site_id ) ),
 			]
 		], $pid );
+	}
+
+	/**
+	 * Registers the site with the Site Scanner API if it has no registration for its current URL.
+	 *
+	 * The registration key returned by the API has the site URL sealed inside it, so a site whose
+	 * URL changed must re-register to be scanned under the new URL. If re-registering fails and an
+	 * older key exists, the older key keeps being used so scans keep working as before.
+	 *
+	 * The fallback is recorded as an update of the scan's own process. A standalone site-scanner
+	 * log entry would be picked up as the latest scan when the scan itself is served from cache.
+	 *
+	 * @since 9.0.12
+	 *
+	 * @param int   $site_id The site ID to register.
+	 * @param array $pid     The scan's process id for logging.
+	 *
+	 * @return true|WP_Error True if the site has a key to scan with, a WP_Error otherwise.
+	 */
+	private static function maybe_register_site( int $site_id, array $pid ) {
+		if ( self::has_registered_site_key( $site_id ) ) {
+			return true;
+		}
+
+		$registered = self::register_site( $site_id );
+
+		if ( ! is_wp_error( $registered ) ) {
+			return true;
+		}
+
+		if ( ! self::get_registered_site_key( $site_id ) ) {
+			return $registered;
+		}
+
+		ITSEC_Log::add_process_update( $pid, [
+			'register-site-failed' => 'using-existing-key',
+			'site_id'              => $site_id,
+			'url'                  => self::clean_url( get_home_url( $site_id ) ),
+			'error'                => $registered,
+		] );
+
+		return true;
 	}
 
 	/**
@@ -250,7 +294,8 @@ class ITSEC_Site_Scanner_API {
 			'Accept' => self::ACCEPT,
 		];
 
-		$json = '';
+		$json          = '';
+		$authorization = null;
 
 		if ( $body ) {
 			$json          = wp_json_encode( $body );
@@ -273,7 +318,7 @@ class ITSEC_Site_Scanner_API {
 			ITSEC_Log::add_process_update( $pid, compact( 'route', 'method', 'body', 'headers' ) );
 		}
 
-		$cache_key = self::build_cache_key( $site_id, $route, $method, $query, $body );
+		$cache_key = self::build_cache_key( $site_id, $route, $method, $query, $body, $authorization );
 		$cached    = true;
 
 		if ( ( $parsed = get_site_transient( $cache_key ) ) === false ) {
@@ -461,18 +506,26 @@ class ITSEC_Site_Scanner_API {
 	/**
 	 * Builds the cache key based on the selected route.
 	 *
+	 * Requests authenticated with a registration key include that key, because the API scans the
+	 * URL sealed inside it. A new registration then misses responses cached for the old one.
+	 *
+	 * @since 9.0.12 Includes the registration key.
+	 *
 	 * @param int        $site_id
 	 * @param string     $route
 	 * @param string     $method
+	 * @param array      $query
 	 * @param array|null $body
+	 * @param mixed      $authorization The Authorization header sent with the request, if any.
 	 *
 	 * @return string
 	 */
-	private static function build_cache_key( int $site_id, string $route, string $method, array $query, ?array $body ) {
-		$body  = $body ? wp_json_encode( $body ) : '';
-		$query = self::build_query_string( $query );
+	private static function build_cache_key( int $site_id, string $route, string $method, array $query, ?array $body, $authorization = null ) {
+		$body         = $body ? wp_json_encode( $body ) : '';
+		$query        = self::build_query_string( $query );
+		$registration = is_string( $authorization ) && str_starts_with( $authorization, 'X-SiteRegistration ' ) ? $authorization : '';
 
-		return 'itsec-site-scanner-' . md5( $site_id . $route . $method . $query . $body );
+		return 'itsec-site-scanner-' . md5( $site_id . $route . $method . $query . $body . $registration );
 	}
 
 	/**
@@ -589,7 +642,14 @@ class ITSEC_Site_Scanner_API {
 	}
 
 	/**
-	 * Checks if the site has a registered site key.
+	 * Checks if the site has a registered site key for its current URL.
+	 *
+	 * Both the stored URL and the stored URL hash must match the current URL. Migration tools
+	 * rewrite the stored URL with a database search-replace, but cannot rewrite the hash, so a
+	 * migrated site is detected and re-registers. Registrations stored before the hash existed
+	 * count as not registered, so they re-register once.
+	 *
+	 * @since 9.0.12 Also compares the stored URL hash.
 	 *
 	 * @param int $site_id
 	 *
@@ -603,7 +663,28 @@ class ITSEC_Site_Scanner_API {
 			return false;
 		}
 
-		return $site_keys[ $site_id ]['url'] === self::clean_url( get_home_url( $site_id ) );
+		$url = self::clean_url( get_home_url( $site_id ) );
+
+		$url_hash = $site_keys[ $site_id ]['url_hash'] ?? null;
+
+		if ( ! is_string( $url_hash ) || '' === $url_hash || ! hash_equals( $url_hash, self::hash_url( $url ) ) ) {
+			return false;
+		}
+
+		return $site_keys[ $site_id ]['url'] === $url;
+	}
+
+	/**
+	 * Hashes a site URL for storing alongside its registration.
+	 *
+	 * @since 9.0.12
+	 *
+	 * @param string $url The cleaned site URL.
+	 *
+	 * @return string
+	 */
+	private static function hash_url( string $url ): string {
+		return md5( $url );
 	}
 
 	/**
@@ -623,15 +704,19 @@ class ITSEC_Site_Scanner_API {
 	/**
 	 * Sets the registered site key for a site.
 	 *
+	 * @since 9.0.12 Also stores a hash of the site URL.
+	 *
 	 * @param int    $site_id
 	 * @param string $key
 	 */
 	public static function set_registered_site_key( int $site_id, string $key ) {
 		$registered_sites = ITSEC_Modules::get_setting( 'site-scanner', 'registered_sites' );
+		$url              = self::clean_url( get_home_url( $site_id ) );
 
 		$registered_sites[ $site_id ] = [
-			'url' => self::clean_url( get_home_url( $site_id ) ),
-			'key' => $key,
+			'url'      => $url,
+			'key'      => $key,
+			'url_hash' => self::hash_url( $url ),
 		];
 		ITSEC_Modules::set_setting( 'site-scanner', 'registered_sites', $registered_sites );
 	}

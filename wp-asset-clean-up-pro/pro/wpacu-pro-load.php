@@ -50,8 +50,6 @@ if (is_admin()) {
 
     \WpAssetCleanUpPro\Admin\PluginsManagerRequestContextMap::registerAdminMaintenanceHooks();
 
-    new \WpAssetCleanUpPro\Admin\PluginsManagerAdminPro();
-
     if ( ! empty($GLOBALS['wpacu_filtered_plugins']) && Main::instance()->settings['plugins_manage_dash_restore_left_sidebar']) {
         new \WpAssetCleanUpPro\Admin\PluginsUnloadedLeftSidebarPro();
     }

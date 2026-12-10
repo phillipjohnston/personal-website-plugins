@@ -72,6 +72,37 @@ https://www.assetcleanup.com/docs/
 
 == Changelog ==
 
+= 1.2.9.0 - 9 December 2026 =
+* **New:** In "Tools → Storage", click the file count beside a cache directory to list its files, 50 at a time. Click a filename to open it in a new tab.
+* **Improvement:** Clearing a large CSS/JS cache now runs in batches. The progress indicator shows how many files have been scanned, then displays the percentage processed during deletion.
+* **Improvement:** "Tools → Storage" uses less PHP memory to calculate disk usage for directories containing many generated files.
+* **Improvement:** Inline JavaScript no longer creates cache files when neither minification nor Google Fonts processing is needed. Inline scripts marked `data-no-optimize="1"` are skipped during minification.
+* **Improvement:** Individually optimized local CSS and JavaScript files use short source prefixes in cache URLs, such as `p/woocommerce/` for a plugin, `t/savoy/` for a theme and `i/` for `wp-includes/`. Plugin and theme names remain visible. Existing cache URLs remain available until cleanup removes the files according to your retention setting.
+* **Improvement:** Switch between the front-end "CSS/JS Manager" and "Plugins Manager" while keeping your scroll position and the original page-load measurements.
+* **Improvement:** The front-end manager tabs make double- and triple-digit unload counts easier to read.
+* **Improvement:** Clicking "Optimize page" now shows a loading spinner in the Asset CleanUp toolbar menu while the front-end manager opens or scrolls into view.
+* **Improvement:** WordPress Dashboard screens load cache controls and "Plugins Manager" code only when needed.
+* **Improvement:** Usage tracking and review notices reuse cached announcement data instead of requesting the feed when those notices are checked.
+* **Improvement:** License activation, checks and deactivation now confirm that the store response belongs to Asset CleanUp Pro before changing the saved license. If the store cannot confirm an active license during deactivation, the License page offers to remove the license from this site instead.
+* **Improvement:** When you open the License page with an expired license, the renewal link shows the current discount. The standard discount is 20% for the first three days after expiration and 10% afterward. A higher eligible renewal offer takes precedence.
+* **Improvement:** Updates and rollbacks verify the downloaded plugin and its version before installation.
+* **Security:** Validate paths before reading, writing or clearing CSS/JS cache metadata, and skip symbolic links inside the site's metadata storage.
+* **Compatibility:** Asset CleanUp Pro's controls in the Dashboard and front-end managers now work when jQuery loads late. The plugin uses the WordPress copy as a fallback when needed.
+* **Compatibility:** Standard and batched cache clearing now skip missing directories and check that a directory is empty before removing it. This avoids repeated PHP warnings that could cause an HTTP 502 response on some hosts when Query Monitor was active.
+* **Fix:** Scheduled cleanup now removes expired cache files even when the site has no record of a previous cleanup.
+* **Fix:** Deactivating the plugin preserves cached CSS and JavaScript at any directory depth so pages still served from a host or CDN cache can load their optimized files.
+* **Fix:** If the cache lock stays busy or a batch request fails after retries, the error stays visible on the current page. From the admin bar you can open Quick Actions, where you can choose the standard cache clear.
+* **Fix:** Combine CSS now resolves local `@import` rules after a UTF-8 byte order mark (BOM), a UTF-8 `@charset` declaration or a comment such as a child theme header. It also removes a leading BOM from each stylesheet so the browser applies its first rule in the combined file.
+* **Fix:** Combining and minifying CSS preserves comments that mention `@import`, including license notices. An example import inside a comment can no longer become an active import or prevent the stylesheet from being combined.
+* **Fix:** When two WordPress handles load the same stylesheet, Combine CSS now prints eligible groups in the correct order and removes their individual stylesheet links. This fixes missing combined CSS and duplicate theme styles when a child theme and its parent both enqueue the parent's stylesheet.
+* **Fix:** Images referenced by quoted relative paths in `image-set()` now load correctly from imported stylesheets, including when Minify CSS is enabled and Combine CSS is disabled.
+* **Fix:** If an optimized stylesheet cannot be written to disk, the page keeps its original stylesheet URL.
+* **Fix:** Rewriting stylesheet links now updates the matching `href` and its `NOSCRIPT` fallback. This prevents invalid URLs such as `http:https://…` that could stop a stylesheet from loading.
+* **Fix:** Locally hosted Google Fonts now use the current cache URL and file paths after a site move. On HTTPS sites, fonts processed by cron or WP-CLI also use HTTPS when served from the site's own cache.
+* **Fix:** The admin bar cache action and the usage-tracking notice no longer add form fields that can interfere with other plugins' form submissions.
+* **Fix:** The active-theme stylesheet confirmation no longer triggers PHP warnings when the manager scripts are unavailable.
+* **Fix:** Downgrading Asset CleanUp Pro with WP-CLI no longer causes a fatal error when WordPress checks for updates after installing an older version.
+
 = 1.2.8.9 - 2 December 2026 =
 * **New:** Choose “Optimize page” from the Asset CleanUp admin bar menu to open the "CSS/JS Manager" or "Plugins Manager" on the current page, even when automatic display is turned off.
 * **New:** Compare two loads of the same page before and after saving changes in either front-end manager. See changes in CSS/JS file counts and sizes, unloaded plugins, PHP time, memory usage and database queries.
@@ -161,8 +192,8 @@ https://www.assetcleanup.com/docs/
 = 1.2.8.2 - 28 September 2026 =
 * **Added:** Roll back Asset CleanUp Pro to an eligible previous version from "Tools" (plugin's menu) - "Rollback", with version selection and confirmation before installation. Existing settings are preserved.
 * **Security — Admin Bar:** Fixed a reflected cross-site scripting (XSS) vulnerability in the admin bar by validating asset unload parameters and escaping dynamic output (CVE-2026-92236). Reported by 'Huseyn (mekhatai) Gadashov' via Wordfence.
-* **Security — Comment Content XSS:** Completed the fix for the stored cross-site scripting via comment content (follow-up to CVE-2026-13354). The final cleanup of the plugin's temporary `data-wpacu-*` attributes on `<script>` tags — previously two whole-document replacements — is now scoped to each `<script>` tag and uses bounded, quote-aware patterns. Reported by 'crow' via Wordfence.
-* **Security — Front-end HTML Cleanup:** Removed the last remaining whole-document replacement from the HTML cleanup step (it stripped `data-wpacu-style-handle` from `<link>` tags); that cleanup now runs through the same tag-scoped methods. Found during the internal review that followed the report above. Every temporary-attribute cleanup is now confined to the tag it belongs to and cannot touch any other part of the page, including user-submitted content.
+* **Security — Comment Content XSS:** Completed the fix for the stored cross-site scripting via comment content (follow-up to CVE-2026-13354). The final cleanup of the plugin's temporary `data-wpacu-*` attributes on `SCRIPT` tags — previously two whole-document replacements — is now scoped to each `SCRIPT` tag and uses bounded, quote-aware patterns. Reported by 'crow' via Wordfence.
+* **Security — Front-end HTML Cleanup:** Removed the last remaining whole-document replacement from the HTML cleanup step (it stripped `data-wpacu-style-handle` from `LINK` tags); that cleanup now runs through the same tag-scoped methods. Found during the internal review that followed the report above. Every temporary-attribute cleanup is now confined to the tag it belongs to and cannot touch any other part of the page, including user-submitted content.
 
 = 1.2.8.1 = 15 September 2026 =
 * **New:** Admin Bar transfer savings estimates for unloaded CSS/JS files and removed inline code, with AJAX-based measurements and Brotli/GZIP indicators.
@@ -173,7 +204,7 @@ https://www.assetcleanup.com/docs/
 * **Improvement — Debugging "/?wpacu_debug":** Added per-file CSS/JS optimization details explaining content changes, unchanged results, exclusions, failures, and cache decisions. Multiple optimization reasons can be shown for the same file.
 * **Improvement — Overview:** Added navigation entries for "Page Options" and "Special Settings", clarified page overrides, and dimmed redundant options.
 * **Fixed — Interface:** Corrected "Overview" horizontal overflow and alignment
-* **Fixed — CSS Optimization:** When an optimized stylesheet has a matching `<noscript>` fallback, the fallback now uses the same optimized cache URL instead of retaining the original unminified URL.
+* **Fixed — CSS Optimization:** When an optimized stylesheet has a matching `NOSCRIPT` fallback, the fallback now uses the same optimized cache URL instead of retaining the original unminified URL.
 * **Fixed — CSS/JS Manager:** Selecting “Remove bulk rule” or "Remove site-wide rule" now correctly removes the unload rules when saving changes.
 * **Fixed — Page Options:** Fixed an issue where CSS/JS processing could still run on pages with "Disable all front-end optimizations" enabled. The plugin now checks the current page’s options before retaining the decision to allow optimizations, preventing unnecessary processing on excluded pages.
 

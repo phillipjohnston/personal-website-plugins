@@ -236,7 +236,7 @@ $pluginsManagerThirdTab = isset($_GET['wpacu_selected_sub_sub_tab_area']) && $_G
     </section>
     <?php if ($isLitePluginManagerPreview) { ?></fieldset><?php } ?>
     <script>
-    jQuery(function ($) {
+    (window.wpacuJqueryReady || window.jQuery)(function ($) {
         $('.wpacu-pm-settings-page [data-wpacu-rules-options]').each(function () {
             var $input = $(this);
             function syncOptions(animate) {

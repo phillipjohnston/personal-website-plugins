@@ -421,7 +421,7 @@ $criticalCssRulesSummary     = $criticalCssSavedRules > 0
                     </article>
                 </section>
                 <script>
-                    jQuery(function ($) {
+                    (window.wpacuJqueryReady || window.jQuery)(function ($) {
                         var $policy = $('#wpacu-allow-manage-assets-to-select');
                         var $scope = $('input[name="wpacu_cssjs_visibility_scope"]');
                         var $selectedVisibility = $('#wpacu-cssjs-selected-visibility');

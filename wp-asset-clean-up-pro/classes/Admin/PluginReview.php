@@ -221,12 +221,6 @@ class PluginReview
 		    return $this->showReviewNotice;
 	    }
 
-        $pluginAdminAnnouncements = new PluginAnnouncements();
-
-        if ($pluginAdminAnnouncements->isCurrentTimeBetweenAnyEnabledAnnouncementTime()) {
-            return false; // Announcements have priority; Show the review plugin notice when no announcements are shown
-        }
-
 	    $screen = get_current_screen();
 
 	    $doNotTriggerOnScreens = array(
@@ -268,33 +262,27 @@ class PluginReview
 		    }
 	    }
 
-	    // Make sure that at least {$daysPassedAfterFirstUsage} days has passed after the first usage of the plugin was recorded
 	    $firstUsageTimestamp = get_option(WPACU_PLUGIN_ID.'_first_usage');
 
-	    if (! $firstUsageTimestamp) {
-		    $this->showReviewNotice = false;
-	        return $this->showReviewNotice;
+        // Even installations with thirty unloaded assets must be at least four days old.
+        if ( ! $firstUsageTimestamp || (time() - $firstUsageTimestamp) < 4 * DAY_IN_SECONDS ) {
+            $this->showReviewNotice = false;
+            return $this->showReviewNotice;
         }
 
-	    $unloadedTotalAssets = MiscAdmin::getTotalUnloadedAssets();
+        // Announcements take priority. Check before counting unloads, which can require a database query.
+        $pluginAdminAnnouncements = new PluginAnnouncements();
 
-	    // Show the notice after one week
-	    $daysPassedAfterFirstUsage = 7;
-
-	    // Unloaded at least thirty assets? Show the notice sooner
-	    if ($unloadedTotalAssets >= 30) {
-		    $daysPassedAfterFirstUsage = 4;
+        if ($pluginAdminAnnouncements->shouldDeferLowerPriorityNotice()) {
+            $this->showReviewNotice = false;
+            return $this->showReviewNotice;
         }
 
-	    if ( (time() - $firstUsageTimestamp) < ($daysPassedAfterFirstUsage * DAY_IN_SECONDS) ) {
-		    $this->showReviewNotice = false;
-		    return $this->showReviewNotice;
-	    }
+        $unloadedTotalAssets = MiscAdmin::getTotalUnloadedAssets();
+        $this->showReviewNotice = $unloadedTotalAssets >= 30
+            || ($unloadedTotalAssets >= 10 && (time() - $firstUsageTimestamp) >= 7 * DAY_IN_SECONDS);
 
-        $toReturn = ( $unloadedTotalAssets >= 10 ); // finally, there have to be at least 10 unloaded assets
-	    $this->showReviewNotice = $toReturn;
-
-	    return $toReturn;
+        return $this->showReviewNotice;
     }
 
 	/**

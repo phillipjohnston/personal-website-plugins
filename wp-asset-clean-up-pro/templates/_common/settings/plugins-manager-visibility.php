@@ -71,7 +71,7 @@ $enhanced = \WpAssetCleanUp\Settings::useEnhancedInputs($data);
     </article>
 </section>
 <script>
-jQuery(function ($) {
+(window.wpacuJqueryReady || window.jQuery)(function ($) {
     var $root = $('#wpacu-pm-visibility'), $options = $('#wpacu-pm-visibility-selected-options');
     function updateVisibility() {
         var selected = $('#wpacu-pm-visibility-selected').prop('checked');

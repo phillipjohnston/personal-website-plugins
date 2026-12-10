@@ -6,7 +6,7 @@
  * Description: Shield your site from cyberattacks and prevent security vulnerabilities. The only security plugin you need.
  * Author: Kadence
  * Author URI: https://kadencewp.com
- * Version: 9.0.11
+ * Version: 9.0.12
  * Text Domain: it-l10n-ithemes-security-pro
  * Domain Path: /lang
  * Network: True

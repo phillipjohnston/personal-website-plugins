@@ -149,7 +149,7 @@ $isLicenseWithStatus = in_array($licenseStatus, array('valid', 'invalid', 'expir
                                 <span id="wpacu-license-status-area"><span style="color: green; font-weight: bold;"><span class="dashicons dashicons-yes"></span> <?php _e('active', 'wp-asset-clean-up'); ?>&nbsp;&nbsp;</span></span>
                             <?php } elseif ($licenseStatus === 'expired') {
                                 ?>
-                                <span id="wpacu-license-status-area"><span style="color: #cc0000; font-weight: bold;"><?php _e('expired', 'wp-asset-clean-up'); ?>&nbsp;&nbsp;</span> <span style="display: none; vertical-align: top;" id="wpacu-license-renewal-link">&nbsp;<a href="#" class="button button-primary">Renew License</a></span></span>
+                                <span id="wpacu-license-status-area"><span style="color: #cc0000; font-weight: bold;"><?php _e('expired', 'wp-asset-clean-up'); ?>&nbsp;&nbsp;</span> <span style="vertical-align: top;" id="wpacu-license-renewal-link">&nbsp;<a href="<?php echo esc_url(\WpAssetCleanUpPro\Admin\LicensePro::storedRenewalLink()); ?>" class="button button-primary"><?php echo esc_html(\WpAssetCleanUpPro\Admin\LicensePro::renewalLabel()); ?></a></span></span>
                                 <?php
                             } elseif ($licenseStatus === 'disabled') {
                                 ?>

@@ -31,7 +31,7 @@ if (empty($data['show_page_options'])) {
     </div>
 </div>
 <?php ob_start(); ?>
-(function($) {
+(window.wpacuJqueryReady || window.jQuery)(function ($) {
     'use strict';
 
     // Delegation also covers the manager being replaced after an AJAX update.
@@ -74,5 +74,5 @@ if (empty($data['show_page_options'])) {
                 scrollTop: Math.max(0, targetTop)
             }, reducedMotion ? 0 : 220);
         });
-})(jQuery);
+});
 <?php echo \WpAssetCleanUp\OwnAssets::getInlineScriptTag(ob_get_clean()); ?>

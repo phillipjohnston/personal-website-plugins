@@ -109,9 +109,11 @@ if ( ! isset($wpacuNoLoadInTargetPage)) {
             spinner.setAttribute('aria-hidden', 'false');
         }
     });
-    if (window.jQuery) {
-        window.jQuery(form).on('change.wpacuAssetsSaveDock input.wpacuAssetsSaveDock', ':input', function () {
-            window.setTimeout(scheduleRefresh, 0);
+    if (window.wpacuJqueryReady || window.jQuery) {
+        (window.wpacuJqueryReady || window.jQuery)(function ($) {
+            $(form).on('change.wpacuAssetsSaveDock input.wpacuAssetsSaveDock', ':input', function () {
+                window.setTimeout(scheduleRefresh, 0);
+            });
         });
     }
     new MutationObserver(captureInitialState).observe(submit, { attributes: true, attributeFilter: ['class'] });

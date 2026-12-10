@@ -8,11 +8,63 @@ namespace WpAssetCleanUp\OptimiseAssets;
  */
 class CssUrlRewriter
 {
-    /** @return string */
+    /**
+     * @param string $css
+     * @param string $baseUrl
+     *
+     * @return string
+     */
     public static function rebase($css, $baseUrl)
     {
-        $length = strlen($css);
-        $result = '';
+        return self::rewriteTokens($css, false, static function ($value, $token) use ($baseUrl) {
+            return self::rewriteValue($value, $token, $baseUrl);
+        });
+    }
+
+    /**
+     * Relocate quoted image-set candidates using the source stylesheet's directory.
+     * The caller handles ordinary url() references in its existing relocation pass.
+     *
+     * @param string $css
+     * @param callable $resolvePath Takes a decoded relative URL and returns its new URL.
+     *
+     * @return string
+     */
+    public static function rewriteRelativeImageSetStrings($css, $resolvePath)
+    {
+        if (stripos($css, 'image-set(') === false && strpos($css, '\\') === false) {
+            return $css;
+        }
+
+        return self::rewriteTokens($css, true, static function ($value, $token) use ($resolvePath) {
+            $url = trim(self::decodeEscapes($value), "\x00..\x20");
+
+            if ($url === '' || $url[0] === '/' || $url[0] === '#' || preg_match('/^[a-z][a-z0-9+.-]*:/i', $url)) {
+                return $token;
+            }
+
+            $newUrl = $resolvePath($url);
+
+            if ($newUrl === $url) {
+                return $token;
+            }
+
+            $quote = $token[0];
+            return $quote . str_replace(array('\\', $quote, "\n", "\r", "\f"), array('\\\\', '\\' . $quote, '\\a ', '\\d ', '\\c '), $newUrl) . $quote;
+        });
+    }
+
+    /**
+     * @param string $css
+     * @param bool $imageSetOnly
+     * @param callable $rewrite Receives the string contents and the original CSS token.
+     *
+     * @return string
+     */
+    private static function rewriteTokens($css, $imageSetOnly, $rewrite)
+    {
+        $length    = strlen($css);
+        $result    = '';
         $functions = array();
 
         for ($offset = 0; $offset < $length;) {
@@ -31,7 +83,7 @@ class CssUrlRewriter
                     && $functions[$functionIndex]['candidate']) {
                     $functions[$functionIndex]['candidate'] = false;
                     if ($value !== false) {
-                        $result .= self::rewriteValue($value, substr($css, $start, $offset - $start), $baseUrl);
+                        $result .= $rewrite($value, substr($css, $start, $offset - $start));
                         continue;
                     }
                 }
@@ -49,9 +101,9 @@ class CssUrlRewriter
                         $valueStart = $offset;
                         $value = self::readString($css, $offset);
 
-                        if ($value !== false) {
+                        if ($value !== false && ! $imageSetOnly) {
                             $result .= substr($css, $start, $valueStart - $start)
-                                . self::rewriteValue($value, substr($css, $valueStart, $offset - $valueStart), $baseUrl);
+                                . $rewrite($value, substr($css, $valueStart, $offset - $valueStart));
                             continue;
                         }
                     }
@@ -83,9 +135,13 @@ class CssUrlRewriter
 
                     if ($value !== false && $offset < $length && $css[$offset] === ')') {
                         ++$offset;
-                        $result .= substr($css, $start, $valueStart - $start)
-                            . self::rewriteValue($value, substr($css, $valueStart, $valueEnd - $valueStart), $baseUrl)
-                            . substr($css, $valueEnd, $offset - $valueEnd);
+                        if ($imageSetOnly) {
+                            $result .= substr($css, $start, $offset - $start);
+                        } else {
+                            $result .= substr($css, $start, $valueStart - $start)
+                                . $rewrite($value, substr($css, $valueStart, $valueEnd - $valueStart))
+                                . substr($css, $valueEnd, $offset - $valueEnd);
+                        }
                         continue;
                     }
 
@@ -124,6 +180,56 @@ class CssUrlRewriter
         }
 
         return $result;
+    }
+
+    /**
+     * Yield complete CSS comments and the intervening source in order.
+     * Quotes, escapes and unquoted URL tokens can contain literal comment delimiters.
+     *
+     * @param string $css
+     *
+     * @return \Generator Boolean keys distinguish comments from other source.
+     */
+    public static function splitComments($css)
+    {
+        $start  = 0;
+        $offset = 0;
+
+        if (strpos($css, '/*') !== false) {
+            $tokenPattern = '~["\']|/\*|(?:[a-z0-9_\x80-\xff-]++|\\\\(?:[0-9a-f]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))++~i';
+
+            while (preg_match($tokenPattern, $css, $token, PREG_OFFSET_CAPTURE, $offset)) {
+                list($text, $offset) = $token[0];
+
+                if ($text === '/*') {
+                    $end = strpos($css, '*/', $offset + 2);
+
+                    if ($end === false) {
+                        break;
+                    }
+
+                    if ($offset > $start) {
+                        yield false => substr($css, $start, $offset - $start);
+                    }
+
+                    yield true => substr($css, $offset, $end + 2 - $offset);
+                    $start = $offset = $end + 2;
+                } elseif ($text === '"' || $text === "'") {
+                    self::readString($css, $offset);
+                } else {
+                    $offset += strlen($text);
+
+                    if (isset($css[$offset]) && $css[$offset] === '(' && strcasecmp(self::decodeEscapes($text), 'url') === 0
+                        && preg_match('~\G\([ \t\r\n\f]*+(?:[^()\\\\\'"\x00-\x20]++|\\\\(?:[0-9a-f]{1,6}(?:\r\n|[ \t\r\n\f])?|[^\r\n\f]))*+[ \t\r\n\f]*+\)~i', $css, $url, 0, $offset)) {
+                        $offset += strlen($url[0]);
+                    }
+                }
+            }
+        }
+
+        if ($start < strlen($css)) {
+            yield false => substr($css, $start);
+        }
     }
 
     /** Return the raw string contents, or false for an unterminated/bad string. */

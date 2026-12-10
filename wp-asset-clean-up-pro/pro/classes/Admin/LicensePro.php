@@ -2,6 +2,7 @@
 namespace WpAssetCleanUpPro\Admin;
 
 use WpAssetCleanUp\Admin\MainAdmin;
+use WpAssetCleanUp\Admin\PluginAnnouncements;
 use WpAssetCleanUp\Admin\SiteOptionLock;
 use WpAssetCleanUp\Menu;
 use WpAssetCleanUp\Misc;
@@ -100,6 +101,33 @@ class LicensePro
 			'activate_license'
 		);
 
+        if ( ! is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200 ) {
+            $licenseData = json_decode(wp_remote_retrieve_body($response));
+
+            if ( ! self::isConsistentActivationResponse($licenseData) ) {
+                $this->unconfirmedActivationRedirect($storedKey);
+            }
+
+            // Some activation responses omit the product. Confirm the submitted key for this site at the origin.
+            $statuses = array();
+
+            if ( $licenseData->success && ! isset($licenseData->item_id) ) {
+                $statuses = array('valid');
+            } elseif (isset($licenseData->error) && in_array($licenseData->error, array('expired', 'no_activations_left', 'disabled', 'revoked'), true)) {
+                // EDD can report license limits or expiration before comparing the products.
+                $statuses = $licenseData->error === 'expired' ? array('expired') : array('valid', 'expired', 'inactive', 'site_inactive', 'disabled');
+            }
+
+            if ($statuses) {
+                $confirmation = self::confirmLicenseProduct($licenseKeyValue, $statuses, $checkError);
+
+                if ( ! $confirmation || ($licenseData->success && ! self::isConsistentActivationResponse($confirmation)) ) {
+                    $wrongProduct = is_wp_error($checkError) && $checkError->get_error_code() === 'wpacu_license_product_mismatch';
+                    $this->unconfirmedActivationRedirect($storedKey, $wrongProduct);
+                }
+            }
+        }
+
         $licenseWrite = $this->beginManualLicenseWrite($storedKey);
 
 		// make sure the response came back okay
@@ -107,6 +135,11 @@ class LicensePro
             $message = '';
 
             if ( is_wp_error($response) ) {
+                if ($response->get_error_code() === 'wpacu_license_product_mismatch') {
+                    unset($licenseWrite);
+                    $this->unconfirmedActivationRedirect($storedKey, true);
+                }
+
                 self::storeLicenseConnectionErrorReport($response, 'activate_license');
                 $message = __('The license server could not be reached securely. Please copy the technical report shown below and send it to support.', 'wp-asset-clean-up');
             } else {
@@ -123,18 +156,10 @@ class LicensePro
                 }
             }
 
-            // Check if anything passed on a message constituting a failure
-            if ( $message ) {
-                unset($licenseWrite);
-                wp_redirect(add_query_arg(
-                    array( 'wpacu_pro_activation' => 'false', 'message' => urlencode( $message ) ),
-                    esc_url( admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_license' ) )
-                ));
-                exit();
-            }
+            unset($licenseWrite);
+            $noticeArgs = is_wp_error($response) ? array('wpacu_license_connection_report' => '1') : array();
+            $this->redirectActivationNotice($message, $noticeArgs);
 		} else {
-			$licenseData = json_decode(wp_remote_retrieve_body($response));
-
 			if (isset($licenseData->error, $licenseData->upgrades_output) && $licenseData->error === 'no_activations_left') {
                 $upgradesOutput = self::sanitizeRemoteUpgradeHtml($licenseData->upgrades_output);
 
@@ -143,28 +168,24 @@ class LicensePro
                 }
             }
 
-			if (isset($licenseData->success, $licenseData->error) && false === $licenseData->success) {
+			if ($licenseData->success === false) {
 				switch ($licenseData->error) {
 					case 'expired':
                         $this->invalidateLicenseState($licenseWrite);
-					    $dateFormatted = date_i18n( get_option( 'date_format' ), strtotime( $licenseData->expires, current_time( 'timestamp' ) ) );
-					    $licenseRenewalUrl = self::generateRenewalLink($licenseKeyValue, $licenseData);
+                        if ( ! isset($confirmation->expires) && isset($licenseData->expires) ) {
+                            $confirmation->expires = $licenseData->expires;
+                        }
 
-						$message = 'expired';
-					    $messageToPrint = sprintf(
-							__('The license key you submitted expired on %s. %s %sRenew it now (%s off)%s', 'wp-asset-clean-up'),
-							$dateFormatted,
-                            '&nbsp;<span style="color: green;" class="dashicons dashicons-update"></span>',
-                            '<a target="_blank" style="font-weight: bold; color: green;" href="'.$licenseRenewalUrl.'">',
-                            '15%',
-                            '</a>'
-						);
-
-					    set_transient(WPACU_PLUGIN_ID . '_license_activation_failed_msg', $messageToPrint);
+                        $expires = isset($confirmation->expires) ? self::expirationTimestamp($confirmation->expires) : false;
+                        $licenseRenewalUrl = self::generateRenewalLink($licenseKeyValue, $licenseData);
+                        $message = $expires === false
+                            ? __('The key you entered has expired. It is now saved on this site so you can renew it.', 'wp-asset-clean-up')
+                            : sprintf(__('The key you entered expired on %s. It is now saved on this site so you can renew it.', 'wp-asset-clean-up'), date_i18n(get_option('date_format'), $expires));
+                        set_transient(WPACU_PLUGIN_ID . '_license_activation_failed_msg', $licenseRenewalUrl, 30);
 
 						Misc::addUpdateOption( WPACU_PLUGIN_ID . '_pro_license_key', $licenseKeyValue);
 						Misc::addUpdateOption( WPACU_PLUGIN_ID . '_pro_license_status', 'expired');
-                        LicenseInfoPro::remember($licenseKeyValue, $licenseData);
+                        LicenseInfoPro::remember($licenseKeyValue, $confirmation);
 						break;
 
 					case 'revoked':
@@ -180,9 +201,11 @@ class LicensePro
 						$message = esc_html__('Your license is not active for this URL.', 'wp-asset-clean-up');
 						break;
 
+					case 'invalid_item_id':
 					case 'item_name_mismatch':
-						$message = sprintf(esc_html__('This appears to be an invalid license key for %s.', 'wp-asset-clean-up'), WPACU_PRO_PLUGIN_STORE_ITEM_NAME);
-						break;
+                        unset($licenseWrite);
+                        $this->unconfirmedActivationRedirect($storedKey, true);
+                        break;
 
 					case 'no_activations_left':
 						$message = esc_html__('Your license key has reached its activation limit.', 'wp-asset-clean-up') . ' '.
@@ -194,37 +217,22 @@ class LicensePro
 						break;
 				}
 
-                // Check if anything passed on a message constituting a failure
                 unset($licenseWrite);
-                wp_redirect(add_query_arg(
-                    array( 'wpacu_pro_activation' => 'false', 'message' => urlencode( $message ) ),
-                    esc_url( admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_license' ) )
-                ));
-                exit();
+                // Only the redirect for this attempt should consume its one-time renewal link.
+                $noticeArgs = isset($licenseRenewalUrl) ? array('wpacu_renewal_notice' => sha1($licenseRenewalUrl)) : array();
+                $this->redirectActivationNotice($message, $noticeArgs);
 			}
 		}
 
-        if ($licenseData->license === 'valid') {
-            $this->invalidateLicenseState($licenseWrite);
-        }
-
-		// $licenseData->license will be either "valid" or "invalid"
-		Misc::addUpdateOption( WPACU_PLUGIN_ID . '_pro_license_status', $licenseData->license);
-
-		$baseUrl = esc_url(admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_license'));
-
-		if ($licenseData->license === 'valid') {
-			Misc::addUpdateOption( WPACU_PLUGIN_ID . '_pro_license_key', $licenseKeyValue);
-			Misc::addUpdateOption( WPACU_PLUGIN_ID . '_pro_license_status', $licenseData->license);
-            LicenseInfoPro::remember($licenseKeyValue, $licenseData);
-		    $redirect = add_query_arg(array('wpacu_pro_activation' => 'true'), $baseUrl);
-		    set_transient(WPACU_PLUGIN_ID . '_license_just_activated', true, 30);
-		} else {
-		    $redirect = $baseUrl;
-		}
-
+        $this->invalidateLicenseState($licenseWrite);
+        Misc::addUpdateOption(WPACU_PLUGIN_ID . '_pro_license_key', $licenseKeyValue);
+        Misc::addUpdateOption(WPACU_PLUGIN_ID . '_pro_license_status', 'valid');
+        LicenseInfoPro::remember($licenseKeyValue, $licenseData);
+        set_transient(WPACU_PLUGIN_ID . '_license_just_activated', true, 30);
         unset($licenseWrite);
-		wp_redirect($redirect);
+
+        $baseUrl = admin_url('admin.php?page=' . WPACU_PLUGIN_ID . '_license');
+        wp_redirect(add_query_arg(array('wpacu_pro_activation' => 'true'), $baseUrl));
 		exit();
 	}
 
@@ -293,6 +301,15 @@ class LicensePro
             $this->licenseChangedRedirect();
         }
 
+        // A key saved by the manual recovery form may belong to another store product.
+        if ( ! self::confirmLicenseProduct($license, 'valid', $checkError) ) {
+            if (is_wp_error($checkError)) {
+                self::storeLicenseConnectionErrorReport($checkError, 'check_license');
+            }
+
+            $this->deactivationErrorRedirect(__('The store could not confirm an active Asset CleanUp Pro license for this site. You can retry or remove the saved key locally.', 'wp-asset-clean-up'));
+        }
+
 		// data to send in our API request
 		$apiParams = array(
 			'edd_action' => 'deactivate_license',
@@ -336,6 +353,57 @@ class LicensePro
 		wp_redirect( add_query_arg(array('wpacu_pro_deactivation' => 'true'), esc_url(admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_license' ))) );
 		exit();
 	}
+
+    /**
+     * @param mixed $data Decoded EDD response.
+     *
+     * @return bool Whether the activation result and its status agree.
+     */
+    private static function isConsistentActivationResponse($data)
+    {
+        if ( ! isset($data->success, $data->license) || ! is_bool($data->success)
+            || ! is_string($data->license) || $data->license === '' ) {
+            return false;
+        }
+
+        if ($data->success) {
+            return $data->license === 'valid'
+                && ( ! isset($data->error) || $data->error === false || $data->error === '' );
+        }
+
+        return $data->license !== 'valid' && isset($data->error)
+            && is_string($data->error) && trim($data->error) !== '';
+    }
+
+    /**
+     * Verify the key through the product-specific EDD check before a license mutation.
+     *
+     * @param string $key
+     * @param string|string[] $status Allowed EDD check results.
+     * @param \WP_Error|null $checkError Transport failure for the connection report.
+     *
+     * @return object|false Confirmed origin response, or false if confirmation failed.
+     */
+    private static function confirmLicenseProduct($key, $status, &$checkError = null)
+    {
+        $response = self::checkLicenseViaMainGetResponse($key, WPACU_PRO_PLUGIN_STORE_ITEM_ID, false, true);
+
+        if (is_wp_error($response)) {
+            $checkError = $response;
+            return false;
+        }
+
+        $data = json_decode(wp_remote_retrieve_body($response));
+
+        if ( wp_remote_retrieve_response_code($response) !== 200 || ! isset($data->item_id, $data->license)
+            || ! self::matchesProduct($data->item_id, WPACU_PRO_PLUGIN_STORE_ITEM_ID)
+            || ! in_array($data->license, (array) $status, true)
+            || (isset($data->success) && $data->success !== true) ) {
+            return false;
+        }
+
+        return $data;
+    }
 
     /**
      * Return a guard for the complete local change, including recovery nonces.
@@ -401,16 +469,50 @@ class LicensePro
         exit;
     }
 
-	/**
-	 * @param $message
-	 */
-	public function activationErrorRedirect($message)
+    /**
+     * @param array $storedKey License state observed when activation started.
+     * @param bool $wrongProduct Whether the store explicitly identified another product.
+     *
+     * @return void
+     */
+    private function unconfirmedActivationRedirect($storedKey, $wrongProduct = false)
     {
-	    wp_redirect( add_query_arg(
-		    array('wpacu_pro_activation' => 'false', 'message' => urlencode($message)),
-		    esc_url(admin_url( 'admin.php?page=' . WPACU_PLUGIN_ID . '_license' ))
-	    ) );
-	    exit();
+        if (LicenseStatePro::readKey(false) !== $storedKey) {
+            $this->licenseChangedRedirect();
+        }
+
+        $message = $wrongProduct
+            ? __('This key belongs to a different product. Enter your Asset CleanUp Pro license key.', 'wp-asset-clean-up')
+            : __('The store could not confirm activation. Please try again.', 'wp-asset-clean-up');
+
+        if ($storedKey['option_value'] !== '') {
+            $message .= ' ' . __('Your previously saved license key was kept.', 'wp-asset-clean-up');
+        }
+
+        $this->activationErrorRedirect($message);
+    }
+
+    /**
+     * @param string $message
+     *
+     * @return void
+     */
+    public function activationErrorRedirect($message)
+    {
+        $this->redirectActivationNotice($message, array());
+    }
+
+    /**
+     * @param string $message Plain text displayed after redirecting.
+     * @param array $noticeArgs Additional context for this notice.
+     *
+     * @return void
+     */
+    private function redirectActivationNotice($message, $noticeArgs)
+    {
+        $args = array('wpacu_pro_activation' => 'false', 'message' => urlencode($message)) + $noticeArgs;
+        wp_redirect(add_query_arg($args, admin_url('admin.php?page=' . WPACU_PLUGIN_ID . '_license')));
+        exit;
     }
 
     /**
@@ -560,25 +662,40 @@ class LicensePro
 
 		static $noticeShown = false;
 
-        $connectionErrorReport = self::getStoredLicenseConnectionErrorReport();
+        if (isset($_GET['wpacu_pro_deactivation']) || (isset($_GET['wpacu_license_connection_report']) && $_GET['wpacu_license_connection_report'] === '1')) {
+            $connectionErrorReport = self::getStoredLicenseConnectionErrorReport();
 
-        if ($connectionErrorReport !== '') {
-            echo self::getLicenseConnectionErrorHtml($connectionErrorReport);
+            if ($connectionErrorReport !== '') {
+                echo self::getLicenseConnectionErrorHtml($connectionErrorReport);
+            }
         }
 
 		// [Activate]
         if (isset($_GET['wpacu_pro_activation'])) {
             switch ($_GET['wpacu_pro_activation']) {
                 case 'false':
-                    if ( ! $noticeShown && isset($_GET['message']) ) {
-                        if ($message = get_transient(WPACU_PLUGIN_ID . '_license_activation_failed_msg')) {
-                            delete_transient(WPACU_PLUGIN_ID . '_license_activation_failed_msg');
-                        } else {
-                            $message = urldecode( $_GET['message'] );
+                    if ( ! $noticeShown && isset($_GET['message']) && is_string($_GET['message']) ) {
+                        $message    = urldecode(wp_unslash($_GET['message']));
+                        $renewalUrl = '';
+
+                        if (isset($_GET['wpacu_renewal_notice'])) {
+                            $noticeKey = WPACU_PLUGIN_ID . '_license_activation_failed_msg';
+                            $url       = get_transient($noticeKey);
+
+                            if (is_string($url) && $url !== '' && $_GET['wpacu_renewal_notice'] === sha1($url)
+                                && get_option(WPACU_PLUGIN_ID . '_pro_license_status') === 'expired') {
+                                $renewalUrl = $url;
+                                delete_transient($noticeKey);
+                            }
                         }
                         ?>
                         <div class="wpacu-error">
-                            <p><?php echo esc_html($message); ?></p>
+                            <p>
+                                <?php echo esc_html($message); ?>
+                                <?php if ($renewalUrl !== '') { ?>
+                                    <a href="<?php echo esc_url($renewalUrl); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(self::renewalLabel()); ?></a>
+                                <?php } ?>
+                            </p>
 
                             <?php
                             if ($upgradesOutput = get_transient(WPACU_PLUGIN_ID . '_no_activations_left_upgrades_output')) {
@@ -787,8 +904,8 @@ class LicensePro
                 }
             }
 
-            if ('undefined' !== typeof window.jQuery) {
-                jQuery(document).ready(function ($) {
+            if (window.wpacuJqueryReady || window.jQuery) {
+                (window.wpacuJqueryReady || window.jQuery)(function ($) {
                     $(document).off('click.wpacuLicenseReport', '#wpacu-copy-license-error-report')
                         .on('click.wpacuLicenseReport', '#wpacu-copy-license-error-report', function () {
                             var reportText = $('#wpacu-license-error-report').val();
@@ -887,7 +1004,28 @@ class LicensePro
 
         unset($args['sslverify']);
 
-        return wp_remote_post($url, $args);
+        $response = wp_remote_post($url, $args);
+
+        if ( ! is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200 ) {
+            $data = json_decode(wp_remote_retrieve_body($response));
+
+            if (isset($data->item_id) && ! self::matchesProduct($data->item_id, $args['body']['item_id'])) {
+                return new \WP_Error('wpacu_license_product_mismatch', __('The store returned license data for a different product.', 'wp-asset-clean-up'));
+            }
+        }
+
+        return $response;
+    }
+
+    /**
+     * @param mixed $reportedId
+     * @param int|string $requestedId
+     *
+     * @return bool
+     */
+    private static function matchesProduct($reportedId, $requestedId)
+    {
+        return (is_int($reportedId) || is_string($reportedId)) && (string) $reportedId === (string) $requestedId;
     }
 
     private static function buildLicenseConnectionErrorReport($error, $operation)
@@ -963,8 +1101,8 @@ class LicensePro
             </p>
         </div>
         <script type="text/javascript">
-        if (typeof window.jQuery !== 'undefined') {
-            jQuery(function ($) {
+        if (window.wpacuJqueryReady || window.jQuery) {
+            (window.wpacuJqueryReady || window.jQuery)(function ($) {
                 $('#wpacu-copy-license-error-report').off('click.wpacuLicenseReport').on('click.wpacuLicenseReport', function () {
                     var reportText = $('#wpacu-license-error-report').val();
                     var $button = $(this);
@@ -1052,6 +1190,10 @@ class LicensePro
             return null; // fallback
         }
 
+        if (isset($json->item_id) && ! self::matchesProduct($json->item_id, $itemId)) {
+            return null;
+        }
+
         if ($remember && (int)$itemId === (int)WPACU_PRO_PLUGIN_STORE_ITEM_ID) {
             self::rememberCheckedLicense($storedKey, $licenseKey, $json);
         }
@@ -1063,10 +1205,11 @@ class LicensePro
      * @param $licenseKeyValue
      * @param $itemId
      * @param bool $remember Whether to store the verified plan immediately.
+     * @param bool $atOrigin Whether EDD must confirm ownership before changing license state.
      *
      * @return array|\WP_Error - if valid, it will return the response
      */
-    public static function checkLicenseViaMainGetResponse($licenseKeyValue, $itemId, $remember = true)
+    public static function checkLicenseViaMainGetResponse($licenseKeyValue, $itemId, $remember = true, $atOrigin = false)
     {
         $storedKey = $remember ? LicenseStatePro::readKey() : null;
 
@@ -1077,6 +1220,10 @@ class LicensePro
             'item_id'    => $itemId, // The ID of the item in EDD Store
             'url'        => home_url()
         );
+
+        if ($atOrigin) {
+            $apiParams['gl_license_check_origin'] = '1';
+        }
 
         $apiUrl = add_query_arg(array(
             'wpacu_license_action' => 'check'
@@ -1383,7 +1530,7 @@ if (isset($licenseData->price_id) && $licenseData->price_id) {
             <?php } ?>
 
             <?php  if ($licenseData->license === 'expired') { ?>
-                <span style="color: #cc0000; font-weight: bold;"><?php _e('expired', 'wp-asset-clean-up'); ?>&nbsp;&nbsp;</span> <span style="vertical-align: top;" id="wpacu-license-renewal-link">&nbsp;<a href="<?php echo esc_url(self::generateRenewalLink($licenseKeyValue, $licenseData)); ?>" class="button button-primary">Renew License for a 15% discount</a></span>
+                <span style="color: #cc0000; font-weight: bold;"><?php _e('expired', 'wp-asset-clean-up'); ?>&nbsp;&nbsp;</span> <span style="vertical-align: top;" id="wpacu-license-renewal-link">&nbsp;<a href="<?php echo esc_url(self::generateRenewalLink($licenseKeyValue, $licenseData)); ?>" class="button button-primary"><?php echo esc_html(self::renewalLabel(isset($licenseData->expires) ? $licenseData->expires : null)); ?></a></span>
             <?php } ?>
 
             <?php if (in_array($licenseData->license, array('site_inactive', 'invalid', 'disabled'))) { ?>
@@ -1428,6 +1575,65 @@ if (isset($licenseData->price_id) && $licenseData->price_id) {
 
 		exit();
 	}
+
+    /**
+     * Read the renewal terms for an expired key at display time.
+     *
+     * @param mixed $expires EDD expiration, or null to use the current key's snapshot.
+     * @return string
+     */
+    public static function renewalLabel($expires = null)
+    {
+        if ($expires === null) {
+            $info    = LicenseInfoPro::getInfo();
+            $expires = isset($info['expires']) ? $info['expires'] : null;
+        }
+
+        $expiration = self::expirationTimestamp($expires);
+        $now        = current_time('timestamp', true);
+
+        if ($expiration === false || $expiration > $now) {
+            return __('Renew license', 'wp-asset-clean-up');
+        }
+
+        $standard      = $now - $expiration <= 3 * DAY_IN_SECONDS ? 20 : 10;
+        $announcements = new PluginAnnouncements();
+        $discount      = max($standard, $announcements->getRenewalOfferDiscount());
+
+        return sprintf(__('Renew license — Save %d%%', 'wp-asset-clean-up'), $discount);
+    }
+
+    /**
+     * @param mixed $expires EDD timestamp or UTC date. A date without a time includes that day.
+     * @return int|false
+     */
+    public static function expirationTimestamp($expires)
+    {
+        if (is_int($expires) || (is_string($expires) && ctype_digit($expires))) {
+            $timestamp = (int)$expires;
+            return $timestamp > 0 && (string)$timestamp === (string)$expires ? $timestamp : false;
+        }
+
+        if (is_string($expires) && strlen($expires) === 10) {
+            $expires .= ' 23:59:59';
+        }
+
+        return PluginAnnouncements::parseAnnouncementDate($expires);
+    }
+
+    /**
+     * @return string Checkout link for the current key or the store's license update page.
+     */
+    public static function storedRenewalLink()
+    {
+        $link = get_option(WPACU_PLUGIN_ID . '_pro_license_renewal_link');
+
+        if (is_string($link) && strpos($link, 'wpacu_str_one=') !== false && strpos($link, 'wpacu_str_two=') !== false) {
+            return $link;
+        }
+
+        return WPACU_PRO_PLUGIN_STORE_URL . '/customer-dashboard/license-update/';
+    }
 
 	/**
 	 * @param $licenseKeyValue

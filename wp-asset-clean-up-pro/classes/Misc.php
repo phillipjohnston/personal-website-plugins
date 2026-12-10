@@ -1478,22 +1478,41 @@ HTML;
 	 */
 	public static function rmDir($targetDir)
 	{
-		if (! is_dir($targetDir)) {
-			return;
-		}
-
-		$scanDirResult = @scandir($targetDir);
-
-		if (! is_array($scanDirResult)) {
-			return;
-		}
-
-		$totalFiles = count($scanDirResult) - 2; // exclude . and ..
-
-		if ($totalFiles < 1) { // could be 0 or negative
-			@rmdir($targetDir); // @ was appended just in case
-		}
+		self::removeEmptyDirectory($targetDir);
 	}
+
+    /**
+     * Remove an empty directory without emitting routine rmdir warnings in Query Monitor.
+     * Stop on the first entry, including a hidden file, regardless of directory size.
+     *
+     * @param string $targetDir
+     * @return bool Whether the directory was removed.
+     */
+    public static function removeEmptyDirectory($targetDir)
+    {
+        if (is_link($targetDir) || ! is_dir($targetDir)) {
+            return false;
+        }
+
+        $handle = @opendir($targetDir);
+
+        if ($handle === false) {
+            return false;
+        }
+
+        try {
+            while (($entry = readdir($handle)) !== false) {
+                if ($entry !== '.' && $entry !== '..') {
+                    return false;
+                }
+            }
+        } finally {
+            closedir($handle);
+        }
+
+        // A concurrent writer may populate the directory after the check.
+        return @rmdir($targetDir);
+    }
 
 	/**
 	 * @param $targetVersion

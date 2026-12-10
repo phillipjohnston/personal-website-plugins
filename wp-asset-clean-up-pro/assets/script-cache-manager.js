@@ -5,11 +5,14 @@
         let wpacuInitialized = false;
         let wpacuClearCacheInProgress = false;
         let wpacuClearCachePending = false;
+        let wpacuBackgroundPreloads = 0;
         let wpacuClearCacheRequest = null;
-        let wpacuClearCacheFallbackForm = null;
+        let wpacuClearCacheFallback = null;
         let wpacuClearCacheTrigger = null;
         let wpacuClearCacheConfirmed = false;
         let wpacuRestoreCacheLabel = null;
+
+        let wpacuBatchResult = '';
 
         function wpacuShowClearCacheSuccess() {
             const control = wpacuClearCacheTrigger;
@@ -25,7 +28,7 @@
                 control.removeChild(control.firstChild);
             }
             control.appendChild(status);
-            status.textContent = wpacu_object.cache_cleared_message || 'Cache cleared.';
+            status.textContent = wpacuBatchResult || wpacu_object.cache_cleared_message || 'Cache cleared.';
             const restoreTimer = setTimeout(function () {
                 wpacuRestoreCacheLabel();
             }, 4000);
@@ -56,7 +59,7 @@
                 }
                 completed = true;
                 if (callback) {
-                    callback(success, response);
+                    callback(success, response, request.status || 0);
                 }
             }
 
@@ -87,32 +90,188 @@
         function wpacuFinishClearCache() {
             wpacuClearCacheInProgress = false;
             wpacuClearCacheRequest = null;
-            wpacuClearCacheFallbackForm = null;
+            wpacuClearCacheFallback = null;
             const wpacuSpinnerEl = document.querySelector(wpacuSpinnerElId);
             if (wpacuSpinnerEl) {
                 // As the caching has been cleared, hide the notice from the screen
                 wpacuSpinnerEl.classList.add('wpacu_hide');
             }
 
+            wpacuShowClearCacheSuccess();
+            wpacuRunPendingClear();
+        }
+
+        function wpacuRunPendingClear() {
             // A save during preloading may have changed the rules again; clear once more.
-            if (wpacuClearCachePending) {
+            if (wpacuClearCachePending && !wpacuClearCacheInProgress && wpacuBackgroundPreloads === 0) {
                 wpacuClearCachePending = false;
                 self.wpacuAjaxClearCache();
-            } else {
-                wpacuShowClearCacheSuccess();
             }
         }
 
-        function wpacuSubmitFallbackForm(form) {
-            // Fall back only for an explicit click, using the existing nonce-protected POST.
+        function wpacuShowCacheError(control, message) {
             wpacuClearCachePending = false;
             wpacuFinishClearCache();
-            if (form) {
-                HTMLFormElement.prototype.submit.call(form);
+
+            const dialog = document.querySelector('#wpacu-cache-clear-error');
+            const isToolbar = control.tagName === 'A';
+            const help = isToolbar ? wpacu_object.cache_clear_toolbar_help : wpacu_object.cache_clear_form_help;
+
+            function useFallback() {
+                if (isToolbar) {
+                    window.location.assign(control.href);
+                } else {
+                    HTMLFormElement.prototype.submit.call(control);
+                }
             }
+
+            if (!dialog || typeof dialog.showModal !== 'function') {
+                const question = isToolbar ? wpacu_object.cache_clear_toolbar_confirm : wpacu_object.cache_clear_form_confirm;
+
+                if (window.confirm(message + '\n\n' + question)) { useFallback(); }
+                return;
+            }
+
+            dialog.querySelector('[data-error-detail]').textContent = message + ' ' + help;
+            const action = dialog.querySelector('[data-error-action]');
+            action.textContent = isToolbar ? action.dataset.toolbarLabel : action.dataset.formLabel;
+            action.onclick = function () {
+                dialog.close();
+                useFallback();
+            };
+            const close = dialog.querySelector('[data-error-close]');
+            close.onclick = function () { dialog.close(); };
+            if (!dialog.open) { dialog.showModal(); }
+            close.focus();
+        }
+
+        function wpacuRefreshStorage() {
+            const storage = document.querySelector('[data-wpacu-storage]');
+            const refresh = storage && storage.querySelector('.wpacu-storage__refresh');
+            if (!refresh) {
+                return;
+            }
+            wpacuAjaxRequest('GET', refresh.href, {}, function (success, html) {
+                if (!success) {
+                    return;
+                }
+                const updated = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-wpacu-storage]');
+                if (updated) {
+                    ['.wpacu-storage__stats', '.wpacu-storage-directories, .wpacu-storage__empty'].forEach(function (selector) {
+                        const oldBlock = storage.querySelector(selector);
+                        const newBlock = updated.querySelector(selector);
+                        if (oldBlock && newBlock) {
+                            oldBlock.replaceWith(newBlock);
+                        }
+                    });
+                }
+            });
+        }
+
+        function wpacuManualClear(complete) {
+            let job = '';
+            let retries = 0;
+            let lockDeadline = null;
+            const started = Date.now();
+
+            function advance() {
+                if (lockDeadline !== null && performance.now() >= lockDeadline) {
+                    complete(false, wpacu_object.cache_clear_lock_timeout || wpacu_object.cache_clear_retry);
+                    return;
+                }
+                wpacuClearCacheRequest = wpacuAjaxRequest('POST', wpacu_object.ajax_url, {
+                    action: wpacu_object.plugin_prefix + '_clear_cache',
+                    wpacu_nonce: wpacu_object.wpacu_ajax_clear_cache_nonce,
+                    wpacu_batch: '1',
+                    wpacu_job: job
+                }, function (ok, response, status) {
+                    let result;
+                    try { result = JSON.parse(response); } catch (ignore) {}
+                    if (!ok && retries++ < 2) {
+                        setTimeout(advance, 700);
+                        return;
+                    }
+                    if (!ok || !result || !result.success || !result.data) {
+                        // Show the plugin's diagnostic or the HTTP status, never a gateway's HTML page.
+                        const reason = result && typeof result.data === 'string' ? result.data
+                            : /^Error:[^<>]*$/.test(response) ? response : '';
+                        let message = wpacu_object.cache_clear_retry;
+
+                        if (reason.trim()) {
+                            message = reason.trim().slice(0, 400) + (status >= 400 ? ' (HTTP ' + status + ')' : '');
+                        } else if (status >= 400) {
+                            message = wpacu_object.cache_clear_http_error.replace('%s', status);
+                        }
+
+                        complete(false, message);
+                        return;
+                    }
+                    retries = 0;
+                    const data = result.data;
+                    job = data.job;
+                    if (data.phase === 'busy') {
+                        const now = performance.now();
+                        if (lockDeadline === null) {
+                            lockDeadline = now + 30000;
+                        }
+                        setTimeout(advance, Math.min(350, Math.max(0, lockDeadline - now)));
+                        return;
+                    }
+                    lockDeadline = null;
+                    if (data.phase === 'done') {
+                        if (Date.now() - started >= 2000 || data.failed) {
+                            wpacuBatchResult = self.renderCacheProgress(data);
+                        }
+                        wpacuRefreshStorage();
+                        complete(true, '');
+                        return;
+                    }
+                    if (Date.now() - started >= 2000) {
+                        self.renderCacheProgress(data);
+                    }
+                    setTimeout(advance, 30);
+                }, 30000);
+            }
+            advance();
         }
 
         const self = {
+            renderCacheProgress: function (data) {
+                const done = data.phase === 'done';
+                let label;
+                if (done) {
+                    label = wpacu_object.cache_clear_result.replace('%s', data.cleared.toLocaleString());
+                    if (data.failed) {
+                        label += ' ' + wpacu_object.cache_clear_failed.replace('%s', data.failed.toLocaleString());
+                    }
+                } else if (data.phase === 'clear' && data.total) {
+                    const percent = Math.floor(100 * data.processed / data.total);
+                    label = wpacu_object.cache_clear_progress.replace('%1$s%%', percent + '%')
+                        .replace('%2$s', data.processed.toLocaleString()).replace('%3$s', data.total.toLocaleString());
+                } else {
+                    label = wpacu_object.cache_scan_message.replace('%s', data.scanned.toLocaleString());
+                }
+
+                const text = document.querySelector(wpacuSpinnerTextEl);
+                if (text) {
+                    text.textContent = label;
+                    if (!done || data.total) {
+                        const bar = document.createElement('progress');
+                        if ((done || data.phase === 'clear') && data.total) {
+                            bar.max = data.total;
+                            bar.value = data.processed;
+                        }
+                        bar.setAttribute('aria-label', label);
+                        text.appendChild(document.createElement('br'));
+                        text.appendChild(bar);
+                        if (done) {
+                            text.appendChild(document.createTextNode(' 100%'));
+                        }
+                    }
+                }
+                return label;
+            },
+
             init: function () {
                 if (wpacuInitialized) {
                     return;
@@ -128,12 +287,19 @@
                 }
 
                 document.addEventListener('click', function (e) {
-                    const clearCacheLink = e.target.closest && e.target.closest('.wpacu-clear-cache-link');
+                    const toolbarLink = e.target.closest && e.target.closest('#wp-admin-bar-assetcleanup-clear-css-js-files-cache > a');
+                    if (e.defaultPrevented || (toolbarLink && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0))) {
+                        return;
+                    }
+                    const clearCacheLink = toolbarLink || (e.target.closest && e.target.closest('.wpacu-clear-cache-link'));
                     if (!clearCacheLink) {
                         return;
                     }
-                    const wpacuFallbackForm = clearCacheLink.closest('form');
+                    const wpacuFallback = toolbarLink || clearCacheLink.closest('form');
                     e.preventDefault();
+                    if (wpacuClearCacheInProgress && wpacuClearCacheTrigger) {
+                        return;
+                    }
 
                     try {
                         if (wpacuRestoreCacheLabel) {
@@ -151,9 +317,9 @@
                             wpacuSpinnerEl.classList.remove('wpacu_hide');
                         }
 
-                        self.wpacuAjaxClearCache(true, wpacuFallbackForm);
+                        self.wpacuAjaxClearCache(true, wpacuFallback);
                     } catch (e) {
-                        wpacuSubmitFallbackForm(wpacuFallbackForm);
+                        if (wpacuFallback) { wpacuShowCacheError(wpacuFallback, e.message || wpacu_object.cache_clear_retry); }
                     }
                 });
 
@@ -161,7 +327,9 @@
                 if (wpacuIsEnabled(wpacu_object.clear_other_caches) && !triggeredClearCacheIncludingOtherPluginsClearing) {
                     setTimeout(function () {
                         self.wpacuClearAutoptimizeCache();
-                        self.wpacuClearCacheEnablerCache();
+                        if (!wpacuIsEnabled(wpacu_object.cache_enabler_already_cleared)) {
+                            self.wpacuClearCacheEnablerCache();
+                        }
                     }, 150);
                 }
             },
@@ -190,7 +358,7 @@
                 }
             },
 
-            wpacuAjaxClearCache: function (forceCacheClear = false, wpacuFallbackForm = null) {
+            wpacuAjaxClearCache: function (forceCacheClear = false, wpacuFallback = null) {
                 // Do these verifications if the default value is used which is for triggering the cache in certain situations
                 // If it's set to "true" then it's the obvious intention of the user to clear the cache such as clicking the link from the top admin bar
                 if (forceCacheClear === false) {
@@ -208,10 +376,10 @@
                     }
                 }
 
-                if (wpacuClearCacheInProgress) {
+                if (wpacuClearCacheInProgress || (!forceCacheClear && wpacuBackgroundPreloads > 0)) {
                     // Keep the user's fallback even if an automatic clear started first.
-                    if (wpacuFallbackForm) {
-                        wpacuClearCacheFallbackForm = wpacuFallbackForm;
+                    if (wpacuFallback) {
+                        wpacuClearCacheFallback = wpacuFallback;
                         if (wpacuClearCacheRequest && wpacuClearCacheRequest.readyState !== 4) {
                             wpacuClearCacheRequest.timeout = 30000;
                         }
@@ -223,28 +391,35 @@
                 }
                 wpacuClearCacheInProgress = true;
                 wpacuClearCacheConfirmed = false;
-                wpacuClearCacheFallbackForm = wpacuFallbackForm;
+                wpacuClearCacheFallback = wpacuFallback;
 
-                wpacuClearCacheRequest = wpacuAjaxRequest('GET', wpacu_object.ajax_url, {
-                    'action':       wpacu_object.plugin_prefix + '_clear_cache',
-                    'wpacu_time_r': new Date().getTime(),
-                    'wpacu_nonce':  wpacu_object.wpacu_ajax_clear_cache_nonce
-                }, function (success, response) {
+                wpacuBatchResult = '';
+                function afterClear(success, response) {
                     const wpacuAssetsReloadingEl = document.querySelector('#wpacu-assets-reloading-in-edit-post-area');
                     if (wpacuAssetsReloadingEl) {
                         wpacuAssetsReloadingEl.remove();
                     }
                     if (!success || /^(?:Error:|0$|-1$)/.test(response.trim())) {
-                        if (wpacuClearCacheFallbackForm) {
-                            wpacuSubmitFallbackForm(wpacuClearCacheFallbackForm);
+                        if (wpacuClearCacheFallback) {
+                            wpacuShowCacheError(wpacuClearCacheFallback, response || wpacu_object.cache_clear_retry);
                         } else {
                             wpacuFinishClearCache();
                         }
                         return;
                     }
                     wpacuClearCacheRequest = null;
-                    wpacuClearCacheFallbackForm = null;
+                    wpacuClearCacheFallback = null;
                     wpacuClearCacheConfirmed = true;
+                    let afterPreload = wpacuFinishClearCache;
+                    if (wpacuClearCacheTrigger) {
+                        // Manual deletion is complete. Keep the final count readable while warming the page in the background.
+                        wpacuBackgroundPreloads++;
+                        afterPreload = function () {
+                            wpacuBackgroundPreloads--;
+                            wpacuRunPendingClear();
+                        };
+                        setTimeout(wpacuFinishClearCache, wpacuBatchResult ? 650 : 0);
+                    }
                     setTimeout(function () {
                         self.wpacuClearAutoptimizeCache(); // Autoptimize (if active)
 
@@ -252,7 +427,7 @@
                         if (wpacuIsEnabled(wpacu_object.is_frontend_view)) {
                             // Preload (for the guest)
                             // The preload for the admin is not needed as the user is managing the CSS/JS in the front-end view and the page has been already visited
-                            self.wpacuPreloadForGuest();
+                            self.wpacuPreloadForGuest(afterPreload);
                         } else {
                             // Preload (for the admin)
                             wpacuAjaxRequest('GET', wpacu_object.page_url, {
@@ -261,20 +436,29 @@
                                 'wpacu_time_r': new Date().getTime()
                             }, function () {
                                 // Then, preload (for the guest)
-                                self.wpacuPreloadForGuest();
+                                self.wpacuPreloadForGuest(afterPreload);
                             });
                         }
                     }, 150);
-                }, wpacuFallbackForm ? 30000 : 0);
+                }
+                if (wpacuFallback) {
+                    wpacuManualClear(afterClear);
+                } else {
+                    wpacuClearCacheRequest = wpacuAjaxRequest('GET', wpacu_object.ajax_url, {
+                        action: wpacu_object.plugin_prefix + '_clear_cache',
+                        wpacu_time_r: new Date().getTime(),
+                        wpacu_nonce: wpacu_object.wpacu_ajax_clear_cache_nonce
+                    }, afterClear);
+                }
             },
 
-            wpacuPreloadForGuest: function () {
+            wpacuPreloadForGuest: function (afterPreload = wpacuFinishClearCache) {
                 wpacuAjaxRequest('POST', wpacu_object.ajax_url, {
                     'action': wpacu_object.plugin_prefix + '_preload',
                     'page_url': wpacu_object.page_url,
                     'wpacu_nonce': wpacu_object.wpacu_ajax_preload_url_nonce,
                     'wpacu_time_r': new Date().getTime()
-                }, wpacuFinishClearCache);
+                }, afterPreload);
             },
 
             wpacuClearAutoptimizeCache: function () {

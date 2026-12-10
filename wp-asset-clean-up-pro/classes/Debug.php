@@ -316,8 +316,9 @@ class Debug
 
                         <div style="margin: 0 0 10px; padding: 10px 0;">
 							<ul class="wpacu-debug-timing-root" style="list-style: none; padding-left: 0;">
+                                <?php Admin\JqueryLoader::printReadyHelper(); ?>
                                 <script data-wpacu-own-inline-script="true">
-                                    jQuery(document).ready(function($) {
+                                    window.wpacuJqueryReady(function($) {
                                         let valueNum = 0;
 
                                         $('[data-wpacu-count-it]').each(function(index, value) {

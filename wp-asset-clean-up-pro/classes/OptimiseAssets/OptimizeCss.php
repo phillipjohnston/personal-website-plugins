@@ -432,7 +432,10 @@ class OptimizeCss
 			$uniqueAssetStr = md5( $value->handle );
 		}
 
-		$transientName = 'wpacu_css_optimize_'.$uniqueAssetStr . '_imports_url_v3';
+		$transientName = 'wpacu_css_optimize_'.$uniqueAssetStr . '_imports_url_v4';
+        if ($isCssFile) {
+            $transientName .= '_tree1';
+        }
 		// Page options and exclusions can change minification for the same source file.
 		$transientName .= $doFileMinify ? '_minify_1' : '_minify_0';
 		$transientName .= FontsGoogleLocal::getAssetOptimizationCacheSuffix();
@@ -722,8 +725,6 @@ class OptimizeCss
 
 		$uniqueCachedAssetName = OptimizeCommon::generateUniqueNameForCachedAsset($isCssFile, $localAssetPath, $value->handle, $fileVer);
 
-		$newFilePathUri  = self::getRelPathCssCacheDir() . OptimizeCommon::$optimizedSingleFilesDir . '/' . $uniqueCachedAssetName;
-		$newFilePathUri .= '.css';
 
 		if ($cssContent === '') {
 			$cssContent = '/**/';
@@ -731,17 +732,20 @@ class OptimizeCss
 
 		if ($cssContent === '/**/') {
 			// Leave a signature that the file is empty, thus it would be faster to take further actions upon it later on, saving resources)
-			$newFilePathUri = str_replace('.css', '-wpacu-empty-file.css', $newFilePathUri);
+            $uniqueCachedAssetName .= '-wpacu-empty-file';
 		}
 
-		$newLocalPath    = WP_CONTENT_DIR . $newFilePathUri; // Ful Local path
+        $itemDirectory = self::getRelPathCssCacheDir() . OptimizeCommon::$optimizedSingleFilesDir;
+        $assetFilename = $uniqueCachedAssetName . '.css';
+        $newFilePathUri = $itemDirectory . '/' . $assetFilename;
+
         $newLocalPathUrl = content_url($newFilePathUri);    // Full URL path
 
 		if ($cssContent && $cssContent !== '/**/' && apply_filters('wpacu_print_info_comments_in_cached_assets', true)) {
 			$cssContent = '/*!' . $sourceBeforeOptimization . '*/' . $cssContent;
 		}
 
-		$saveFile = FileSystem::filePutContents($newLocalPath, $cssContent);
+		$saveFile = FileSystem::writeOptimizedAsset(WP_CONTENT_DIR . $itemDirectory, $assetFilename, $cssContent);
         if (isset($_GET['wpacu_debug'])) {
 			if ($saveFile) {
 				$status = 'Cached';
@@ -753,7 +757,7 @@ class OptimizeCss
 			\WpAssetCleanUp\DebugOptimizationDetails::record('css', $value, 'File optimization', $status, $reason);
         }
 
-		if ( ! $saveFile && ! $cssContent ) {
+		if ( ! $saveFile || ! $cssContent ) {
             if ( isset($_GET['wpacu_debug']) ) {
             	\WpAssetCleanUp\DebugOptimizationDetails::record(
                     'css',
@@ -981,8 +985,15 @@ class OptimizeCss
      */
     public static function maybeFixCssContent($cssContent, $appendBefore, $fix = 'path')
     {
-        if ($fix !== 'path' || $appendBefore === '' ||
-            (stripos($cssContent, 'url(') === false && stripos($cssContent, '@import') === false)) {
+        if ($fix !== 'path' || $appendBefore === '') {
+            return $cssContent;
+        }
+
+        $cssContent = CssUrlRewriter::rewriteRelativeImageSetStrings($cssContent, static function ($url) use ($appendBefore) {
+            return $appendBefore . $url;
+        });
+
+        if (stripos($cssContent, 'url(') === false && stripos($cssContent, '@import') === false) {
             return $cssContent;
         }
 
@@ -1194,7 +1205,8 @@ REGEX;
 				// If no CDN is set, it will return site_url() as a prefix
 				$optimizeUrl = OptimizeCommon::cdnToUrlFormat($cdnUrlForCss, 'raw') . $listValues[1]; // string
 
-				if ($linkSourceTag !== str_replace($sourceUrlList, $optimizeUrl, $linkSourceTag)) {
+				$newLinkSourceTag = self::updateStylesheetLinkTag($linkSourceTag, $sourceUrlList, $optimizeUrl);
+				if ($newLinkSourceTag !== $linkSourceTag) {
 					// Extra measure: Check the file size which should be 4 bytes, but add some margin error in case some environments will report less
 					$isEmptyOptimizedFile = (strpos($localPathOptimizedFile, '-wpacu-empty-file.css') !== false && filesize($localPathOptimizedFile) < 10);
 
@@ -1207,7 +1219,6 @@ REGEX;
 
 						} else {
 						// Do the replacement
-						$newLinkSourceTag = self::updateOriginalToOptimizedTag( $linkSourceTag, $sourceUrlList, $optimizeUrl );
 						$linkTagsToUpdate[$linkSourceTag] = $newLinkSourceTag;
 
                         // The reduced HTML used above intentionally excludes NOSCRIPT blocks. This keeps
@@ -1587,13 +1598,19 @@ REGEX;
      * @param string $href
      * @param string $sourceUrl
      * @param string $optimizedUrl
+     * @param bool $keepQuery Keep the original query on a NOSCRIPT fallback.
      *
      * @return string
      */
-    private static function replaceMatchingStylesheetUrl($href, $sourceUrl, $optimizedUrl)
+    private static function replaceMatchingStylesheetUrl($href, $sourceUrl, $optimizedUrl, $keepQuery = true)
     {
         if ($sourceUrl === '') {
             return $href;
+        }
+
+        // A protocol-relative candidate must match the complete host and path.
+        if (strncmp($sourceUrl, '//', 2) === 0 && preg_match('~^https?:~i', $href, $scheme)) {
+            $sourceUrl = $scheme[0] . $sourceUrl;
         }
 
         if ($href === $sourceUrl) {
@@ -1604,7 +1621,7 @@ REGEX;
             $suffix = substr($href, strlen($sourceUrl));
 
             if ($suffix !== '' && ($suffix[0] === '?' || $suffix[0] === '#')) {
-                return $optimizedUrl . $suffix;
+                return ! $keepQuery && $suffix[0] === '?' ? $optimizedUrl : $optimizedUrl . $suffix;
             }
         }
 
@@ -1622,7 +1639,8 @@ REGEX;
             $suffix = substr($decodedHref, strlen($decodedSourceUrl));
 
             if ($suffix !== '' && ($suffix[0] === '?' || $suffix[0] === '#')) {
-                return htmlspecialchars($decodedOptimizedUrl . $suffix, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
+                $replacement = ! $keepQuery && $suffix[0] === '?' ? $decodedOptimizedUrl : $decodedOptimizedUrl . $suffix;
+                return htmlspecialchars($replacement, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
             }
         }
 
@@ -1638,54 +1656,69 @@ REGEX;
 	 */
 	public static function updateOriginalToOptimizedTag($linkSourceTag, $sourceUrlList, $optimizeUrl)
 	{
-        $newLinkSourceTag = '';
-
-		if (is_array($sourceUrlList) && ! empty($sourceUrlList)) {
-			foreach ($sourceUrlList as $sourceUrl) {
-				$newLinkSourceTag = str_replace($sourceUrl, $optimizeUrl, $linkSourceTag);
-
-				if ($newLinkSourceTag !== $linkSourceTag) {
-					break;
-				}
-			}
-		} else {
-			$newLinkSourceTag = str_replace( $sourceUrlList, $optimizeUrl, $linkSourceTag );
-		}
-
-        if ($newLinkSourceTag === '') {
-            return $linkSourceTag; // something's not right
+        // WP_Styles::do_item() can emit multiple links and inline styles for a repositioned handle.
+        if (stripos($linkSourceTag, '<link') === 0 && strpos($linkSourceTag, '<', 1) === false) {
+            return self::updateStylesheetLinkTag($linkSourceTag, $sourceUrlList, $optimizeUrl);
         }
 
-		// Needed in case it's added to the Combine CSS exceptions list
-		if (self::proceedWithCssCombine()) {
-			$sourceUrlRel     = is_array($sourceUrlList) ? OptimizeCommon::getSourceRelPath($sourceUrlList[0]) : OptimizeCommon::getSourceRelPath($sourceUrlList);
-			$newLinkSourceTag = str_ireplace('<link ', '<link data-wpacu-link-rel-href-before="'.$sourceUrlRel.'" ', $newLinkSourceTag);
-		}
+        $tokens = HtmlCleanup::getStyleTokens($linkSourceTag) ?: array();
 
-		$hrefValue = Misc::getValueFromTag($newLinkSourceTag);
+        foreach (array_reverse($tokens) as $token) {
+            if ($token['tag_name'] !== 'LINK') {
+                continue;
+            }
 
-		// No space from the matching and ? should be there
-		if ($hrefValue && ( strpos( $hrefValue, ' ' ) === false )) {
-			if ( strpos( $hrefValue, '?' ) !== false ) {
-				// Strip things like ?ver=
-				list( , $toStrip ) = explode( '?', $hrefValue );
-				$toStrip            = '?' . trim( $toStrip );
-				$newLinkSourceTag = str_replace( $toStrip, '', $newLinkSourceTag );
-			}
+            $link    = substr($linkSourceTag, $token['offset'], $token['length']);
+            $updated = self::updateStylesheetLinkTag($link, $sourceUrlList, $optimizeUrl);
 
-			if ( strpos( $hrefValue, '&#038;ver' ) !== false ) {
-				// Replace any .js&#038;ver with .js
-				$toStrip = strrchr($hrefValue, '&#038;ver');
-				$newLinkSourceTag = str_replace( $toStrip, '', $newLinkSourceTag );
-			}
-		}
+            if ($updated !== $link) {
+                $linkSourceTag = substr_replace($linkSourceTag, $updated, $token['offset'], $token['length']);
+            }
+        }
 
-		global $wp_version;
+        return self::updateNoscriptStylesheetUrls($linkSourceTag, array(
+            array('source_urls' => (array) $sourceUrlList, 'optimized_url' => $optimizeUrl)
+        ));
+    }
 
-		$newLinkSourceTag = str_replace('.css&#038;ver='.$wp_version, '.css', $newLinkSourceTag);
-		$newLinkSourceTag = str_replace('.css&#038;ver=', '.css', $newLinkSourceTag);
+    /**
+     * @param string $linkSourceTag
+     * @param string|string[] $sourceUrlList
+     * @param string $optimizeUrl
+     * @return string
+     */
+    private static function updateStylesheetLinkTag($linkSourceTag, $sourceUrlList, $optimizeUrl)
+    {
+        $attribute = self::getHtmlTagAttribute($linkSourceTag, 'href');
+        if ($attribute === null) {
+            return $linkSourceTag;
+        }
 
-		return preg_replace('!\s+!', ' ', $newLinkSourceTag); // replace multiple spaces with only one space
+        // Some enqueued links append the version with an encoded ampersand instead of a question mark.
+        $href = preg_replace('~(?<=\.css)&#038;ver=.*$~i', '', $attribute['value']);
+        foreach ((array) $sourceUrlList as $sourceUrl) {
+            $updatedHref = self::replaceMatchingStylesheetUrl($href, (string) $sourceUrl, $optimizeUrl, false);
+            if ($updatedHref === $href) {
+                continue;
+            }
+
+            $newLinkSourceTag = substr_replace(
+                $linkSourceTag,
+                htmlspecialchars($updatedHref, ENT_QUOTES | ENT_HTML5, 'UTF-8', false),
+                $attribute['value_offset'],
+                $attribute['value_length']
+            );
+
+            if (self::proceedWithCssCombine()) {
+                // Keep the original path for Combine CSS exclusions.
+                $sourceUrlRel = OptimizeCommon::getSourceRelPath(is_array($sourceUrlList) ? reset($sourceUrlList) : $sourceUrlList);
+                $newLinkSourceTag = substr_replace($newLinkSourceTag, ' data-wpacu-link-rel-href-before="' . esc_attr($sourceUrlRel) . '"', 5, 0);
+            }
+
+            return $newLinkSourceTag;
+        }
+
+        return $linkSourceTag;
 	}
 
 	/**
@@ -1983,8 +2016,22 @@ REGEX;
      */
     public static function hasImportRule($content)
     {
-        return stripos($content, '@import') !== false
-            || (strpos($content, '\\') !== false && preg_match('/@[a-z]{0,5}\\\\/i', $content));
+        if (stripos($content, '@import') === false
+            && (strpos($content, '\\') === false || ! preg_match('/@[a-z]{0,5}\\\\/i', $content))) {
+            return false;
+        }
+
+        if (strpos($content, '/*') === false) {
+            return true;
+        }
+
+        foreach (CssUrlRewriter::splitComments($content) as $isComment => $part) {
+            if ( ! $isComment && preg_match('/@(?:import|[a-z]{0,5}\\\\)/i', $part)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

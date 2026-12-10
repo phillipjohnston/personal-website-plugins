@@ -391,8 +391,10 @@ class MiscAdmin
      */
     public static function getTotalUnloadedAssets($type = 'all')
     {
-        if ($unloadedTotalAssets = get_transient(WPACU_PLUGIN_ID. '_total_unloaded_assets_'.$type)) {
-            return $unloadedTotalAssets;
+        $unloadedTotalAssets = get_transient(WPACU_PLUGIN_ID . '_total_unloaded_assets_' . $type);
+
+        if (is_numeric($unloadedTotalAssets)) {
+            return (int)$unloadedTotalAssets;
         }
 
         global $wpdb;

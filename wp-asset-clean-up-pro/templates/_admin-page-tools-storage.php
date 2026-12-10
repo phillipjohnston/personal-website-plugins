@@ -4,13 +4,17 @@ if (! isset($storageStats, $currentStorageDirFull, $currentStorageDirIsWritable)
 }
 
 $storageBasePath = trailingslashit(ABSPATH);
+$cacheRoot       = trailingslashit(wp_normalize_path($currentStorageDirFull));
+$assetDirs       = array_fill_keys(isset($storageStats['dirs_css_js']) ? $storageStats['dirs_css_js'] : array(), true);
 $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=storage&wpacu_storage_area=generated_files');
 ?>
-<section class="wpacu-storage" data-wpacu-storage>
+<section class="wpacu-storage" data-wpacu-storage data-storage-nonce="<?php echo esc_attr(wp_create_nonce('wpacu_storage_files')); ?>">
 	<header class="wpacu-storage__header">
 		<div>
 			<h2><?php esc_html_e('Generated files overview', 'wp-asset-clean-up'); ?></h2>
 			<p><?php esc_html_e('Files created when CSS or JavaScript assets are optimized, minified or combined.', 'wp-asset-clean-up'); ?> <a target="_blank" rel="noopener" href="https://www.assetcleanup.com/docs/?p=526"><?php esc_html_e('Read more', 'wp-asset-clean-up'); ?></a></p>
+            <?php
+            ?>
 		</div>
 		<a class="button wpacu-storage__refresh" href="<?php echo esc_url($refreshStorageUrl); ?>"><span class="dashicons dashicons-update" aria-hidden="true"></span><?php esc_html_e('Refresh', 'wp-asset-clean-up'); ?></a>
 	</header>
@@ -31,7 +35,7 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 
 	<?php if (isset($storageStats['total_files']) && $storageStats['total_files'] === 0) { ?>
 		<div class="wpacu-storage__empty"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><div><strong><?php esc_html_e('No cached files yet', 'wp-asset-clean-up'); ?></strong><p><?php esc_html_e('Optimized CSS and JavaScript files will be added automatically as visitors browse the website.', 'wp-asset-clean-up'); ?></p></div></div>
-	<?php } elseif ( ! empty($storageStats['dirs_files_sizes']) ) { ?>
+	<?php } elseif ( ! empty($storageStats['dir_size_totals']) ) { ?>
 		<div class="wpacu-storage-directories">
 			<div class="wpacu-storage-directories__head">
 				<div><h3><?php esc_html_e('Storage directories', 'wp-asset-clean-up'); ?></h3><p><?php esc_html_e('The common base path is shown once; directory rows use shorter relative paths.', 'wp-asset-clean-up'); ?></p></div>
@@ -46,14 +50,14 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 				<table class="wpacu-storage-table">
 					<thead><tr><th><?php esc_html_e('Directory', 'wp-asset-clean-up'); ?></th><th><?php esc_html_e('Contents', 'wp-asset-clean-up'); ?></th><th aria-sort="none"><button type="button" class="wpacu-storage-sort" data-storage-sort="size"><span><?php esc_html_e('Size', 'wp-asset-clean-up'); ?></span><span class="dashicons dashicons-sort" aria-hidden="true"></span></button></th><th><span class="screen-reader-text"><?php esc_html_e('Actions', 'wp-asset-clean-up'); ?></span></th></tr></thead>
 					<tbody>
-					<?php foreach ($storageStats['dirs_files_sizes'] as $localDirPath => $localDirFileSizes) {
-						$localDirPath = trim($localDirPath);
-						$hasCssJs = in_array($localDirPath, $storageStats['dirs_css_js'], true);
+					<?php foreach ($storageStats['dir_size_totals'] as $localDirPath => $directorySizeBytes) {
+                        $count = $storageStats['dir_file_counts'][$localDirPath];
+                        $hasCssJs = isset($assetDirs[$localDirPath]);
 						$relativeDirPath = strpos($localDirPath, $storageBasePath) === 0 ? substr($localDirPath, strlen($storageBasePath)) : $localDirPath;
 						$relativeDirPath = $relativeDirPath !== '' ? $relativeDirPath : './';
 						$normalizedDirPath = untrailingslashit(wp_normalize_path($localDirPath));
+                        $cacheDirectory = substr(trailingslashit($normalizedDirPath), strlen($cacheRoot));
 						$assetContentsLabel = 'CSS/JS';
-						$directorySizeBytes = array_sum($localDirFileSizes);
 
 						if (substr($normalizedDirPath, -strlen('/css/item')) === '/css/item') {
 							$assetContentsLabel = 'CSS';
@@ -62,7 +66,12 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 						}
 						?>
 						<tr data-storage-kind="<?php echo $hasCssJs ? 'assets' : 'supporting'; ?>" data-storage-size="<?php echo esc_attr($directorySizeBytes); ?>">
-							<td><code title="<?php echo esc_attr($localDirPath); ?>"><?php echo esc_html($relativeDirPath); ?></code></td>
+                            <td>
+                                <code title="<?php echo esc_attr($localDirPath); ?>"><?php echo esc_html($relativeDirPath); ?></code>
+                                <button type="button" class="button-link" aria-expanded="false" data-storage-dir="<?php echo esc_attr(untrailingslashit($cacheDirectory)); ?>"><?php
+                                    echo esc_html(sprintf(_n('(%s file)', '(%s files)', $count, 'wp-asset-clean-up'), number_format_i18n($count)));
+                                ?></button>
+                            </td>
 							<td><?php if ($hasCssJs) { ?><span class="wpacu-storage-badge wpacu-storage-badge--assets"><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php echo esc_html($assetContentsLabel); ?></span><?php } else { ?><span class="wpacu-storage-badge"><?php esc_html_e('Supporting', 'wp-asset-clean-up'); ?></span><?php } ?></td>
 							<td><strong><?php echo esc_html(\WpAssetCleanUp\Admin\MiscAdmin::formatBytes($directorySizeBytes, 2, '', false)); ?></strong></td>
 							<td><button type="button" class="wpacu-storage-copy" data-copy-value="<?php echo esc_attr($localDirPath); ?>" aria-label="<?php esc_attr_e('Copy full directory path', 'wp-asset-clean-up'); ?>"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span></button></td>
@@ -73,6 +82,19 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 			</div>
 		</div>
 	<?php } ?>
+
+    <template id="wpacu-storage-files-template">
+        <div data-loading="<?php esc_attr_e('Loading files…', 'wp-asset-clean-up'); ?>"
+             data-empty="<?php esc_attr_e('This directory is empty.', 'wp-asset-clean-up'); ?>"
+             data-error="<?php esc_attr_e('Could not load the files. Close and reopen the list to retry.', 'wp-asset-clean-up'); ?>">
+            <p role="status"></p>
+            <ul class="ul-disc" data-cache-url="<?php echo esc_url(trailingslashit(content_url($currentStorageDirRel))); ?>"></ul>
+            <nav hidden aria-label="<?php esc_attr_e('File list pages', 'wp-asset-clean-up'); ?>">
+                <button type="button" class="button button-small" data-storage-prev><?php esc_html_e('Previous', 'wp-asset-clean-up'); ?></button>
+                <button type="button" class="button button-small" data-storage-next><?php esc_html_e('Next', 'wp-asset-clean-up'); ?></button>
+            </nav>
+        </div>
+    </template>
 
 	<details class="wpacu-storage-advanced">
 		<summary><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span><span><strong><?php esc_html_e('Custom storage location', 'wp-asset-clean-up'); ?></strong><small><?php esc_html_e('For hosting platforms with restricted writable directories', 'wp-asset-clean-up'); ?></small></span></summary>
@@ -95,7 +117,97 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 		if (label) { var original = label.textContent; label.textContent = '<?php echo esc_js(__('Copied', 'wp-asset-clean-up')); ?>'; window.setTimeout(function () { label.textContent = original; }, 1400); }
 		toast.textContent = '<?php echo esc_js(__('Full path copied to clipboard.', 'wp-asset-clean-up')); ?>'; toast.classList.add('is-visible'); window.setTimeout(function () { toast.classList.remove('is-visible'); }, 1600);
 	}
+
+    function closeFiles() {
+        var open = storage.querySelector('[data-storage-dir][aria-expanded="true"]');
+        if (open) {
+            open.setAttribute('aria-expanded', 'false');
+            open.removeAttribute('aria-controls');
+        }
+
+        var panel = storage.querySelector('#wpacu-storage-files-panel');
+        if (panel) panel.remove();
+    }
+
+    function showFiles(button, page) {
+        var panel = storage.querySelector('#wpacu-storage-files-panel');
+        if (!panel) {
+            panel = storage.querySelector('#wpacu-storage-files-template').content.firstElementChild.cloneNode(true);
+            panel.id = 'wpacu-storage-files-panel';
+            button.parentNode.appendChild(panel);
+            button.setAttribute('aria-expanded', 'true');
+            button.setAttribute('aria-controls', panel.id);
+        }
+
+        var list = panel.querySelector('ul');
+        var directory = button.dataset.storageDir;
+        var directoryUrl = list.dataset.cacheUrl + (directory ? directory.split('/').map(encodeURIComponent).join('/') + '/' : '');
+        var status = panel.querySelector('[role="status"]');
+        var navigation = panel.querySelector('nav');
+        var previous = navigation.querySelector('[data-storage-prev]');
+        var next = navigation.querySelector('[data-storage-next]');
+        var params = new URLSearchParams({
+            action: '<?php echo esc_js(WPACU_PLUGIN_ID . '_storage_files'); ?>',
+            nonce: storage.dataset.storageNonce,
+            directory: button.dataset.storageDir,
+            file_page: page
+        });
+
+        previous.disabled = next.disabled = true;
+        list.textContent = '';
+        status.textContent = panel.dataset.loading;
+        fetch(window.ajaxurl, { method: 'POST', credentials: 'same-origin', body: params })
+            .then(function (response) {
+                if (!response.ok) throw new Error();
+                return response.json();
+            })
+            .then(function (result) {
+                if (!storage.contains(panel)) return;
+                if (!result.success) throw new Error();
+
+                var data = result.data;
+                var fragment = document.createDocumentFragment();
+                data.files.forEach(function (name) {
+                    var item = document.createElement('li');
+                    var link = document.createElement('a');
+                    link.href = directoryUrl + encodeURIComponent(name);
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = name;
+                    item.appendChild(link);
+                    fragment.appendChild(item);
+                });
+                list.appendChild(fragment);
+                button.textContent = data.countLabel;
+                status.textContent = data.total ? data.rangeLabel : panel.dataset.empty;
+                panel.dataset.page = data.page;
+                previous.disabled = data.page <= 1;
+                next.disabled = data.end >= data.total;
+                navigation.hidden = previous.disabled && next.disabled;
+            })
+            .catch(function () {
+                if (!storage.contains(panel)) return;
+                status.textContent = panel.dataset.error;
+                navigation.hidden = true;
+            });
+    }
+
 	storage.addEventListener('click', function (event) {
+        var directory = event.target.closest('[data-storage-dir]');
+        if (directory) {
+            var wasOpen = directory.getAttribute('aria-expanded') === 'true';
+            closeFiles();
+            if (!wasOpen) showFiles(directory, 1);
+            return;
+        }
+
+        var pager = event.target.closest('[data-storage-prev], [data-storage-next]');
+        if (pager) {
+            var panel = pager.closest('#wpacu-storage-files-panel');
+            var step = pager.hasAttribute('data-storage-next') ? 1 : -1;
+            showFiles(panel.parentNode.querySelector('[data-storage-dir]'), Number(panel.dataset.page) + step);
+            return;
+        }
 		var sortButton = event.target.closest('[data-storage-sort="size"]');
 		if (sortButton) {
 			var table = sortButton.closest('table');
@@ -121,6 +233,7 @@ $refreshStorageUrl = admin_url('admin.php?page=wpassetcleanup_tools&wpacu_for=st
 		}
 		var filterButton = event.target.closest('[data-storage-filter]');
 		if (!filterButton) return;
+        closeFiles();
 		var filter = filterButton.getAttribute('data-storage-filter');
 		storage.querySelectorAll('[data-storage-filter]').forEach(function (button) { button.classList.toggle('is-active', button === filterButton); });
 		storage.querySelectorAll('[data-storage-kind]').forEach(function (row) { row.hidden = filter !== 'all' && row.getAttribute('data-storage-kind') !== filter; });

@@ -325,6 +325,9 @@ class OptimizeJs
 		}
 
 		$transientName = 'wpacu_js_optimize_'.$uniqueAssetStr;
+        if ($isJsFile) {
+            $transientName .= '_tree1';
+        }
 		// Page options and exclusions can change minification for the same source file.
 		$transientName .= $doFileMinify ? '_minify_1' : '_minify_0';
         $transientName .= self::getFontOptimizationCacheSuffix();
@@ -484,8 +487,6 @@ class OptimizeJs
 
 		$uniqueCachedAssetName = OptimizeCommon::generateUniqueNameForCachedAsset($isJsFile, $localAssetPath, $value->handle, $fileVer);
 
-		$newFilePathUri  = self::getRelPathJsCacheDir() . OptimizeCommon::$optimizedSingleFilesDir . '/' . $uniqueCachedAssetName;
-		$newFilePathUri .= '.js';
 
 		if ($jsContent === '') {
 			$jsContent = '/**/';
@@ -493,17 +494,20 @@ class OptimizeJs
 
 		if ($jsContent === '/**/') {
 			// Leave a signature that the file is empty, thus it would be faster to take further actions upon it later on, saving resources)
-			$newFilePathUri = str_replace('.js', '-wpacu-empty-file.js', $newFilePathUri);
+            $uniqueCachedAssetName .= '-wpacu-empty-file';
 		}
 
-		$newLocalPath    = WP_CONTENT_DIR . $newFilePathUri; // Ful Local path
+        $itemDirectory = self::getRelPathJsCacheDir() . OptimizeCommon::$optimizedSingleFilesDir;
+        $assetFilename = $uniqueCachedAssetName . '.js';
+        $newFilePathUri = $itemDirectory . '/' . $assetFilename;
+
         $newLocalPathUrl = content_url($newFilePathUri);     // Full URL path
 
 		if ($jsContent && $jsContent !== '/**/' && apply_filters('wpacu_print_info_comments_in_cached_assets', true)) {
 			$jsContent = '/*!' . $sourceBeforeOptimization . '*/' . "\n" . $jsContent;
 		}
 
-		$saveFile = FileSystem::filePutContents($newLocalPath, $jsContent);
+		$saveFile = FileSystem::writeOptimizedAsset(WP_CONTENT_DIR . $itemDirectory, $assetFilename, $jsContent);
 
         if (isset($_GET['wpacu_debug'])) {
 			if ($saveFile) {
@@ -622,6 +626,15 @@ class OptimizeJs
 			return $jsContent;
 		}
 
+        $instance = Main::instance();
+        if ( ! $doJsMinify
+            && empty($instance->settings['google_fonts_remove'])
+            && empty($instance->settings['google_fonts_display'])
+            && empty($instance->settings['google_fonts_local'])
+            && ! FontsGoogleRemove::hasSpecificRules() ) {
+            return $jsContent;
+        }
+
 		$useCacheForInlineScript = true;
 
 		if (mb_strlen($jsContent) < 40000) { // Smaller than ~40KB? Do not cache it
@@ -669,8 +682,6 @@ class OptimizeJs
 		if ($doJsMinify) {
 			$jsContent = MinifyJs::applyMinification($jsContent);
 		}
-
-        $instance = Main::instance();
 
 		if ($instance->settings['google_fonts_remove']) {
 			$jsContent = FontsGoogleRemove::stripReferencesFromJsCode($jsContent);

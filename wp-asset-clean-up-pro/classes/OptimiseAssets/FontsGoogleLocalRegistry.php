@@ -30,6 +30,11 @@ class FontsGoogleLocalRegistry
     public static function getEntries()
     {
         $data = self::getData();
+
+        foreach ($data['items'] as $key => $entry) {
+            $data['items'][$key] = self::getServingEntry($key, $entry);
+        }
+
         return $data['items'];
     }
 
@@ -40,8 +45,8 @@ class FontsGoogleLocalRegistry
      */
     public static function getEntry($key)
     {
-        $entries = self::getEntries();
-        return isset($entries[$key]) && is_array($entries[$key]) ? $entries[$key] : array();
+        $data = self::getData();
+        return isset($data['items'][$key]) ? self::getServingEntry($key, $data['items'][$key]) : array();
     }
 
     /** @return array */
@@ -51,11 +56,19 @@ class FontsGoogleLocalRegistry
             return array();
         }
 
-        $needle = html_entity_decode(trim($localCssUrl), ENT_QUOTES, 'UTF-8');
-        foreach (self::getEntries() as $entry) {
-            if (! empty($entry['local_css_url'])
-                && hash_equals((string) $entry['local_css_url'], $needle)
-            ) {
+        $needle   = html_entity_decode(trim($localCssUrl), ENT_QUOTES, 'UTF-8');
+        $filename = basename($needle);
+        $data     = self::getData();
+
+        foreach ($data['items'] as $key => $entry) {
+            if (empty($entry['local_css_url']) || basename($entry['local_css_url']) !== $filename) {
+                continue;
+            }
+
+            $storedUrl = (string) $entry['local_css_url'];
+            $entry     = self::getServingEntry($key, $entry);
+
+            if (hash_equals($storedUrl, $needle) || hash_equals($entry['local_css_url'], $needle)) {
                 return $entry;
             }
         }
@@ -205,7 +218,61 @@ class FontsGoogleLocalRegistry
             return '';
         }
 
-        return (string) $entry['local_css_url'];
+        return $entry['local_css_url'];
+    }
+
+    /**
+     * Resolve the plugin's immutable CSS/manifest pair against this site's current cache roots.
+     * Preserve custom locations which do not follow the writer's naming and directory layout.
+     *
+     * @param string $key
+     * @param array $entry
+     *
+     * @return array
+     */
+    private static function getServingEntry($key, $entry)
+    {
+        if (empty($entry['local_css_url']) || ! class_exists(__NAMESPACE__ . '\\FontsGoogleLocalCache')) {
+            return $entry;
+        }
+
+        $storedUrl = $entry['local_css_url'];
+        $cssPath   = wp_normalize_path($entry['local_css_path']);
+        $filename  = basename($cssPath);
+        $urlSuffix = '/css/' . $filename;
+
+        if (preg_match('/^(([a-f0-9]{20})-[a-f0-9]{12}-[a-z0-9-]+)(?:\.min)?\.css$/D', $filename, $match)
+            && $match[2] === substr($key, 0, FontsGoogleLocalCache::CACHE_KEY_LENGTH)
+            && strpbrk($storedUrl, '?#') === false && substr($storedUrl, -strlen($urlSuffix)) === $urlSuffix
+            && basename(dirname($cssPath)) === 'css'
+            && wp_normalize_path($entry['manifest_path']) === dirname(dirname($cssPath)) . '/manifests/' . $match[1] . '.json') {
+            $root = FontsGoogleLocalCache::getCacheRootPath();
+            $entry['local_css_url']  = FontsGoogleLocalCache::getCacheRootUrl() . 'css/' . $filename;
+            $entry['local_css_path'] = $root . 'css/' . $filename;
+            $entry['manifest_path']  = $root . 'manifests/' . $match[1] . '.json';
+        } else {
+            $entry['local_css_url'] = self::getServedCssUrl($storedUrl);
+        }
+
+        return $entry;
+    }
+
+    /**
+     * Honor the current HTTPS cache root when an older transaction recorded its HTTP URL.
+     *
+     * @param string $url
+     * @return string
+     */
+    private static function getServedCssUrl($url)
+    {
+        if (strncmp($url, 'http://', 7) === 0 && class_exists(__NAMESPACE__ . '\\FontsGoogleLocalCache')) {
+            $httpsUrl = 'https:' . substr($url, 5);
+            if (FontsGoogleLocalCache::isManagedStylesheetUrl($httpsUrl)) {
+                return $httpsUrl;
+            }
+        }
+
+        return $url;
     }
 
     /**
@@ -420,7 +487,8 @@ class FontsGoogleLocalRegistry
      */
     public static function getKnownFingerprints()
     {
-        return array_keys(self::getEntries());
+        $data = self::getData();
+        return array_keys($data['items']);
     }
 
     /**
@@ -451,7 +519,7 @@ class FontsGoogleLocalRegistry
                 continue;
             }
 
-            $readyItems[$key] = (string) $entry['local_css_url'];
+            $readyItems[$key] = $entry['local_css_url'];
         }
 
         if (empty($readyItems)) {

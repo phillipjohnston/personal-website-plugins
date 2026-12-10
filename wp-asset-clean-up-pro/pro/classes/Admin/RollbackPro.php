@@ -2,10 +2,20 @@
 namespace WpAssetCleanUpPro\Admin;
 
 use WpAssetCleanUp\Misc;
+use WpAssetCleanUpPro\PackageIdentityPro;
+
+require_once dirname(__DIR__) . '/PackageIdentityPro.php';
 
 /** Licensed release rollback. All hooks, UI, API calls and installation live here. */
 final class RollbackPro
 {
+    /**
+     * Single-plugin upgrader that still needs to run its normal deactivation.
+     *
+     * @var \Plugin_Upgrader|null
+     */
+    private static $pendingDeactivation;
+
     /**
      * @var string
      */
@@ -475,7 +485,7 @@ final class RollbackPro
         if (is_wp_error($package)) {
             return $package;
         }
-        if ( ! isset($package['version'], $package['download_url']) || $package['version'] !== $target || ! $this->validPackageUrl($package['download_url'])) {
+        if ( ! isset($package['version'], $package['download_url']) || $package['version'] !== $target || ! PackageIdentityPro::validUrl($package['download_url'], $target, true) ) {
             return $this->responseError();
         }
         if ( ! class_exists('Plugin_Upgrader')) {
@@ -539,31 +549,101 @@ final class RollbackPro
         return $transient;
     }
 
-    /**
-     * @param $url
-     *
-     * @return bool
-     */
-    private function validPackageUrl($url)
-    {
-        if ( ! is_string($url)) {
-            return false;
-        }
-        $parts = wp_parse_url($url);
-        return is_array($parts) && isset($parts['scheme'], $parts['host']) && $parts['scheme'] === 'https'
-            && ! isset($parts['user']) && ! isset($parts['pass']) && ! isset($parts['fragment'])
-            && (!isset($parts['port']) || $parts['port'] === 443)
-            && (bool)preg_match('/(?:^|\.)s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/D', strtolower($parts['host']));
-    }
-
     /** Validate the extracted package before WordPress moves or deletes installed files. */
     public function validatePackage($source, $remoteSource, $upgrader, $extra)
+    {
+        return self::checkReleaseSource($source, $extra, $this->targetVersion);
+    }
+
+    /**
+     * Keep an active plugin active when the store supplies a different product.
+     * Older WordPress versions pass the target in the single-plugin skin options.
+     *
+     * @param mixed $reply
+     * @param string $package
+     * @param \WP_Upgrader $upgrader
+     * @param array $extra
+     *
+     * @return mixed
+     */
+    public static function deferUpdateDeactivation($reply, $package, $upgrader, $extra = array())
+    {
+        if ( ! ($upgrader instanceof \Plugin_Upgrader) ) {
+            return $reply;
+        }
+
+        if (self::$pendingDeactivation === $upgrader) {
+            self::$pendingDeactivation = null;
+        }
+
+        $plugin = isset($extra['plugin']) ? $extra['plugin'] : '';
+        if ($plugin === '' && isset($upgrader->skin->options['plugin'])) {
+            $plugin = $upgrader->skin->options['plugin'];
+        }
+
+        if ($plugin !== WPACU_PLUGIN_BASE || is_wp_error($reply)) {
+            return $reply;
+        }
+
+        $offer = PackageIdentityPro::currentOffer();
+
+        if ( ! $offer || ! isset($offer->package) || ! is_string($package) || $package === '' || $package !== $offer->package ) {
+            return new \WP_Error('wrong_package', __('The download URL does not match the selected Asset CleanUp Pro release.', 'wp-asset-clean-up-pro'));
+        }
+
+        if (remove_filter('upgrader_pre_install', array($upgrader, 'deactivate_plugin_before_upgrade'), 10)) {
+            self::$pendingDeactivation = $upgrader;
+        }
+
+        return $reply;
+    }
+
+    /**
+     * Verify the product in the extracted ZIP on ordinary WordPress updates as well.
+     *
+     * @param string|\WP_Error $source
+     * @param string $remoteSource
+     * @param \WP_Upgrader $upgrader
+     * @param array $extra
+     *
+     * @return string|\WP_Error
+     */
+    public static function validateUpdatePackage($source, $remoteSource, $upgrader, $extra)
+    {
+        // Core bulk upgrades supply the plugin basename without a type or action.
+        if ( ! isset($extra['plugin']) || $extra['plugin'] !== WPACU_PLUGIN_BASE ) {
+            return $source;
+        }
+
+        $offer   = PackageIdentityPro::currentOffer();
+        $checked = self::checkReleaseSource($source, $extra, $offer ? $offer->new_version : '');
+        if (self::$pendingDeactivation !== null && self::$pendingDeactivation === $upgrader) {
+            self::$pendingDeactivation = null;
+            if ( ! is_wp_error($checked) ) {
+                $result = $upgrader->deactivate_plugin_before_upgrade(true, $extra);
+                if (is_wp_error($result)) {
+                    return $result;
+                }
+            }
+        }
+
+        return $checked;
+    }
+
+    /**
+     * @param string|\WP_Error $source
+     * @param array $extra
+     * @param string|null $targetVersion Confirmed version for rollback.
+     *
+     * @return string|\WP_Error
+     */
+    private static function checkReleaseSource($source, $extra, $targetVersion)
     {
         if (is_wp_error($source) || ! isset($extra['plugin']) || $extra['plugin'] !== WPACU_PLUGIN_BASE) {
             return $source;
         }
         global $wp_filesystem, $wp_version;
-        if (basename(rtrim($source, '/\\')) !== 'wp-asset-clean-up-pro' || ! $this->validVersion($this->targetVersion)) {
+        if (basename(rtrim($source, '/\\')) !== 'wp-asset-clean-up-pro') {
             return new \WP_Error('wrong_package', __('The downloaded archive is not the expected Asset CleanUp Pro package.', 'wp-asset-clean-up-pro'));
         }
         $body = $wp_filesystem->get_contents(rtrim($source, '/\\') . '/wpacu.php');
@@ -575,7 +655,8 @@ final class RollbackPro
             preg_match('/^[ \t\/*#@]*' . preg_quote($name, '/') . ':(.*)$/mi', substr($body, 0, 8192), $matches);
             $headers[$name] = isset($matches[1]) ? trim(preg_replace('/\s*(?:\*\/|\?>).*/', '', $matches[1])) : '';
         }
-        if (strpos($headers['Plugin Name'], 'Asset CleanUp Pro') !== 0 || $headers['Version'] !== $this->targetVersion) {
+        if (strpos($headers['Plugin Name'], 'Asset CleanUp Pro') !== 0 || $headers['Version'] === ''
+            || ($targetVersion !== null && $headers['Version'] !== $targetVersion)) {
             return new \WP_Error('wrong_package', __('The downloaded plugin identity or version does not match your selection.', 'wp-asset-clean-up-pro'));
         }
         if (($headers['Requires PHP'] !== '' && version_compare(PHP_VERSION, $headers['Requires PHP'], '<'))

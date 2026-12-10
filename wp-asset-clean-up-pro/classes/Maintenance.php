@@ -525,11 +525,11 @@ SQL;
 			echo 'Cache cleared last time: '.$wpacuLastClearCache.'<br />';
 		}
 
-		if ($wpacuLastClearCache && (strtotime( '-1 days' ) > $wpacuLastClearCache)) {
+		if ( ! $wpacuLastClearCache || $wpacuLastClearCache <= time() - DAY_IN_SECONDS ) {
 			OptimizeCommon::clearCache();
 
 			if ($isDebug) {
-				echo 'The cache was just cleared as it was not cleared in the past 24 hours.<br />';
+				echo 'Scheduled cache cleanup completed.<br />';
 			}
 		}
 	}

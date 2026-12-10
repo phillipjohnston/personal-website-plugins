@@ -216,7 +216,7 @@ do_action('wpacu_below_menu_admin_notices');
 </div>
 <!-- [wpacu_pro] -->
 <script type="text/javascript">
-	jQuery(document).ready(function($) {
+	(window.wpacuJqueryReady || window.jQuery)(function ($) {
         $('.wpacu-modal').appendTo(document.body);
 	});
 </script>

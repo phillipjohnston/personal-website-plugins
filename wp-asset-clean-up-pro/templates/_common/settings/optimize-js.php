@@ -942,12 +942,14 @@ $compatibilityStatusText = $compatibilityActiveCount > 0
                         }
                     });
 
-                    if (window.jQuery) {
-                        window.jQuery(root).on('wpacuModernProtocolDetected.wpacuOptimizeJsStatus', syncAll);
-                        [minifyToggle, combineToggle, inlineToggle, moveJqueryToggle, moveBodyToggle, cacheToggle].forEach(function (toggle) {
-                            if (toggle) {
-                                window.jQuery(toggle).on('tick.wpacuOptimizeJsStatus', syncAll);
-                            }
+                    if (window.wpacuJqueryReady || window.jQuery) {
+                        (window.wpacuJqueryReady || window.jQuery)(function ($) {
+                            $(root).on('wpacuModernProtocolDetected.wpacuOptimizeJsStatus', syncAll);
+                            [minifyToggle, combineToggle, inlineToggle, moveJqueryToggle, moveBodyToggle, cacheToggle].forEach(function (toggle) {
+                                if (toggle) {
+                                    $(toggle).on('tick.wpacuOptimizeJsStatus', syncAll);
+                                }
+                            });
                         });
                     }
 

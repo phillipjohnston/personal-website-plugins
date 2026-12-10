@@ -1789,3 +1789,5 @@
     Security: Improved login lockouts for visitors connecting over IPv6.
 9.0.11 - 2026-11-24 - Nexcess
     Bug Fix: Updated the logo in Kadence Security Pro email notifications.
+9.0.12 - 2026-12-08 - Nexcess
+    Bug Fix: Site Scanner now re-registers a site whose URL changed after a migration, so scans and emails show the current domain.

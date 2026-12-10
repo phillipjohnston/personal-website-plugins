@@ -215,7 +215,7 @@ if (! isset($data)) {
     }());
 
     /* For Hardcoded Assets List */
-    jQuery(document).ready(function($) {
+    (window.wpacuJqueryReady || window.jQuery)(function ($) {
         var $wpacuEl, $wpacuP, $wpacuUp, $wpacuPs, wpacuTotalHeight;
 
         $(document).on('click', '.wpacu-has-view-more > p.wpacu-view-more-link-area > a', function (e) {

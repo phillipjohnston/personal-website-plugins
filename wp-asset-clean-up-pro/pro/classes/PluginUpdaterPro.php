@@ -1,6 +1,8 @@
 <?php
 namespace WpAssetCleanUpPro;
 
+require_once __DIR__ . '/PackageIdentityPro.php';
+
 /**
  * Allows plugins to use their own update API.
  *
@@ -193,8 +195,7 @@ class PluginUpdaterPro {
             return $_transient_data;
         }
 
-        $_transient_data = $this->normalize_update_transient_data( $_transient_data );
-
+        $_transient_data = PackageIdentityPro::filterUpdates($this->normalize_update_transient_data($_transient_data));
         $_transient_data = $this->remove_legacy_wrong_update_entry( $_transient_data );
 
         if ( ! $this->decide_to_call_repo() ) {
@@ -233,6 +234,8 @@ class PluginUpdaterPro {
 
         $_transient_data = $this->remove_legacy_wrong_update_entry( $_transient_data );
 
+        // A forced check must not install a previously cached offer if this check rejects the package.
+        unset($_transient_data->response[$this->name], $_transient_data->no_update[$this->name]);
         $current = $this->get_repo_api_data();
 
         if ( false !== $current && is_object( $current ) && isset( $current->new_version ) ) {
@@ -257,7 +260,7 @@ class PluginUpdaterPro {
      * @return void
      */
     public function force_update() {
-        $this->force_reset_update_plugins_site_transient_for_wpacu();
+        $this->force_plugin_updater();
 
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 
@@ -522,12 +525,12 @@ class PluginUpdaterPro {
 
 			$api_response = $this->api_request( 'plugin_information', $to_send );
 
-			// Expires in 3 hours
-			$this->set_version_info_cache( $api_response );
+            if ( ! $api_response ) {
+                return new \WP_Error('wpacu_release_unavailable', __('Verified Asset CleanUp Pro release details are unavailable.', 'wp-asset-clean-up-pro'));
+            }
 
-			if ( false !== $api_response ) {
-				$_data = $api_response;
-			}
+			$this->set_version_info_cache( $api_response );
+            $_data = $api_response;
 		} else {
 			$_data = $edd_api_request_transient;
 		}
@@ -755,7 +758,7 @@ class PluginUpdaterPro {
 
 		$request = json_decode( wp_remote_retrieve_body( $request ) );
 
-        if ( ! is_object( $request ) || ! isset( $request->sections ) ) {
+        if ( ! is_object( $request ) || ! isset( $request->sections ) || ! PackageIdentityPro::validOffer($request) ) {
 			return false;
 		}
 
@@ -785,7 +788,7 @@ class PluginUpdaterPro {
 			}
 		}
 
-		return $request;
+		return PackageIdentityPro::validOffer($request) ? $request : false;
 	}
 
 	/**
@@ -880,7 +883,7 @@ class PluginUpdaterPro {
 		// We need to turn the icons into an array, thanks to WP Core forcing these into an object at some point.
 		$cached_value = json_decode( $cache['value'] );
 
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $cached_value ) ) {
+		if ( JSON_ERROR_NONE !== json_last_error() || ! PackageIdentityPro::validOffer($cached_value) ) {
 			delete_option( $cache_key );
 
 			return false;

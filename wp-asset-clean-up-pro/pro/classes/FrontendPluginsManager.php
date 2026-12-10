@@ -125,6 +125,37 @@ class FrontendPluginsManager
      */
     public static function navigationScript()
     {
+        ?>
+        <style <?php echo Misc::getStyleTypeAttribute(); ?> data-wpacu-own-inline-style="true">
+            #wpadminbar #wp-admin-bar-assetcleanup-parent > .ab-sub-wrapper[aria-busy="true"] {
+                display: block;
+                cursor: progress;
+            }
+            #wp-admin-bar-assetcleanup-parent > .ab-sub-wrapper[aria-busy="true"] > .ab-submenu {
+                opacity: .35;
+                pointer-events: none;
+            }
+            #wp-admin-bar-assetcleanup-parent > .ab-sub-wrapper[aria-busy="true"]::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 28px;
+                height: 28px;
+                box-sizing: border-box;
+                margin: -14px 0 0 -14px;
+                border: 3px solid #53656a;
+                border-top-color: #83dce4;
+                border-radius: 50%;
+                pointer-events: none;
+                animation: wpacu-optimize-page-spin .8s linear infinite;
+            }
+            @keyframes wpacu-optimize-page-spin { to { transform: rotate(360deg); } }
+            @media (prefers-reduced-motion: reduce) {
+                #wp-admin-bar-assetcleanup-parent > .ab-sub-wrapper[aria-busy="true"]::after { animation: none; }
+            }
+        </style>
+        <?php
         FrontendManagerFrame::navigationScript();
     }
 
